@@ -1,6 +1,6 @@
 import { Button, Text, TextInput, View } from 'react-native';
-import type { PasswordRecovery } from '@hisaab/core/auth/PasswordRecovery';
-import { useRecovery } from '@hisaab/core/auth/useRecovery';
+import type { PasswordRecovery } from '@rotating-savings-ledger/core/auth/PasswordRecovery';
+import { useRecovery } from '@rotating-savings-ledger/core/auth/useRecovery';
 
 export function RecoveryForm({ recovery, onBack }: { recovery: PasswordRecovery; onBack: (reset: boolean) => void }) {
   const state = useRecovery(recovery);

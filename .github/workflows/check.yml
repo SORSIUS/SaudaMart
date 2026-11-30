@@ -16,7 +16,7 @@ jobs:
       - run: npm run test:db
       - run: npm run typecheck
       - run: npm run build
-      - run: npm run export -w @hisaab/mobile
+      - run: npm run export -w @rotating-savings-ledger/mobile
   fastapi:
     runs-on: ubuntu-latest
     defaults:

@@ -1,4 +1,4 @@
-import { PasswordRecovery } from '@hisaab/core/auth/PasswordRecovery';
+import { PasswordRecovery } from '@rotating-savings-ledger/core/auth/PasswordRecovery';
 import 'react-native-url-polyfill/auto';
 import { createClient } from '@supabase/supabase-js';
 import * as SecureStore from 'expo-secure-store';
@@ -19,5 +19,5 @@ export const client = url && key ? createClient(url, key, {
 }) : undefined;
 
 export const recovery = url && key ? new PasswordRecovery(createClient(url, key, {
-  auth: { storageKey: 'hisaab-password-recovery', persistSession: false, detectSessionInUrl: false, autoRefreshToken: false }
+  auth: { storageKey: 'rotating-savings-ledger-password-recovery', persistSession: false, detectSessionInUrl: false, autoRefreshToken: false }
 })) : undefined;

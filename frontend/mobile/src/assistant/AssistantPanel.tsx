@@ -1,6 +1,6 @@
 import { Button, Text, TextInput, View } from 'react-native';
-import type { AssistantClient } from '@hisaab/core/assistant/AssistantClient';
-import { useAssistant } from '@hisaab/core/assistant/useAssistant';
+import type { AssistantClient } from '@rotating-savings-ledger/core/assistant/AssistantClient';
+import { useAssistant } from '@rotating-savings-ledger/core/assistant/useAssistant';
 
 export function AssistantPanel({ client, schemeId }: { client: AssistantClient; schemeId: string }) {
   const { question, setQuestion, answer, message, busy, ask } = useAssistant(client, schemeId);

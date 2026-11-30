@@ -1,11 +1,11 @@
-import type { LedgerRepository } from '@hisaab/core/ledger/LedgerRepository';
-import type { MembershipRepository } from '@hisaab/core/schemes/MembershipRepository';
+import type { LedgerRepository } from '@rotating-savings-ledger/core/ledger/LedgerRepository';
+import type { MembershipRepository } from '@rotating-savings-ledger/core/schemes/MembershipRepository';
 import { MemberPanel } from './MemberPanel';
 import { JoinForm } from './JoinForm';
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
-import { errorMessage } from '@hisaab/core/auth/errorMessage';
-import { formatPKR } from '@hisaab/core/schemes/formatPKR';
-import type { SchemeRepository } from '@hisaab/core/schemes/SchemeRepository';
+import { errorMessage } from '@rotating-savings-ledger/core/auth/errorMessage';
+import { formatPKR } from '@rotating-savings-ledger/core/schemes/formatPKR';
+import type { SchemeRepository } from '@rotating-savings-ledger/core/schemes/SchemeRepository';
 
 export function SchemeDashboard({ repository, membership, ledger, userId }: { repository: SchemeRepository; membership: MembershipRepository; ledger: LedgerRepository; userId: string }) {
   const [selected, setSelected] = useState<string>();

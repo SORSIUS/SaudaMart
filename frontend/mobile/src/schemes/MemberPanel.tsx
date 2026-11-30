@@ -1,10 +1,10 @@
 import { AssistantPanel } from '../assistant/AssistantPanel';
 import { assistant } from '../config/assistant';
-import type { LedgerRepository } from '@hisaab/core/ledger/LedgerRepository';
+import type { LedgerRepository } from '@rotating-savings-ledger/core/ledger/LedgerRepository';
 import { LedgerPanel } from '../ledger/LedgerPanel';
 import { Button, Text, View } from 'react-native';
-import { useMembership } from '@hisaab/core/schemes/useMembership';
-import type { MembershipRepository } from '@hisaab/core/schemes/MembershipRepository';
+import { useMembership } from '@rotating-savings-ledger/core/schemes/useMembership';
+import type { MembershipRepository } from '@rotating-savings-ledger/core/schemes/MembershipRepository';
 
 export function MemberPanel({ repository, ledger, schemeId, userId }: { repository: MembershipRepository; ledger: LedgerRepository; schemeId: string; userId: string }) {
   const { members, invite, refresh, code, message, busy } = useMembership(repository, schemeId);

@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Alert, Button, Text, TextInput, View } from 'react-native';
-import { useLedger } from '@hisaab/core/ledger/useLedger';
-import type { LedgerPanelProps } from '@hisaab/core/ledger/LedgerPanelProps';
-import { formatPKR } from '@hisaab/core/schemes/formatPKR';
+import { useLedger } from '@rotating-savings-ledger/core/ledger/useLedger';
+import type { LedgerPanelProps } from '@rotating-savings-ledger/core/ledger/LedgerPanelProps';
+import { formatPKR } from '@rotating-savings-ledger/core/schemes/formatPKR';
 
 export function LedgerPanel({ repository, schemeId, owner, members }: LedgerPanelProps) {
   const { rounds, message, busy, refresh, save } = useLedger(repository, schemeId);

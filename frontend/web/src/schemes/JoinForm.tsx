@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
-import { errorMessage } from '@hisaab/core/auth/errorMessage';
-import type { MembershipRepository } from '@hisaab/core/schemes/MembershipRepository';
+import { errorMessage } from '@rotating-savings-ledger/core/auth/errorMessage';
+import type { MembershipRepository } from '@rotating-savings-ledger/core/schemes/MembershipRepository';
 
 export function JoinForm({ repository, onJoined }: { repository: MembershipRepository; onJoined: () => Promise<void> }) {
   const [message, setMessage] = useState('');

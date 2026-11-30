@@ -1,13 +1,13 @@
 {
   "expo": {
-    "name": "Scheme Hisaab",
-    "slug": "scheme-hisaab",
-    "scheme": "schemehisaab",
+    "name": "Rotating-Savings-Ledger",
+    "slug": "rotating-savings-ledger",
+    "scheme": "rotatingsavingsledger",
     "android": {
-      "package": "com.schemehisaab.app"
+      "package": "com.rotatingsavingsledger.app"
     },
     "ios": {
-      "bundleIdentifier": "com.schemehisaab.app"
+      "bundleIdentifier": "com.rotatingsavingsledger.app"
     },
     "plugins": [
       "expo-secure-store"

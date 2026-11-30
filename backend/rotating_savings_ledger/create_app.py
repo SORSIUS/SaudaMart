@@ -8,7 +8,7 @@ from .Settings import Settings
 
 
 def create_app(settings: Settings | None = None, transport: httpx.AsyncBaseTransport | None = None):
-    app = FastAPI(title="Scheme Hisaab")
+    app = FastAPI(title="Rotating-Savings-Ledger")
     app.state.settings = settings or Settings()
     app.state.transport = transport
     app.add_middleware(

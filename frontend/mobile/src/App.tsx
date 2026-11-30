@@ -1,14 +1,14 @@
-import { LedgerRepository } from '@hisaab/core/ledger/LedgerRepository';
-import { MembershipRepository } from '@hisaab/core/schemes/MembershipRepository';
+import { LedgerRepository } from '@rotating-savings-ledger/core/ledger/LedgerRepository';
+import { MembershipRepository } from '@rotating-savings-ledger/core/schemes/MembershipRepository';
 import { useEffect, useState } from 'react';
 import { AppState, Button, ScrollView, Text } from 'react-native';
 import type { Session } from '@supabase/supabase-js';
-import { AccountService } from '@hisaab/core/auth/AccountService';
-import { errorMessage } from '@hisaab/core/auth/errorMessage';
-import { subscribeSession } from '@hisaab/core/auth/subscribeSession';
+import { AccountService } from '@rotating-savings-ledger/core/auth/AccountService';
+import { errorMessage } from '@rotating-savings-ledger/core/auth/errorMessage';
+import { subscribeSession } from '@rotating-savings-ledger/core/auth/subscribeSession';
 import { AccountForm } from './auth/AccountForm';
 import { SchemeDashboard } from './schemes/SchemeDashboard';
-import { SchemeRepository } from '@hisaab/core/schemes/SchemeRepository';
+import { SchemeRepository } from '@rotating-savings-ledger/core/schemes/SchemeRepository';
 import { RecoveryForm } from './auth/RecoveryForm';
 import { client, recovery } from './config/client';
 
@@ -37,7 +37,7 @@ export function App() {
   }, []);
 
   return <ScrollView contentContainerStyle={{ padding: 24, paddingTop: 72, gap: 16 }} keyboardShouldPersistTaps="handled">
-    <Text accessibilityRole="header" style={{ fontSize: 32, fontWeight: '700' }}>Scheme Hisaab</Text>
+    <Text accessibilityRole="header" style={{ fontSize: 32, fontWeight: '700' }}>Rotating-Savings-Ledger</Text>
     {!account || !schemes || !membership || !ledger ? <Text>Configure the Supabase URL and publishable key to connect.</Text>
       : session === undefined ? <Text>Loading account…</Text>
       : session ? <>

@@ -1,6 +1,6 @@
-# Scheme Hisaab
+# Rotating-Savings-Ledger
 
-Scheme Hisaab is a web and mobile app for tracking rotating savings committees. Members use one account across both apps. The owner creates a scheme, invites members, opens rounds and records contributions and payouts. The app records payments made outside the app.
+Rotating-Savings-Ledger is a web and mobile app for tracking rotating savings committees. Members use one account across both apps. The owner creates a scheme, invites members, opens rounds and records contributions and payouts. The app records payments made outside the app.
 
 ## Stack
 
@@ -23,8 +23,8 @@ supabase status
 Copy `frontend/web/.env.example` and `frontend/mobile/.env.example` to `.env` in their respective folders. Set each app's Supabase URL and publishable key using the local CLI output. Both apps must point to the same project. On a physical phone, replace localhost with the development computer's LAN address and use the same reachable network. Android Emulator usually reaches its host through `10.0.2.2`.
 
 ```sh
-npm run dev -w @hisaab/web
-npm run start -w @hisaab/mobile
+npm run dev -w @rotating-savings-ledger/web
+npm run start -w @rotating-savings-ledger/mobile
 ```
 
 Verify development emails in the Mailpit inbox listed by `supabase status`. In hosted Supabase, set the Auth Site URL to the deployed web app and configure SMTP for verification and recovery. In the hosted **Reset Password** email template, use the contents of [recovery.html](supabase/templates/recovery.html) so both apps can accept an email code.
@@ -38,7 +38,7 @@ cd backend
 python -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements-dev.txt
-python -m uvicorn hisaab.main:app --host 0.0.0.0 --port 8100
+python -m uvicorn rotating_savings_ledger.main:app --host 0.0.0.0 --port 8100
 ```
 
 Set `VITE_ASSISTANT_URL` and `EXPO_PUBLIC_ASSISTANT_URL` to the reachable FastAPI base URL. Restart the clients to pick up environment changes. Set `WEB_ORIGINS` to the exact web origin or a comma-separated list of allowed origins.
@@ -52,7 +52,7 @@ npm test
 npm run test:db
 npm run typecheck
 npm run build
-npm run export -w @hisaab/mobile
+npm run export -w @rotating-savings-ledger/mobile
 (cd backend && python -m pytest -q tests/python)
 ```
 
@@ -65,11 +65,11 @@ The database tests run SQL migrations against embedded PostgreSQL with a minimal
 | `frontend/web/src` | Browser screens and configuration |
 | `frontend/mobile/src` | Native screens and secure storage configuration |
 | `packages/core/src` | Auth services, repositories, input validation and shared hooks |
-| `backend/hisaab` | FastAPI routes, assistant orchestration and external service clients |
+| `backend/rotating_savings_ledger` | FastAPI routes, assistant orchestration and external service clients |
 | `backend/tests` | PostgreSQL and FastAPI regression tests |
 | `supabase/migrations` | Versioned schema, access policies and ledger operations |
 | `supabase/templates` | Auth email templates |
-| `docs/architecture` | [Architecture and relationship diagrams](docs/architecture/Scheme-Hisaab-Architecture.pdf) |
+| `docs/architecture` | [Architecture and relationship diagrams](docs/architecture/Rotating-Savings-Ledger-Architecture.pdf) |
 
 Keep frontend features in their own folders. Put each reusable function, hook, component and service class in a dedicated file. Keep class methods with the class that owns them. Add database changes in a new dated migration. Validate each feature locally and commit it with its tests before starting another.
 

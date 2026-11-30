@@ -17,7 +17,7 @@ export class AssistantClient {
     const payload = RequestBody.parse({ scheme_id: schemeId, question });
     const { data, error } = await this.client.auth.getSession();
     if (error) throw error;
-    if (!data.session) throw new Error('Sign in to ask Scheme Hisaab.');
+    if (!data.session) throw new Error('Sign in to ask Rotating-Savings-Ledger.');
     const response = await fetch(this.endpoint, {
       method: 'POST',
       headers: {

@@ -1,5 +1,5 @@
 digraph ERD {
-  graph [label="Scheme Hisaab | Entity–relationship diagram\nImplemented rotating savings committee model", labelloc=t, fontsize=23, fontname="DejaVu Sans", bgcolor="#f5f8fc", pad=.35, ranksep=.6, nodesep=.6];
+  graph [label="Rotating-Savings-Ledger | Entity–relationship diagram\nImplemented rotating savings committee model", labelloc=t, fontsize=23, fontname="DejaVu Sans", bgcolor="#f5f8fc", pad=.35, ranksep=.6, nodesep=.6];
   node [shape=record, style="rounded,filled", fillcolor="white", color="#7892a8", fontname="DejaVu Sans", fontsize=11];
   edge [dir=both, arrowtail=tee, arrowhead=crow, color="#46667f", fontname="DejaVu Sans", fontcolor="#28465e", fontsize=9, arrowsize=.65];
   auth [label="{auth.users (managed)|PK id\lemail\l}", fillcolor="#dceefc"];

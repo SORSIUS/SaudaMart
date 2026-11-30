@@ -3,8 +3,8 @@ import json
 import httpx
 from fastapi.testclient import TestClient
 
-from hisaab.Settings import Settings
-from hisaab.create_app import create_app
+from rotating_savings_ledger.Settings import Settings
+from rotating_savings_ledger.create_app import create_app
 
 SCHEME = "11111111-1111-1111-1111-111111111111"
 SETTINGS = Settings(supabase_url="https://database.test", supabase_key="public", groq_key="secret")

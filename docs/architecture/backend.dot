@@ -1,5 +1,5 @@
 digraph Backend {
-  graph [label="Scheme Hisaab | Backend architecture\nOne online project for both apps", labelloc=t, fontsize=23, fontname="DejaVu Sans", bgcolor="#f5f8fc", pad=.35, nodesep=.45, ranksep=.65];
+  graph [label="Rotating-Savings-Ledger | Backend architecture\nOne online project for both apps", labelloc=t, fontsize=23, fontname="DejaVu Sans", bgcolor="#f5f8fc", pad=.35, nodesep=.45, ranksep=.65];
   node [shape=box, style="rounded,filled", fillcolor=white, color="#7892a8", fontname="DejaVu Sans", fontsize=11, margin=".20,.14"];
   edge [color="#46667f", fontcolor="#28465e", fontname="DejaVu Sans", fontsize=10];
   web [label="Web app\nBrowser session"];

@@ -1,5 +1,5 @@
 {
-  "name": "scheme-hisaab",
+  "name": "rotating-savings-ledger",
   "private": true,
   "type": "module",
   "engines": {
@@ -12,7 +12,7 @@
   "scripts": {
     "test": "node --test packages/core/test/*.test.ts",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "build": "npm run build -w @hisaab/web",
+    "build": "npm run build -w @rotating-savings-ledger/web",
     "test:db": "node --test backend/tests/*.test.mjs"
   },
   "devDependencies": {
