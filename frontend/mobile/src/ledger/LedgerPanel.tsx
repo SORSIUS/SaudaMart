@@ -42,6 +42,12 @@ export function LedgerPanel({ repository, schemeId, owner, members }: LedgerPane
           return <View key={member_id}>
             <Text>{name} · {payment ? 'Paid' : 'Due'}</Text>
             {payment && <Text>{formatEntryAttribution(payment, members)}</Text>}
+            {owner && payment && !payout && <Button title="Undo contribution" disabled={busy} onPress={() => {
+              Alert.alert('Undo contribution', `Undo the recorded contribution for ${name}?`, [
+                { text: 'Cancel', style: 'cancel' },
+                { text: 'Undo', style: 'destructive', onPress: () => void save(() => repository.correctContribution(schemeId, round.round_no, member_id, payment.entry_id)) }
+              ]);
+            }} />}
             {owner && !payment && <Button title="Record contribution" disabled={busy} onPress={() => save(() => repository.pay(schemeId, round.round_no, member_id))} />}
             {owner && status === 'Ready for payout' && <Button title={`Record payout to ${name}`} disabled={busy} onPress={() => {
               Alert.alert('Record payout', `Record the payout to ${name}?`, [
@@ -51,6 +57,11 @@ export function LedgerPanel({ repository, schemeId, owner, members }: LedgerPane
             }} />}
           </View>;
         })}
+        {round.contribution_corrections.map(correction => <Text key={correction.id}>
+          Undid {formatPKR(correction.amount)} for {members.find(member => member.user_id === correction.member_id)?.display_name ?? 'member'} · {formatEntryAttribution({
+            recorded_by: correction.corrected_by, recorded_at: correction.corrected_at
+          }, members, 'Corrected')}
+        </Text>)}
       </View>;
     })}
     <Text accessibilityLiveRegion="polite">{message}</Text>

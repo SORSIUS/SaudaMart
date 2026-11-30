@@ -42,12 +42,22 @@ export function LedgerPanel({ repository, schemeId, owner, members }: LedgerPane
           return <li key={member_id}>
             {name} · {payment ? 'Paid' : 'Due'}{' '}
             {payment && <p>{formatEntryAttribution(payment, members)}</p>}
+            {owner && payment && !payout && <button className="secondary" disabled={busy} onClick={() => {
+              if (window.confirm(`Undo the recorded contribution for ${name}?`)) {
+                void save(() => repository.correctContribution(schemeId, round.round_no, member_id, payment.entry_id));
+              }
+            }}>Undo contribution</button>}
             {owner && !payment && <button disabled={busy} onClick={() => save(() => repository.pay(schemeId, round.round_no, member_id))}>Record contribution</button>}
             {owner && status === 'Ready for payout' && <button disabled={busy} onClick={() => {
               if (window.confirm(`Record the payout to ${name}?`)) void save(() => repository.payout(schemeId, round.round_no, member_id));
             }}>Record payout to {name}</button>}
           </li>;
         })}</ul>
+        {round.contribution_corrections.map(correction => <p key={correction.id}>
+          Undid {formatPKR(correction.amount)} for {members.find(member => member.user_id === correction.member_id)?.display_name ?? 'member'} · {formatEntryAttribution({
+            recorded_by: correction.corrected_by, recorded_at: correction.corrected_at
+          }, members, 'Corrected')}
+        </p>)}
       </article>;
     })}
     <p role="status">{message}</p>
