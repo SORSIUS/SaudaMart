@@ -56,7 +56,7 @@ npm run export -w @hisaab/mobile
 (cd backend && python -m pytest -q tests/python)
 ```
 
-The database tests run SQL migrations against embedded PostgreSQL with a minimal Supabase Auth fixture. The FastAPI tests mock Supabase and Groq HTTP responses. The Android export checks Expo bundling. Running an Android or iOS build on a device requires the regular Expo toolchain. GitHub Actions runs the suites and builds on pushes and pull requests.
+The database tests run SQL migrations against embedded PostgreSQL with a minimal Supabase Auth fixture. The FastAPI tests mock Supabase and Groq HTTP responses. The native export checks Android and iOS bundling. Running an Android or iOS build on a device requires the regular Expo toolchain. GitHub Actions runs the suites and builds on pushes and pull requests.
 
 ## Source layout and maintenance
 
@@ -69,7 +69,7 @@ The database tests run SQL migrations against embedded PostgreSQL with a minimal
 | `backend/tests` | PostgreSQL and FastAPI regression tests |
 | `supabase/migrations` | Versioned schema, access policies and ledger operations |
 | `supabase/templates` | Auth email templates |
-| `docs/architecture` | Architecture and relationship diagrams |
+| `docs/architecture` | [Architecture and relationship diagrams](docs/architecture/Scheme-Hisaab-Architecture.pdf) |
 
 Keep frontend features in their own folders. Put each reusable function, hook, component and service class in a dedicated file. Keep class methods with the class that owns them. Add database changes in a new dated migration. Validate each feature locally and commit it with its tests before starting another.
 
