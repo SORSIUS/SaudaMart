@@ -13,3 +13,4 @@ button:disabled { opacity: .65; cursor: wait; }
 .secondary { background: white; color: #185944; }
 [role=status]:empty { display: none; }
 .dashboard { display: grid; gap: 1rem; margin-top: 1.5rem; }
+.ledger-filter { display: flex; align-items: center; margin-block: .75rem; }

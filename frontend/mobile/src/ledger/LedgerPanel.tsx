@@ -1,5 +1,6 @@
+import { getRoundStatus } from '@rotating-savings-ledger/core/ledger/getRoundStatus';
 import { useState } from 'react';
-import { Alert, Button, Text, TextInput, View } from 'react-native';
+import { Alert, Button, Switch, Text, TextInput, View } from 'react-native';
 import { useLedger } from '@rotating-savings-ledger/core/ledger/useLedger';
 import type { LedgerPanelProps } from '@rotating-savings-ledger/core/ledger/LedgerPanelProps';
 import { formatPKR } from '@rotating-savings-ledger/core/schemes/formatPKR';
@@ -7,6 +8,8 @@ import { formatPKR } from '@rotating-savings-ledger/core/schemes/formatPKR';
 export function LedgerPanel({ repository, schemeId, owner, members }: LedgerPanelProps) {
   const { rounds, message, busy, refresh, save } = useLedger(repository, schemeId);
   const [date, setDate] = useState('');
+  const [showPaid, setShowPaid] = useState(true);
+  const visibleRounds = showPaid ? rounds : rounds.filter(round => getRoundStatus(round) !== 'Paid out');
 
   return <View style={{ gap: 8 }}>
     <Text accessibilityRole="header">Rounds and payments</Text>
@@ -17,11 +20,16 @@ export function LedgerPanel({ repository, schemeId, owner, members }: LedgerPane
         if (await save(() => repository.open(schemeId, date))) setDate('');
       }} />
     </>}
-    {rounds.map(round => {
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+      <Text>Show paid-out rounds</Text>
+      <Switch accessibilityLabel="Show paid-out rounds" value={showPaid} onValueChange={setShowPaid} />
+    </View>
+    {rounds.length > 0 && visibleRounds.length === 0 && <Text>All rounds have paid out.</Text>}
+    {visibleRounds.map(round => {
       const payout = Array.isArray(round.payouts) ? round.payouts[0] : round.payouts;
-      const funded = round.payments.length > 0 && round.payments.length === round.round_members.length;
+      const status = getRoundStatus(round);
       return <View key={round.round_no} style={{ gap: 8 }}>
-        <Text accessibilityRole="header">Round {round.round_no} · {round.due_date}</Text>
+        <Text accessibilityRole="header">Round {round.round_no} · {round.due_date} · {status}</Text>
         <Text>{round.payments.length}/{round.round_members.length} paid · {formatPKR(round.contribution_amount)} each</Text>
         {payout && <Text>Paid out {formatPKR(payout.amount)} to {members.find(member => member.user_id === payout.recipient_id)?.display_name ?? 'member'}</Text>}
         {round.round_members.map(({ member_id }) => {
@@ -30,7 +38,7 @@ export function LedgerPanel({ repository, schemeId, owner, members }: LedgerPane
           return <View key={member_id}>
             <Text>{name} · {paid ? 'Paid' : 'Due'}</Text>
             {owner && !paid && <Button title="Record contribution" disabled={busy} onPress={() => save(() => repository.pay(schemeId, round.round_no, member_id))} />}
-            {owner && funded && !payout && <Button title={`Record payout to ${name}`} disabled={busy} onPress={() => {
+            {owner && status === 'Ready for payout' && <Button title={`Record payout to ${name}`} disabled={busy} onPress={() => {
               Alert.alert('Record payout', `Record the payout to ${name}?`, [
                 { text: 'Cancel', style: 'cancel' },
                 { text: 'Record payout', onPress: () => void save(() => repository.payout(schemeId, round.round_no, member_id)) }
