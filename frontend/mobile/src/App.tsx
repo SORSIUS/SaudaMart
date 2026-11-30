@@ -1,3 +1,4 @@
+import { LedgerRepository } from '@hisaab/core/ledger/LedgerRepository';
 import { MembershipRepository } from '@hisaab/core/schemes/MembershipRepository';
 import { useEffect, useState } from 'react';
 import { AppState, Button, ScrollView, Text } from 'react-native';
@@ -10,6 +11,7 @@ import { SchemeDashboard } from './schemes/SchemeDashboard';
 import { SchemeRepository } from '@hisaab/core/schemes/SchemeRepository';
 import { client } from './config/client';
 
+const ledger = client && new LedgerRepository(client);
 const membership = client && new MembershipRepository(client);
 const schemes = client && new SchemeRepository(client);
 const account = client && new AccountService(client);
@@ -34,13 +36,13 @@ export function App() {
 
   return <ScrollView contentContainerStyle={{ padding: 24, paddingTop: 72, gap: 16 }} keyboardShouldPersistTaps="handled">
     <Text accessibilityRole="header" style={{ fontSize: 32, fontWeight: '700' }}>Scheme Hisaab</Text>
-    {!account || !schemes || !membership ? <Text>Configure the Supabase URL and publishable key to connect.</Text>
+    {!account || !schemes || !membership || !ledger ? <Text>Configure the Supabase URL and publishable key to connect.</Text>
       : session === undefined ? <Text>Loading account…</Text>
       : session ? <>
         <Text>{session.user.email}</Text>
         <Button title="Sign out" onPress={() => account.signOut().catch(error => setMessage(errorMessage(error)))} />
         <Text accessibilityLiveRegion="polite">{message}</Text>
-        <SchemeDashboard key={session.user.id} repository={schemes} membership={membership} userId={session.user.id} />
+        <SchemeDashboard key={session.user.id} repository={schemes} membership={membership} ledger={ledger} userId={session.user.id} />
       </> : <AccountForm account={account} />}
   </ScrollView>;
 }

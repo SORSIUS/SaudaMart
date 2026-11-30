@@ -1,0 +1,8 @@
+import type { LedgerRepository } from './LedgerRepository.ts';
+
+export type LedgerPanelProps = {
+  repository: LedgerRepository;
+  schemeId: string;
+  owner: boolean;
+  members: { user_id: string; display_name: string }[];
+};

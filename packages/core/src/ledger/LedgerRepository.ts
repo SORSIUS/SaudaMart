@@ -1,0 +1,34 @@
+import type { SupabaseClient } from '@supabase/supabase-js';
+import { z } from 'zod';
+
+export class LedgerRepository {
+  constructor(private readonly client: SupabaseClient) {}
+
+  async list(schemeId: string) {
+    const { data, error } = await this.client.from('rounds')
+      .select('round_no, due_date, contribution_amount, round_members(member_id), payments(member_id,amount), payouts(recipient_id,amount)')
+      .eq('scheme_id', schemeId).order('round_no', { ascending: false });
+    if (error) throw error;
+    return data;
+  }
+
+  async open(schemeId: string, dueDate: string) {
+    const date = z.iso.date({ error: 'Enter a date in YYYY-MM-DD format.' }).parse(dueDate.trim());
+    const { error } = await this.client.rpc('open_round', { p_scheme: schemeId, p_due: date });
+    if (error) throw error;
+  }
+
+  async pay(schemeId: string, roundNo: number, memberId: string) {
+    const { error } = await this.client.rpc('record_payment', {
+      p_scheme: schemeId, p_round: roundNo, p_member: memberId
+    });
+    if (error) throw error;
+  }
+
+  async payout(schemeId: string, roundNo: number, memberId: string) {
+    const { error } = await this.client.rpc('record_payout', {
+      p_scheme: schemeId, p_round: roundNo, p_recipient: memberId
+    });
+    if (error) throw error;
+  }
+}

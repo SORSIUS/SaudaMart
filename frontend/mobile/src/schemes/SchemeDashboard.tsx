@@ -1,3 +1,4 @@
+import type { LedgerRepository } from '@hisaab/core/ledger/LedgerRepository';
 import type { MembershipRepository } from '@hisaab/core/schemes/MembershipRepository';
 import { MemberPanel } from './MemberPanel';
 import { JoinForm } from './JoinForm';
@@ -7,7 +8,7 @@ import { errorMessage } from '@hisaab/core/auth/errorMessage';
 import { formatPKR } from '@hisaab/core/schemes/formatPKR';
 import type { SchemeRepository } from '@hisaab/core/schemes/SchemeRepository';
 
-export function SchemeDashboard({ repository, membership, userId }: { repository: SchemeRepository; membership: MembershipRepository; userId: string }) {
+export function SchemeDashboard({ repository, membership, ledger, userId }: { repository: SchemeRepository; membership: MembershipRepository; ledger: LedgerRepository; userId: string }) {
   const [selected, setSelected] = useState<string>();
   const [schemes, setSchemes] = useState<Awaited<ReturnType<SchemeRepository['list']>>>();
   const [name, setName] = useState('');
@@ -53,7 +54,7 @@ export function SchemeDashboard({ repository, membership, userId }: { repository
     {schemes?.length === 0 && <Text>Create your first savings scheme.</Text>}
     {schemes?.map(scheme => <Button key={scheme.id} title={scheme.name + " · " + formatPKR(scheme.contribution_amount)} onPress={() => setSelected(scheme.id)} />)}
     <Button title="Refresh schemes" onPress={refresh} />
-    {selected && <MemberPanel key={selected} repository={membership} schemeId={selected} userId={userId} />}
+    {selected && <MemberPanel key={selected} repository={membership} ledger={ledger} schemeId={selected} userId={userId} />}
     <JoinForm repository={membership} onJoined={refresh} />
     <Text accessibilityRole="header">Create a scheme</Text>
     <TextInput accessibilityLabel="Scheme name" placeholder="Scheme name" value={name} onChangeText={setName} maxLength={100} />
