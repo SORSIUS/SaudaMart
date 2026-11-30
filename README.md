@@ -60,7 +60,7 @@ The database tests run SQL migrations against embedded PostgreSQL with a minimal
 
 ### Check real Supabase sessions
 
-With the local Supabase stack running, set `RSL_SUPABASE_URL`, `RSL_SUPABASE_PUBLISHABLE_KEY`, and `RSL_MAILPIT_URL` using `supabase status`, then run `npm run test:supabase`. The smoke test confirms a signup through Mailpit and uses two independent SDK sessions to verify that both clients can see the same ledger. It creates disposable data in the local database.
+With the local Supabase stack running, set `RSL_SUPABASE_URL`, `RSL_SUPABASE_PUBLISHABLE_KEY`, and `RSL_MAILPIT_URL` using `supabase status`, then run `npm run test:supabase`. The smoke test confirms a signup through Mailpit and uses two independent SDK sessions to verify that both clients can see the same ledger, including a recorded contribution, its correction, and the final payout. It creates disposable data in the local database.
 
 ## Source layout and maintenance
 
