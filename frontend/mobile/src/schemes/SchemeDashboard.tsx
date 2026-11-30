@@ -18,6 +18,7 @@ export function SchemeDashboard({ repository, membership, ledger, userId }: { re
   const [amount, setAmount] = useState('');
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
+  const [manage, setManage] = useState(false);
 
   const refresh = useCallback(async () => {
     try {
@@ -51,35 +52,41 @@ export function SchemeDashboard({ repository, membership, ledger, userId }: { re
     }
   }
 
-  const selectedScheme = schemes?.find(scheme => scheme.id === selected);
+  const selectedScheme = schemes?.find(scheme => scheme.id === selected) ?? schemes?.[0];
   return <View style={{ gap: 16 }}>
     <View style={ui.card}>
       <Text accessibilityRole="header" style={ui.heading}>Your schemes</Text>
       {schemes === undefined && !message && <Text style={ui.quiet}>Loading schemes…</Text>}
       {schemes?.length === 0 && <Text style={ui.quiet}>Create your first savings scheme or join one with a code.</Text>}
       {schemes?.map(scheme => <Pressable key={scheme.id} accessibilityRole="button"
-        accessibilityState={{ selected: selected === scheme.id }} onPress={() => setSelected(scheme.id)}
-        style={[ui.schemeOption, selected === scheme.id && ui.schemeSelected]}>
-        <Text style={ui.body}>{scheme.name}</Text>
+        accessibilityState={{ selected: selectedScheme?.id === scheme.id }} onPress={() => setSelected(scheme.id)}
+        style={[ui.schemeOption, selectedScheme?.id === scheme.id && ui.schemeSelected]}>
+        <Text style={ui.strong}>{scheme.name}</Text>
         <Text style={ui.quiet}>{formatPKR(scheme.contribution_amount)} per round</Text>
       </Pressable>)}
-      <Button variant="secondary" title="Refresh schemes" onPress={refresh} />
+      <View style={ui.row}>
+        <Button variant="secondary" title="Refresh schemes" onPress={refresh} />
+        {!!schemes?.length && <Button variant="secondary" title={manage ? 'Hide scheme forms' : 'Create or join'} onPress={() => setManage(!manage)} />}
+      </View>
     </View>
+    {(manage || schemes?.length === 0) && <>
+      <View style={ui.card}>
+        <Text accessibilityRole="header" style={ui.heading}>Create a scheme</Text>
+        <TextInput style={ui.input} accessibilityLabel="Scheme name" placeholder="Scheme name" value={name} onChangeText={setName} maxLength={100} />
+        <TextInput style={ui.input} accessibilityLabel="Your display name" placeholder="Your display name" value={displayName} onChangeText={setDisplayName} maxLength={80} />
+        <TextInput style={ui.input} accessibilityLabel="Contribution per round (PKR)" placeholder="Contribution per round (PKR)" value={amount} onChangeText={setAmount} keyboardType="decimal-pad" />
+        <Button title="Create scheme" disabled={busy} onPress={submit} />
+      </View>
+      <JoinForm repository={membership} onJoined={refresh} />
+    </>}
+    {!!message && <Text style={ui.quiet} accessibilityLiveRegion="polite">{message}</Text>}
     {selectedScheme && <>
       <View style={ui.hero}>
         <Text accessibilityRole="header" style={ui.title}>{selectedScheme.name}</Text>
-        <Text style={ui.subtitle}>{formatPKR(selectedScheme.contribution_amount)} per round</Text>
+        <Text style={ui.subtitle}>Contribution per round</Text>
+        <Text style={ui.strong}>{formatPKR(selectedScheme.contribution_amount)}</Text>
       </View>
       <MemberPanel key={selectedScheme.id} repository={membership} ledger={ledger} schemeId={selectedScheme.id} userId={userId} />
     </>}
-    <View style={ui.card}>
-      <Text accessibilityRole="header" style={ui.heading}>Create a scheme</Text>
-      <TextInput style={ui.input} accessibilityLabel="Scheme name" placeholder="Scheme name" value={name} onChangeText={setName} maxLength={100} />
-      <TextInput style={ui.input} accessibilityLabel="Your display name" placeholder="Your display name" value={displayName} onChangeText={setDisplayName} maxLength={80} />
-      <TextInput style={ui.input} accessibilityLabel="Contribution per round (PKR)" placeholder="Contribution per round (PKR)" value={amount} onChangeText={setAmount} keyboardType="decimal-pad" />
-      <Button title="Create scheme" disabled={busy} onPress={submit} />
-      <Text accessibilityLiveRegion="polite">{message}</Text>
-    </View>
-    <JoinForm repository={membership} onJoined={refresh} />
   </View>;
 }

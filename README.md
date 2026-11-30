@@ -7,8 +7,23 @@ Rotating-Savings-Ledger is a web and mobile app for tracking rotating savings co
 - **Web** — React, TypeScript and Vite
 - **Mobile** — React Native, Expo and SecureStore
 - **Identity and ledger** — Supabase Auth, PostgreSQL, row-level security and transactional SQL functions
-- **Assistant API** — Python, FastAPI and HTTPX with Groq's `openai/gpt-oss-120b`
+- **Assistant API and retrieval** — FastAPI, Groq function calling, BGE text embeddings through FastEmbed, and SQLite vector search through sqlite-vec
 - **Shared client code** — `@supabase/supabase-js`, React hooks and Zod
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Web["React web client"] --> Supabase["Supabase Auth and Data API"]
+    Mobile["Expo mobile client"] --> Supabase
+    Supabase --> Postgres["PostgreSQL membership policies and ledger RPCs"]
+    Web --> API["FastAPI round review"]
+    Mobile --> API
+    API -->|"Caller token and scheme ID"| Supabase
+    API -->|"Function calling and scoped evidence"| Groq["Groq"]
+    API -->|"Semantic guide search"| Index["SQLite vector index"]
+    Guide["Versioned operating guide"] --> BGE["Local BGE embeddings"] --> Index
+```
 
 ## Run locally
 
@@ -38,16 +53,19 @@ cd backend
 python -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements-dev.txt
+python -m rotating_savings_ledger.index_guide
 python -m uvicorn rotating_savings_ledger.main:app --host 0.0.0.0 --port 8100
 ```
 
 Set `VITE_ASSISTANT_URL` and `EXPO_PUBLIC_ASSISTANT_URL` to the reachable FastAPI base URL. Restart the clients to pick up environment changes. Set `WEB_ORIGINS` to the exact web origin or a comma-separated list of allowed origins.
 
-The assistant sends the user's question and up to 12 recent rounds of aggregate ledger data to Groq. The tool result contains contribution amounts, due dates, counts and payout amounts. FastAPI forwards the user's Supabase token to enforce database access and gives Groq a read-only tool. Each question uses at most two model calls. Configure rate limits at the API gateway before making the endpoint broadly available.
+**Review latest round** runs a read-only workflow. FastAPI authorizes the scheme with the signed-in user's Supabase token. Groq calls `read_ledger_summary` and `review_round`. The latter calculates exact totals and payout readiness, then looks up guide passages. The final model call explains the result. Both clients show the calculated figures and the retrieved source excerpts. Free-form questions use the latest 12 rounds of aggregate data.
+
+The index command embeds the sections in the [savings committee operating guide](backend/knowledge/savings-committee-guide.md) and stores vectors and source excerpts in a local SQLite database. Its first run downloads the public BGE model. Build the index during API setup and rebuild it whenever the guide changes. Keep the index and model cache available to the API process. Read the optional path overrides in [backend/.env.example](backend/.env.example). The guide index contains public operating guidance. Private round data stays in Supabase and is fetched per authorized request. Only the question, aggregate round facts and retrieved passages go to Groq. Before release, configure API gateway rate limits.
 
 ## Project guide
 
-Read the [PDF project guide](docs/development/Rotating-Savings-Ledger-Project-Guide.pdf) or its [editable source](docs/development/project-guide.md) for the file reference, code paths, and a guided test session.
+See the [Software Requirements Specification](docs/development/software-requirements.md) for functional and non-functional acceptance checks and course brief coverage. The [editable project guide](docs/development/project-guide.md) explains the code paths. The [printable project guide](docs/development/Rotating-Savings-Ledger-Project-Guide.pdf) documents the ledger baseline.
 
 ## Verify changes
 
@@ -62,7 +80,7 @@ npm run export -w @rotating-savings-ledger/mobile
 (cd backend && python -m pytest -q tests/python)
 ```
 
-The database tests run SQL migrations against embedded PostgreSQL with a minimal Supabase Auth fixture. The FastAPI tests mock Supabase and Groq HTTP responses. The native export checks Android and iOS bundling. Running an Android or iOS build on a device requires the regular Expo toolchain. GitHub Actions runs the suites and builds on pushes and pull requests.
+The database tests run SQL migrations against embedded PostgreSQL with a minimal Supabase Auth fixture. FastAPI tests use service fixtures and exercise a persisted vector index. The native export checks Android and iOS bundling. Device testing requires the Expo toolchain. GitHub Actions runs the automated checks, plus a disposable Supabase and Chromium integration job.
 
 ### Check real Supabase sessions
 
@@ -76,6 +94,7 @@ With the local Supabase stack running, set `RSL_SUPABASE_URL`, `RSL_SUPABASE_PUB
 | `frontend/mobile/src` | Native screens and secure storage configuration |
 | `packages/core/src` | Auth services, repositories, input validation and shared hooks |
 | `backend/rotating_savings_ledger` | FastAPI routes, assistant orchestration and external service clients |
+| `backend/knowledge` | Public operating guide used as the retrieval corpus |
 | `backend/tests` | PostgreSQL and FastAPI regression tests |
 | `supabase/migrations` | Versioned schema, access policies and ledger operations |
 | `supabase/templates` | Auth email templates |

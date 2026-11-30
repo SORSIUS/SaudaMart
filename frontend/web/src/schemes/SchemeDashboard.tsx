@@ -54,7 +54,7 @@ export function SchemeDashboard({ repository, membership, ledger, userId }: { re
     }
   }
 
-  const selectedScheme = schemes?.find(scheme => scheme.id === selected);
+  const selectedScheme = schemes?.find(scheme => scheme.id === selected) ?? schemes?.[0];
 
   return <div className="dashboard">
     <aside className="scheme-sidebar" aria-label="Scheme selection">
@@ -67,7 +67,7 @@ export function SchemeDashboard({ repository, membership, ledger, userId }: { re
         {schemes?.length === 0 && <p>Create your first savings scheme or join one with a code.</p>}
         {schemes && schemes.length > 0 && <ul className="scheme-list">{schemes.map(scheme =>
           <li key={scheme.id}>
-            <button className="scheme-option" aria-pressed={selected === scheme.id} onClick={() => setSelected(scheme.id)}>
+            <button className="scheme-option" aria-pressed={selectedScheme?.id === scheme.id} onClick={() => setSelected(scheme.id)}>
               <strong>{scheme.name}</strong>
               <span>{formatPKR(scheme.contribution_amount)} per round</span>
             </button>
@@ -90,7 +90,10 @@ export function SchemeDashboard({ repository, membership, ledger, userId }: { re
       {selectedScheme ? <>
         <div className="scheme-header">
           <h2>{selectedScheme.name}</h2>
-          <p>{formatPKR(selectedScheme.contribution_amount)} per round</p>
+          <div className="scheme-amount">
+            <span>Contribution per round</span>
+            <strong>{formatPKR(selectedScheme.contribution_amount)}</strong>
+          </div>
         </div>
         <MemberPanel key={selectedScheme.id} repository={membership} ledger={ledger} schemeId={selectedScheme.id} userId={userId} />
       </> : <section className="panel empty-workspace">

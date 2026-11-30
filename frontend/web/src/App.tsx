@@ -37,8 +37,12 @@ export function App() {
     </header>
     <main className={session ? 'workspace' : 'auth-layout'}>
       {!session && <div className="auth-intro">
-        <h1>Rotating Savings Ledger</h1>
-        <p>Track what each member contributes and where every payout goes.</p>
+        <h1>Keep your committee’s accounts in order.</h1>
+        <p>See what’s due, record contributions, and give every member the same view of the ledger.</p>
+        <ul className="auth-features">
+          <li>Contributions and due dates</li>
+          <li>Payouts and correction history</li>
+        </ul>
       </div>}
       {session && <h1 className="visually-hidden">Rotating Savings Ledger workspace</h1>}
       {!configured ? <section className="panel"><h2>Connect your workspace</h2><p>Configure the Supabase URL and publishable key to connect.</p></section>

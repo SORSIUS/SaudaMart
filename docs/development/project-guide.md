@@ -6,7 +6,7 @@ Project walkthrough and file reference • November 30, 2026
 
 The React and Expo apps share the TypeScript account services, repositories and views’ data logic in packages/core. Both apps authenticate with Supabase. Repositories use each client’s session to read scheme data or call PostgreSQL functions. Access policies limit the visible rows to the user’s schemes. Owner-only operations validate the actor in SQL and record changes inside database transactions.
 
-The FastAPI assistant is optional. It forwards the caller’s token to Supabase to fetch a scoped summary and sends that summary through a read-only Groq tool. The backend retains the provider key.
+The FastAPI assistant is optional. It forwards the caller’s token to Supabase to fetch a scoped summary. Groq calls two functions to read it and review the round. The review calculates totals and retrieves matching excerpts from the versioned public guide. A final answer is returned with numeric evidence and source excerpts. The backend retains the provider key.
 
 ## Start with these paths
 
@@ -14,6 +14,7 @@ The FastAPI assistant is optional. It forwards the caller’s token to Supabase 
 - Mobile starts in frontend/mobile/index.ts and renders frontend/mobile/src/App.tsx.
 - Follow a ledger write from LedgerPanel to useLedger, then LedgerRepository, then the corresponding SQL function in supabase/migrations.
 - Follow an assistant question from AssistantPanel to AssistantClient, the FastAPI ask route, LedgerAgent and GroqChat.
+- Follow index creation from `index_guide.py` to `GuideIndex.py` and `backend/knowledge/savings-committee-guide.md`. During review, `round_review.py` computes the payout state, and `GuideIndex.search` returns cited guide sections.
 - Use README.md for setup and docs/qa/test-report.md for the test matrix. The architecture PDF contains the diagrams.
 
 ## Working through a test session
@@ -22,7 +23,7 @@ The FastAPI assistant is optional. It forwards the caller’s token to Supabase 
 - Register two accounts and verify the emails in Mailpit. As owner, create a scheme and share an invitation code. Join as the other member.
 - Open a round, record the contributions, undo and re-record one, then record the payout. Verify the member sees the same round and its audit history.
 - Run npm test, npm run test:db, npm run typecheck, npm run build and the Expo export. Use the QA report for the live Supabase and browser commands.
-- For the optional assistant, run the backend tests with pytest. Live provider testing requires a Groq key on the server.
+- For the optional assistant, build the guide index, then run the backend tests with pytest. Select **Review latest round** and compare the result to the ledger and retrieved evidence. Live provider testing requires a Groq key on the server.
 
 ## Reading the file reference
 
@@ -174,9 +175,15 @@ The reference covers versioned project files. Each entry describes the file’s 
 - `backend/rotating_savings_ledger/agent/AskRequest.py`
   Validates the question and selected scheme identifier.
 - `backend/rotating_savings_ledger/agent/LedgerAgent.py`
-  Orchestrates the read-only model tool call and answer. It validates the requested tool and supplies only the authorized summary. Named functions include `answer` handles the model tool request and final answer.
+  Runs the two read-only tool calls in order and returns the model explanation with the computed review and retrieved sources.
 - `backend/rotating_savings_ledger/agent/ReadLedgerTool.py`
-  Defines the read_ledger_summary tool schema used by the model.
+  Declares the summary and round-review function schemas.
+- `backend/rotating_savings_ledger/agent/round_review.py`
+  Computes the payout state, exact collected and outstanding totals, and the guide topic for the selected round.
+- `backend/rotating_savings_ledger/GuideIndex.py`
+  Embeds the public operating guide and stores sections and vectors in SQLite. Reads the persisted index for cosine similarity searches.
+- `backend/rotating_savings_ledger/index_guide.py`
+  Builds the local guide index using the configured paths.
 - `backend/rotating_savings_ledger/agent/__init__.py`
   Declares a Python package for imports.
 - `backend/rotating_savings_ledger/clients/GroqChat.py`
@@ -205,7 +212,11 @@ The reference covers versioned project files. Each entry describes the file’s 
 - `backend/tests/ledger.test.mjs`
   Checks payout rules, attribution, corrections and assistant summary visibility.
 - `backend/tests/python/test_assistant.py`
-  Tests FastAPI through a fake provider and database transport, including rate limits and invalid responses. Named functions include `respond` returns stubbed HTTP responses in tests.
+  Tests authorization, tool sequencing, validated round selection and service errors with HTTP fixtures.
+- `backend/tests/python/test_guide.py`
+  Checks persisted SQLite vector lookups and deterministic round totals.
+- `backend/tests/browser/workspace_contract.py`
+  Exercises the built workspace and real FastAPI retrieval in Chromium against disposable Supabase and Groq fixtures.
 - `backend/tests/schemes.test.mjs`
   Checks membership isolation and invitation creation, use and revocation.
 - `backend/tests/supabase/confirmSignup.mjs`

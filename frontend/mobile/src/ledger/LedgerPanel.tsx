@@ -28,23 +28,30 @@ export function LedgerPanel({ repository, schemeId, userId, owner, members }: Le
         if (await save(() => repository.open(schemeId, date))) setDate('');
       }} />
     </>}
-    <View style={ui.row}>
-      <Text>Show paid-out rounds</Text>
+    {rounds.length > 0 && <View style={ui.row}>
+      <Text style={ui.body}>Show paid-out rounds</Text>
       <Switch accessibilityLabel="Show paid-out rounds" value={showPaid} onValueChange={setShowPaid} />
-    </View>
+    </View>}
+    {loaded && rounds.length === 0 && <Text style={ui.quiet}>No rounds yet. {owner ? 'Open the first round when the members are ready.' : 'Rounds appear here when the owner opens them.'}</Text>}
     {rounds.length > 0 && visibleRounds.length === 0 && <Text>All rounds have paid out.</Text>}
     {visibleRounds.map(round => {
       const payout = Array.isArray(round.payouts) ? round.payouts[0] : round.payouts;
       const status = getRoundStatus(round);
+      const progress = Math.min(100, round.payments.length * 100 / Math.max(1, round.round_members.length));
       return <View key={round.round_no} style={ui.card}>
-        <Text accessibilityRole="header" style={ui.heading}>Round {round.round_no} · {round.due_date} · {status}</Text>
-        <Text>{round.payments.length}/{round.round_members.length} paid · {formatPKR(round.contribution_amount)} each</Text>
+        <Text accessibilityRole="header" style={ui.heading}>Round {round.round_no} · {round.due_date}</Text>
+        <Text style={ui.strong}>{status}</Text>
+        <Text style={ui.quiet}>{round.payments.length}/{round.round_members.length} paid · {formatPKR(round.contribution_amount)} each</Text>
+        <View style={ui.progressTrack} accessible accessibilityRole="progressbar" accessibilityLabel="Contributions recorded"
+          accessibilityValue={{ min: 0, max: 100, now: Math.round(progress) }}>
+          <View style={[ui.progressFill, { width: `${progress}%` }]} />
+        </View>
         {payout && <Text>Paid out {formatPKR(payout.amount)} to {members.find(member => member.user_id === payout.recipient_id)?.display_name ?? 'member'}</Text>}
         {payout && <Text>{formatEntryAttribution(payout, members)}</Text>}
         {round.round_members.map(({ member_id }) => {
           const name = members.find(member => member.user_id === member_id)?.display_name ?? 'Member';
           const payment = round.payments.find(payment => payment.member_id === member_id);
-          return <View key={member_id}>
+          return <View key={member_id} style={ui.ledgerRow}>
             <Text>{name} · {payment ? 'Paid' : 'Due'}</Text>
             {payment && <Text>{formatEntryAttribution(payment, members)}</Text>}
             {owner && payment && !payout && <Button variant="secondary" title="Undo contribution" disabled={busy} onPress={() => {

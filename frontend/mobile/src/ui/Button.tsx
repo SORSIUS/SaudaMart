@@ -13,6 +13,6 @@ export function Button({ title, onPress, disabled = false, variant = 'primary' }
       ui.button, primary ? ui.primaryButton : ui.secondaryButton,
       (pressed || disabled) && { opacity: disabled ? .55 : .8 }
     ]}>
-    <Text style={[ui.buttonText, { color: primary ? '#ffffff' : palette.teal }]}>{title}</Text>
+    <Text style={[ui.buttonText, { color: primary ? '#f6f7ee' : palette.teal }]}>{title}</Text>
   </Pressable>;
 }

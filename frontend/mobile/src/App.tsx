@@ -39,10 +39,11 @@ export function App() {
   }, []);
 
   return <KeyboardAvoidingView style={ui.screen} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <StatusBar barStyle="dark-content" />
     <ScrollView contentContainerStyle={[ui.content, { paddingTop: Platform.OS === 'ios' ? 64 : (StatusBar.currentHeight ?? 20) + 12 }]} keyboardShouldPersistTaps="handled">
     <View style={ui.hero}>
       <Text accessibilityRole="header" style={ui.title}>Rotating Savings Ledger</Text>
-      {session && <Text style={ui.subtitle}>{session.user.email}</Text>}
+      <Text style={ui.subtitle}>{session ? session.user.email : 'See what’s due and keep a shared record of contributions and payouts.'}</Text>
     </View>
     {!account || !schemes || !membership || !ledger ? <Text>Configure the Supabase URL and publishable key to connect.</Text>
       : session === undefined ? <Text>Loading account…</Text>

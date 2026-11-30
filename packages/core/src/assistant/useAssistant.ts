@@ -1,19 +1,20 @@
 import { useState } from 'react';
 import { errorMessage } from '../auth/errorMessage.ts';
-import type { AssistantClient } from './AssistantClient.ts';
+import type { AssistantClient, AssistantResult } from './AssistantClient.ts';
 
 export function useAssistant(client: AssistantClient, schemeId: string) {
   const [question, setQuestion] = useState('');
-  const [answer, setAnswer] = useState('');
+  const [result, setResult] = useState<AssistantResult>();
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
 
-  async function ask() {
+  async function ask(reviewLatest = false) {
     setMessage('');
-    setAnswer('');
+    setResult(undefined);
     setBusy(true);
     try {
-      setAnswer(await client.ask(schemeId, question));
+      const input = reviewLatest ? 'Review the latest round and explain what is needed before recording a payout.' : question;
+      setResult(await client.ask(schemeId, input, reviewLatest));
     } catch (error) {
       setMessage(errorMessage(error));
     } finally {
@@ -21,5 +22,5 @@ export function useAssistant(client: AssistantClient, schemeId: string) {
     }
   }
 
-  return { question, setQuestion, answer, message, busy, ask };
+  return { question, setQuestion, result, message, busy, ask };
 }
