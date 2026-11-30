@@ -4,8 +4,11 @@ import { AccountService } from '@hisaab/core/auth/AccountService';
 import { errorMessage } from '@hisaab/core/auth/errorMessage';
 import { subscribeSession } from '@hisaab/core/auth/subscribeSession';
 import { AccountForm } from './auth/AccountForm';
+import { SchemeDashboard } from './schemes/SchemeDashboard';
+import { SchemeRepository } from '@hisaab/core/schemes/SchemeRepository';
 import { client } from './config/client';
 
+const schemes = client && new SchemeRepository(client);
 const account = client && new AccountService(client);
 
 export function App() {
@@ -15,12 +18,13 @@ export function App() {
 
   return <main>
     <header><h1>Scheme Hisaab</h1></header>
-    {!account ? <p>Configure the Supabase URL and publishable key to connect.</p>
+    {!account || !schemes ? <p>Configure the Supabase URL and publishable key to connect.</p>
       : session === undefined ? <p role="status">Loading account…</p>
       : session ? <section>
         <p>{session.user.email}</p>
         <button className="secondary" onClick={() => account.signOut().catch(error => setMessage(errorMessage(error)))}>Sign out</button>
         <p role="status">{message}</p>
+        <SchemeDashboard key={session.user.id} repository={schemes} />
       </section> : <AccountForm account={account} />}
   </main>;
 }

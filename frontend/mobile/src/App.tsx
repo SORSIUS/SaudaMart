@@ -5,8 +5,11 @@ import { AccountService } from '@hisaab/core/auth/AccountService';
 import { errorMessage } from '@hisaab/core/auth/errorMessage';
 import { subscribeSession } from '@hisaab/core/auth/subscribeSession';
 import { AccountForm } from './auth/AccountForm';
+import { SchemeDashboard } from './schemes/SchemeDashboard';
+import { SchemeRepository } from '@hisaab/core/schemes/SchemeRepository';
 import { client } from './config/client';
 
+const schemes = client && new SchemeRepository(client);
 const account = client && new AccountService(client);
 
 export function App() {
@@ -29,12 +32,13 @@ export function App() {
 
   return <ScrollView contentContainerStyle={{ padding: 24, paddingTop: 72, gap: 16 }} keyboardShouldPersistTaps="handled">
     <Text accessibilityRole="header" style={{ fontSize: 32, fontWeight: '700' }}>Scheme Hisaab</Text>
-    {!account ? <Text>Configure the Supabase URL and publishable key to connect.</Text>
+    {!account || !schemes ? <Text>Configure the Supabase URL and publishable key to connect.</Text>
       : session === undefined ? <Text>Loading account…</Text>
       : session ? <>
         <Text>{session.user.email}</Text>
         <Button title="Sign out" onPress={() => account.signOut().catch(error => setMessage(errorMessage(error)))} />
         <Text accessibilityLiveRegion="polite">{message}</Text>
+        <SchemeDashboard key={session.user.id} repository={schemes} />
       </> : <AccountForm account={account} />}
   </ScrollView>;
 }
