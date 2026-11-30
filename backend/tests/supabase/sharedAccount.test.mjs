@@ -45,8 +45,12 @@ test('two independently signed-in clients share the same account and ledger', { 
   const webLedger = new LedgerRepository(web);
   await webLedger.open(scheme, '2026-12-20');
   const mobileLedger = new LedgerRepository(mobile);
-  await mobileLedger.pay(scheme, 1, mobileSession.user.id);
+  await Promise.all([
+    mobileLedger.pay(scheme, 1, mobileSession.user.id),
+    webLedger.pay(scheme, 1, webSession.user.id)
+  ]);
   const [recordedRound] = await webLedger.list(scheme);
+  assert.equal(recordedRound.payments.length, 1);
   const original = recordedRound.payments[0];
   assert.equal(original.recorded_by, mobileSession.user.id);
   await webLedger.correctContribution(scheme, 1, webSession.user.id, original.entry_id);

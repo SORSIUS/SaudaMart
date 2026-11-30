@@ -47,6 +47,8 @@ The assistant sends the user's question and up to 12 recent rounds of aggregate 
 
 ## Verify changes
 
+See the [functional and non-functional test report](docs/qa/test-report.md) for coverage and browser test instructions.
+
 ```sh
 npm test
 npm run test:db
