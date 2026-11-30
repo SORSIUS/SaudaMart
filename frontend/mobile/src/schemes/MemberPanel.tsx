@@ -27,6 +27,6 @@ export function MemberPanel({ repository, ledger, schemeId, userId }: { reposito
     {code !== '' && <InvitationCode key={code} code={code} />}
     <Text accessibilityLiveRegion="polite">{message}</Text>
     {assistant && <AssistantPanel client={assistant} schemeId={schemeId} />}
-    <LedgerPanel repository={ledger} schemeId={schemeId} owner={owner} members={members} />
+    <LedgerPanel repository={ledger} schemeId={schemeId} userId={userId} owner={owner} members={members} />
   </View>;
 }

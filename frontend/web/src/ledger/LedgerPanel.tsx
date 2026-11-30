@@ -1,3 +1,5 @@
+import { getOutstandingRounds } from '@rotating-savings-ledger/core/ledger/getOutstandingRounds';
+import { PersonalDues } from './PersonalDues';
 import { formatEntryAttribution } from '@rotating-savings-ledger/core/ledger/formatEntryAttribution';
 import { useRefreshOnResume } from '../lifecycle/useRefreshOnResume';
 import { getRoundStatus } from '@rotating-savings-ledger/core/ledger/getRoundStatus';
@@ -6,8 +8,8 @@ import { useLedger } from '@rotating-savings-ledger/core/ledger/useLedger';
 import type { LedgerPanelProps } from '@rotating-savings-ledger/core/ledger/LedgerPanelProps';
 import { formatPKR } from '@rotating-savings-ledger/core/schemes/formatPKR';
 
-export function LedgerPanel({ repository, schemeId, owner, members }: LedgerPanelProps) {
-  const { rounds, message, busy, refresh, save } = useLedger(repository, schemeId);
+export function LedgerPanel({ repository, schemeId, userId, owner, members }: LedgerPanelProps) {
+  const { rounds, loaded, message, busy, refresh, save } = useLedger(repository, schemeId);
   useRefreshOnResume(refresh);
   const [date, setDate] = useState('');
   const [showPaid, setShowPaid] = useState(true);
@@ -16,6 +18,7 @@ export function LedgerPanel({ repository, schemeId, owner, members }: LedgerPane
   return <section>
     <h3>Rounds and payments</h3>
     <button className="secondary" disabled={busy} onClick={refresh}>Refresh ledger</button>
+    {loaded && <PersonalDues rounds={getOutstandingRounds(rounds, userId)} />}
     {owner && <form onSubmit={async event => {
       event.preventDefault();
       if (await save(() => repository.open(schemeId, date))) setDate('');

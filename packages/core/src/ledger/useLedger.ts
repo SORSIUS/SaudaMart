@@ -4,6 +4,7 @@ import type { LedgerRepository } from './LedgerRepository.ts';
 
 export function useLedger(repository: LedgerRepository, schemeId: string) {
   const [rounds, setRounds] = useState<Awaited<ReturnType<LedgerRepository['list']>>>([]);
+  const [loaded, setLoaded] = useState(false);
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -15,6 +16,7 @@ export function useLedger(repository: LedgerRepository, schemeId: string) {
       const records = await repository.list(schemeId);
       if (requestId === latestRead.current) {
         setRounds(records);
+        setLoaded(true);
         setReadError('');
       }
     } catch (error) {
@@ -38,5 +40,5 @@ export function useLedger(repository: LedgerRepository, schemeId: string) {
     }
   }
 
-  return { rounds, message: message || readError, busy, refresh, save };
+  return { rounds, loaded, message: message || readError, busy, refresh, save };
 }
