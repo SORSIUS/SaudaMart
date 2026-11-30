@@ -1,9 +1,13 @@
+import type { MembershipRepository } from '@hisaab/core/schemes/MembershipRepository';
+import { MemberPanel } from './MemberPanel';
+import { JoinForm } from './JoinForm';
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { errorMessage } from '@hisaab/core/auth/errorMessage';
 import { formatPKR } from '@hisaab/core/schemes/formatPKR';
 import type { SchemeRepository } from '@hisaab/core/schemes/SchemeRepository';
 
-export function SchemeDashboard({ repository }: { repository: SchemeRepository }) {
+export function SchemeDashboard({ repository, membership, userId }: { repository: SchemeRepository; membership: MembershipRepository; userId: string }) {
+  const [selected, setSelected] = useState<string>();
   const [schemes, setSchemes] = useState<Awaited<ReturnType<SchemeRepository['list']>>>();
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
@@ -53,9 +57,11 @@ export function SchemeDashboard({ repository }: { repository: SchemeRepository }
       <h2>Your schemes</h2>
       {schemes?.length === 0 && <p>Create your first savings scheme.</p>}
       {schemes && schemes.length > 0 && <ul>{schemes.map(scheme =>
-        <li key={scheme.id}>{scheme.name} · {formatPKR(scheme.contribution_amount)} per round</li>)}</ul>}
+        <li key={scheme.id}><button className="secondary" onClick={() => setSelected(scheme.id)}>{scheme.name}</button> · {formatPKR(scheme.contribution_amount)} per round</li>)}</ul>}
       <button className="secondary" onClick={refresh}>Refresh schemes</button>
     </section>
+    {selected && <MemberPanel key={selected} repository={membership} schemeId={selected} userId={userId} />}
+    <JoinForm repository={membership} onJoined={refresh} />
     <form onSubmit={submit}>
       <h2>Create a scheme</h2>
       <label>Scheme name<input name="name" maxLength={100} required /></label>

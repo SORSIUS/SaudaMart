@@ -1,0 +1,33 @@
+import { useCallback, useEffect, useState } from 'react';
+import { errorMessage } from '../auth/errorMessage.ts';
+import type { MembershipRepository } from './MembershipRepository.ts';
+
+export function useMembership(repository: MembershipRepository, schemeId: string) {
+  const [members, setMembers] = useState<Awaited<ReturnType<MembershipRepository['list']>>>([]);
+  const [code, setCode] = useState('');
+  const [message, setMessage] = useState('');
+  const [busy, setBusy] = useState(false);
+  const refresh = useCallback(async () => {
+    setMessage('');
+    try {
+      setMembers(await repository.list(schemeId));
+    } catch (error) {
+      setMessage(errorMessage(error));
+    }
+  }, [repository, schemeId]);
+  useEffect(() => { void refresh(); }, [refresh]);
+
+  async function invite() {
+    setBusy(true);
+    setMessage('');
+    try {
+      setCode(await repository.invite(schemeId));
+    } catch (error) {
+      setMessage(errorMessage(error));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return { members, invite, refresh, code, message, busy };
+}

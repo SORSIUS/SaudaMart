@@ -1,1 +1,1 @@
-{"name":"@hisaab/core","private":true,"type":"module","exports":{"./*":"./src/*.ts"},"scripts":{"typecheck":"tsc -p tsconfig.json"},"dependencies":{"@supabase/supabase-js":"^2.95.0","zod":"^4.3.0"}}
+{"name":"@hisaab/core","private":true,"type":"module","exports":{"./*":"./src/*.ts"},"scripts":{"typecheck":"tsc -p tsconfig.json"},"dependencies":{"@supabase/supabase-js":"^2.95.0","zod":"^4.3.0"},"peerDependencies":{"react":"^19.2.0"}}
