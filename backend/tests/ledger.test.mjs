@@ -26,3 +26,21 @@ test('round snapshots, owner-only writes, retries and fully funded payouts', asy
   assert.equal((await db.query('select amount from payouts')).rows[0].amount, '100.15');
   assert.equal((await db.query('select amount from payments')).rows.length, 1);
 });
+
+test('agent summary respects caller visibility and omits personal identifiers', async t => {
+  const db = await createDatabase();
+  t.after(() => db.close());
+  const owner = '11111111-1111-1111-1111-111111111111';
+  const outsider = '22222222-2222-2222-2222-222222222222';
+  await db.query('insert into auth.users values ($1), ($2)', [owner, outsider]);
+  await db.exec('set role authenticated');
+  await db.query("select set_config('request.jwt.claim.sub', $1, false)", [owner]);
+  const { rows: [{ id }] } = await db.query("select create_scheme('Private title', 250, 'Private name') as id");
+  await db.query("select open_round($1, '2026-12-15')", [id]);
+  const { rows: [{ summary }] } = await db.query('select agent_ledger_summary($1) as summary', [id]);
+  assert.deepEqual(summary, { currency: 'PKR', rounds: [{
+    round_no: 1, due_date: '2026-12-15', contribution_amount: 250, participants: 1, paid: 0, payout_amount: null
+  }] });
+  await db.query("select set_config('request.jwt.claim.sub', $1, false)", [outsider]);
+  assert.equal((await db.query('select agent_ledger_summary($1) as summary', [id])).rows[0].summary, null);
+});
