@@ -9,7 +9,8 @@ import { subscribeSession } from '@hisaab/core/auth/subscribeSession';
 import { AccountForm } from './auth/AccountForm';
 import { SchemeDashboard } from './schemes/SchemeDashboard';
 import { SchemeRepository } from '@hisaab/core/schemes/SchemeRepository';
-import { client } from './config/client';
+import { RecoveryForm } from './auth/RecoveryForm';
+import { client, recovery } from './config/client';
 
 const ledger = client && new LedgerRepository(client);
 const membership = client && new MembershipRepository(client);
@@ -18,6 +19,7 @@ const account = client && new AccountService(client);
 
 export function App() {
   const [session, setSession] = useState<Session | null>();
+  const [reset, setReset] = useState(false);
   const [message, setMessage] = useState('');
   useEffect(() => {
     if (!client) return;
@@ -43,6 +45,13 @@ export function App() {
         <Button title="Sign out" onPress={() => account.signOut().catch(error => setMessage(errorMessage(error)))} />
         <Text accessibilityLiveRegion="polite">{message}</Text>
         <SchemeDashboard key={session.user.id} repository={schemes} membership={membership} ledger={ledger} userId={session.user.id} />
-      </> : <AccountForm account={account} />}
+      </> : reset && recovery ? <RecoveryForm recovery={recovery} onBack={changed => {
+        setReset(false);
+        setMessage(changed ? 'Password updated. Sign in with your new password.' : '');
+      }} /> : <>
+        <AccountForm account={account} />
+        {recovery && <Button title="Forgot password?" onPress={() => setReset(true)} />}
+        <Text accessibilityLiveRegion="polite">{message}</Text>
+      </>}
   </ScrollView>;
 }

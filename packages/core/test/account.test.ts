@@ -14,3 +14,25 @@ test('registration validates passwords and normalizes the account email', async 
   assert.equal(await account.authenticate('signUp', ' Ada@Example.test ', 'long password'), null);
   assert.deepEqual(calls, [{ email: 'ada@example.test', password: 'long password' }]);
 });
+
+test('password recovery validates input and ends the temporary recovery session', async () => {
+  const { PasswordRecovery } = await import('../src/auth/PasswordRecovery.ts');
+  const methods = [];
+  const recovery = new PasswordRecovery({ auth: {
+    async verifyOtp(input) {
+      methods.push(input.type);
+      return { error: null };
+    },
+    async updateUser() {
+      methods.push('update');
+      return { error: null };
+    },
+    async signOut() {
+      methods.push('signOut');
+      return { error: null };
+    }
+  } });
+  await assert.rejects(recovery.reset('ada@example.test', 'abc', 'long password'));
+  await recovery.reset('ada@example.test', '123456', 'long password');
+  assert.deepEqual(methods, ['recovery', 'update', 'signOut']);
+});
