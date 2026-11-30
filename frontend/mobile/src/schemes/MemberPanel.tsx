@@ -15,7 +15,7 @@ export function MemberPanel({ repository, ledger, schemeId, userId }: { reposito
     <Button title="Refresh members" onPress={refresh} />
     {owner &&
       <Button title="Generate invitation" disabled={busy} onPress={invite} />}
-    {code && <Text selectable>Share this single-use code within 24 hours {code}</Text>}
+    {Boolean(code) && <Text selectable>Share this single-use code within 24 hours {code}</Text>}
     <Text accessibilityLiveRegion="polite">{message}</Text>
     {assistant && <AssistantPanel client={assistant} schemeId={schemeId} />}
     <LedgerPanel repository={ledger} schemeId={schemeId} owner={owner} members={members} />

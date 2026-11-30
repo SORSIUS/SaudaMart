@@ -1,6 +1,8 @@
 import httpx
-from fastapi import HTTPException, Request
-from fastapi.security import HTTPAuthorizationCredentials
+from typing import Annotated
+
+from fastapi import Depends, HTTPException, Request
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from ..agent.AskRequest import AskRequest
 from ..agent.LedgerAgent import LedgerAgent
@@ -8,7 +10,14 @@ from ..clients.GroqChat import GroqChat
 from ..clients.SupabaseLedger import SupabaseLedger
 
 
-async def ask(request: Request, body: AskRequest, credentials: HTTPAuthorizationCredentials):
+bearer = HTTPBearer()
+
+
+async def ask(
+    request: Request,
+    body: AskRequest,
+    credentials: Annotated[HTTPAuthorizationCredentials, Depends(bearer)],
+):
     settings = request.app.state.settings
     if not (settings.supabase_url and settings.supabase_key and settings.groq_key):
         raise HTTPException(503, "The ledger assistant has not been configured.")

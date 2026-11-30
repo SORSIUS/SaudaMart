@@ -1,0 +1,78 @@
+# Scheme Hisaab
+
+Scheme Hisaab is a web and mobile app for tracking rotating savings committees. Members use one account across both apps. The owner creates a scheme, invites members, opens rounds and records contributions and payouts. The app records payments made outside the app.
+
+## Stack
+
+- **Web** — React, TypeScript and Vite
+- **Mobile** — React Native, Expo and SecureStore
+- **Identity and ledger** — Supabase Auth, PostgreSQL, row-level security and transactional SQL functions
+- **Assistant API** — Python, FastAPI and HTTPX with Groq's `openai/gpt-oss-120b`
+- **Shared client code** — `@supabase/supabase-js`, React hooks and Zod
+
+## Run locally
+
+Use Node.js 24, Python 3.12, Docker and the [Supabase CLI](https://supabase.com/docs/guides/local-development/cli/getting-started).
+
+```sh
+npm ci
+supabase start
+supabase status
+```
+
+Copy `frontend/web/.env.example` and `frontend/mobile/.env.example` to `.env` in their respective folders. Set each app's Supabase URL and publishable key using the local CLI output. Both apps must point to the same project. On a physical phone, replace localhost with the development computer's LAN address and use the same reachable network. Android Emulator usually reaches its host through `10.0.2.2`.
+
+```sh
+npm run dev -w @hisaab/web
+npm run start -w @hisaab/mobile
+```
+
+Verify development emails in the Mailpit inbox listed by `supabase status`. In hosted Supabase, set the Auth Site URL to the deployed web app and configure SMTP for verification and recovery. In the hosted **Reset Password** email template, use the contents of [recovery.html](supabase/templates/recovery.html) so both apps can accept an email code.
+
+### Start the assistant
+
+The ledger works with the assistant disabled. To enable it, configure the FastAPI process from `backend/.env.example`. Use the Supabase publishable key for that same project and store one Groq key in the API host's secret store. For local testing, set those variables in the shell that launches FastAPI. The `.env.example` file documents the variables and is never loaded automatically.
+
+```sh
+cd backend
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements-dev.txt
+python -m uvicorn hisaab.main:app --host 0.0.0.0 --port 8100
+```
+
+Set `VITE_ASSISTANT_URL` and `EXPO_PUBLIC_ASSISTANT_URL` to the reachable FastAPI base URL. Restart the clients to pick up environment changes. Set `WEB_ORIGINS` to the exact web origin or a comma-separated list of allowed origins.
+
+The assistant sends the user's question and up to 12 recent rounds of aggregate ledger data to Groq. The tool result contains contribution amounts, due dates, counts and payout amounts. FastAPI forwards the user's Supabase token to enforce database access and gives Groq a read-only tool. Each question uses at most two model calls. Configure rate limits at the API gateway before making the endpoint broadly available.
+
+## Verify changes
+
+```sh
+npm test
+npm run test:db
+npm run typecheck
+npm run build
+npm run export -w @hisaab/mobile
+(cd backend && python -m pytest -q tests/python)
+```
+
+The database tests run SQL migrations against embedded PostgreSQL with a minimal Supabase Auth fixture. The FastAPI tests mock Supabase and Groq HTTP responses. The Android export checks Expo bundling. Running an Android or iOS build on a device requires the regular Expo toolchain. GitHub Actions runs the suites and builds on pushes and pull requests.
+
+## Source layout and maintenance
+
+| Directory | Responsibility |
+| --- | --- |
+| `frontend/web/src` | Browser screens and configuration |
+| `frontend/mobile/src` | Native screens and secure storage configuration |
+| `packages/core/src` | Auth services, repositories, input validation and shared hooks |
+| `backend/hisaab` | FastAPI routes, assistant orchestration and external service clients |
+| `backend/tests` | PostgreSQL and FastAPI regression tests |
+| `supabase/migrations` | Versioned schema, access policies and ledger operations |
+| `supabase/templates` | Auth email templates |
+| `docs/architecture` | Architecture and relationship diagrams |
+
+Keep frontend features in their own folders. Put each reusable function, hook, component and service class in a dedicated file. Keep class methods with the class that owns them. Add database changes in a new dated migration. Validate each feature locally and commit it with its tests before starting another.
+
+Money is tracked in PKR with database decimal values. A round snapshots its participants when it opens. Each round member can have one fixed contribution. Owners can record one payout after all contributions are recorded. Membership controls visibility across both apps.
+
+For hosted Supabase, link the intended project and apply migrations with `supabase db push`. Use the same hosted project configuration for the web build, mobile build and FastAPI service.
