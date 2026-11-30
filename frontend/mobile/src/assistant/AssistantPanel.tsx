@@ -1,0 +1,14 @@
+import { Button, Text, TextInput, View } from 'react-native';
+import type { AssistantClient } from '@hisaab/core/assistant/AssistantClient';
+import { useAssistant } from '@hisaab/core/assistant/useAssistant';
+
+export function AssistantPanel({ client, schemeId }: { client: AssistantClient; schemeId: string }) {
+  const { question, setQuestion, answer, message, busy, ask } = useAssistant(client, schemeId);
+
+  return <View style={{ gap: 8 }}>
+    <Text accessibilityRole="header">Ledger assistant</Text>
+    <TextInput accessibilityLabel="Question about the latest 12 rounds" placeholder="Question about the latest 12 rounds" value={question} onChangeText={setQuestion} maxLength={500} />
+    <Button title={busy ? 'Checking ledger…' : 'Ask the assistant'} disabled={busy || !question.trim()} onPress={ask} />
+    <Text accessibilityLiveRegion="polite" selectable>{message || answer}</Text>
+  </View>;
+}

@@ -1,3 +1,5 @@
+import { AssistantPanel } from '../assistant/AssistantPanel';
+import { assistant } from '../config/assistant';
 import type { LedgerRepository } from '@hisaab/core/ledger/LedgerRepository';
 import { LedgerPanel } from '../ledger/LedgerPanel';
 import { Button, Text, View } from 'react-native';
@@ -15,6 +17,7 @@ export function MemberPanel({ repository, ledger, schemeId, userId }: { reposito
       <Button title="Generate invitation" disabled={busy} onPress={invite} />}
     {code && <Text selectable>Share this single-use code within 24 hours {code}</Text>}
     <Text accessibilityLiveRegion="polite">{message}</Text>
+    {assistant && <AssistantPanel client={assistant} schemeId={schemeId} />}
     <LedgerPanel repository={ledger} schemeId={schemeId} owner={owner} members={members} />
   </View>;
 }

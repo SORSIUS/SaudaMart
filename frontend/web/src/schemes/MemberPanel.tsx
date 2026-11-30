@@ -1,3 +1,5 @@
+import { AssistantPanel } from '../assistant/AssistantPanel';
+import { assistant } from '../config/assistant';
 import type { LedgerRepository } from '@hisaab/core/ledger/LedgerRepository';
 import { LedgerPanel } from '../ledger/LedgerPanel';
 import { useMembership } from '@hisaab/core/schemes/useMembership';
@@ -14,6 +16,7 @@ export function MemberPanel({ repository, ledger, schemeId, userId }: { reposito
       <button disabled={busy} onClick={invite}>Generate invitation</button>}
     {code && <p>Share this single-use code within 24 hours <code>{code}</code></p>}
     <p role="status">{message}</p>
+    {assistant && <AssistantPanel client={assistant} schemeId={schemeId} />}
     <LedgerPanel repository={ledger} schemeId={schemeId} owner={owner} members={members} />
   </section>;
 }
