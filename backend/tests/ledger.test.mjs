@@ -25,6 +25,13 @@ test('round snapshots, owner-only writes, retries and fully funded payouts', asy
   await db.query('select record_payout($1, 1, $2)', [id, owner]);
   assert.equal((await db.query('select amount from payouts')).rows[0].amount, '100.15');
   assert.equal((await db.query('select amount from payments')).rows.length, 1);
+  await db.query("select set_config('request.jwt.claim.sub', $1, false)", [member]);
+  for (const table of ['payments', 'payouts']) {
+    const { rows } = await db.query(`select recorded_by, recorded_at from ${table}`);
+    assert.equal(rows.length, 1);
+    assert.equal(rows[0].recorded_by, owner);
+    assert.ok(rows[0].recorded_at instanceof Date);
+  }
 });
 
 test('agent summary respects caller visibility and omits personal identifiers', async t => {

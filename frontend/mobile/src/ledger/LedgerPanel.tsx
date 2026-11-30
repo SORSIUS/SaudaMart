@@ -1,3 +1,4 @@
+import { formatEntryAttribution } from '@rotating-savings-ledger/core/ledger/formatEntryAttribution';
 import { useRefreshOnResume } from '../lifecycle/useRefreshOnResume';
 import { getRoundStatus } from '@rotating-savings-ledger/core/ledger/getRoundStatus';
 import { useState } from 'react';
@@ -34,12 +35,14 @@ export function LedgerPanel({ repository, schemeId, owner, members }: LedgerPane
         <Text accessibilityRole="header">Round {round.round_no} · {round.due_date} · {status}</Text>
         <Text>{round.payments.length}/{round.round_members.length} paid · {formatPKR(round.contribution_amount)} each</Text>
         {payout && <Text>Paid out {formatPKR(payout.amount)} to {members.find(member => member.user_id === payout.recipient_id)?.display_name ?? 'member'}</Text>}
+        {payout && <Text>{formatEntryAttribution(payout, members)}</Text>}
         {round.round_members.map(({ member_id }) => {
           const name = members.find(member => member.user_id === member_id)?.display_name ?? 'Member';
-          const paid = round.payments.some(payment => payment.member_id === member_id);
+          const payment = round.payments.find(payment => payment.member_id === member_id);
           return <View key={member_id}>
-            <Text>{name} · {paid ? 'Paid' : 'Due'}</Text>
-            {owner && !paid && <Button title="Record contribution" disabled={busy} onPress={() => save(() => repository.pay(schemeId, round.round_no, member_id))} />}
+            <Text>{name} · {payment ? 'Paid' : 'Due'}</Text>
+            {payment && <Text>{formatEntryAttribution(payment, members)}</Text>}
+            {owner && !payment && <Button title="Record contribution" disabled={busy} onPress={() => save(() => repository.pay(schemeId, round.round_no, member_id))} />}
             {owner && status === 'Ready for payout' && <Button title={`Record payout to ${name}`} disabled={busy} onPress={() => {
               Alert.alert('Record payout', `Record the payout to ${name}?`, [
                 { text: 'Cancel', style: 'cancel' },

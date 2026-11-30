@@ -10,7 +10,7 @@ export class LedgerRepository {
 
   async list(schemeId: string) {
     const { data, error } = await this.client.from('rounds')
-      .select('round_no, due_date, contribution_amount, round_members(member_id), payments(member_id,amount), payouts(recipient_id,amount)')
+      .select('round_no, due_date, contribution_amount, round_members(member_id), payments(member_id,amount,recorded_at,recorded_by), payouts(recipient_id,amount,recorded_at,recorded_by)')
       .eq('scheme_id', schemeId).order('round_no', { ascending: false });
     if (error) throw error;
     return data;

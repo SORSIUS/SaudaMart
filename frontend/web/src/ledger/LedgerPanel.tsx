@@ -1,3 +1,4 @@
+import { formatEntryAttribution } from '@rotating-savings-ledger/core/ledger/formatEntryAttribution';
 import { useRefreshOnResume } from '../lifecycle/useRefreshOnResume';
 import { getRoundStatus } from '@rotating-savings-ledger/core/ledger/getRoundStatus';
 import { useState } from 'react';
@@ -34,12 +35,14 @@ export function LedgerPanel({ repository, schemeId, owner, members }: LedgerPane
         <h4>Round {round.round_no} · {round.due_date} · {status}</h4>
         <p>{round.payments.length}/{round.round_members.length} paid · {formatPKR(round.contribution_amount)} each</p>
         {payout && <p>Paid out {formatPKR(payout.amount)} to {members.find(member => member.user_id === payout.recipient_id)?.display_name ?? 'member'}</p>}
+        {payout && <p>{formatEntryAttribution(payout, members)}</p>}
         <ul>{round.round_members.map(({ member_id }) => {
           const name = members.find(member => member.user_id === member_id)?.display_name ?? 'Member';
-          const paid = round.payments.some(payment => payment.member_id === member_id);
+          const payment = round.payments.find(payment => payment.member_id === member_id);
           return <li key={member_id}>
-            {name} · {paid ? 'Paid' : 'Due'}{' '}
-            {owner && !paid && <button disabled={busy} onClick={() => save(() => repository.pay(schemeId, round.round_no, member_id))}>Record contribution</button>}
+            {name} · {payment ? 'Paid' : 'Due'}{' '}
+            {payment && <p>{formatEntryAttribution(payment, members)}</p>}
+            {owner && !payment && <button disabled={busy} onClick={() => save(() => repository.pay(schemeId, round.round_no, member_id))}>Record contribution</button>}
             {owner && status === 'Ready for payout' && <button disabled={busy} onClick={() => {
               if (window.confirm(`Record the payout to ${name}?`)) void save(() => repository.payout(schemeId, round.round_no, member_id));
             }}>Record payout to {name}</button>}
