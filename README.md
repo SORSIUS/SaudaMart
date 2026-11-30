@@ -1,6 +1,6 @@
 # Rotating-Savings-Ledger
 
-Rotating-Savings-Ledger is a web and mobile app for tracking rotating savings committees. Members use one account across both apps. The owner creates a scheme, invites members, opens rounds and records contributions and payouts. The app records payments made outside the app.
+Rotating-Savings-Ledger is a web and mobile app for tracking rotating savings committees. Members use one account across both apps. The owner creates a scheme, invites members, opens rounds and records contributions and payouts. Owners can copy invitation codes on the web or share them through the mobile share sheet. Both apps show round progress and can hide paid-out rounds. The app records payments made outside the app.
 
 ## Stack
 

@@ -1,3 +1,4 @@
+import { InvitationCode } from './InvitationCode';
 import { AssistantPanel } from '../assistant/AssistantPanel';
 import { assistant } from '../config/assistant';
 import type { LedgerRepository } from '@rotating-savings-ledger/core/ledger/LedgerRepository';
@@ -14,7 +15,7 @@ export function MemberPanel({ repository, ledger, schemeId, userId }: { reposito
     <button className="secondary" onClick={refresh}>Refresh members</button>{' '}
     {owner &&
       <button disabled={busy} onClick={invite}>Generate invitation</button>}
-    {code && <p>Share this single-use code within 24 hours <code>{code}</code></p>}
+    {code !== '' && <InvitationCode key={code} code={code} />}
     <p role="status">{message}</p>
     {assistant && <AssistantPanel client={assistant} schemeId={schemeId} />}
     <LedgerPanel repository={ledger} schemeId={schemeId} owner={owner} members={members} />
