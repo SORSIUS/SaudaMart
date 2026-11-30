@@ -19,5 +19,11 @@ digraph Backend {
   web -> api [label="HTTPS + token"];
   mobile -> api [label="HTTPS + token"];
   note [shape=note, label="Sign up on mobile, verify email, then sign in on the web\nwith the same email and password. Both sessions identify the same user.\nDifferent networks work. Login and sync require internet access.", fillcolor="#fff4d9"];
+  fastapi [label="FastAPI assistant\nPasses caller token to summary API", fillcolor="#dceefc"];
+  groq [label="Groq · GPT-OSS 120B\nRead-only tool and aggregate results", fillcolor="#fff4d9"];
+  web -> fastapi [label="Ask about ledger"];
+  mobile -> fastapi [label="Ask about ledger"];
+  fastapi -> api [label="Read selected scheme summary"];
+  fastapi -> groq [label="Bounded tool calls"];
   db -> note [style=invis];
 }
