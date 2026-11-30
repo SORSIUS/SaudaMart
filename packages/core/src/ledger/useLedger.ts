@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { errorMessage } from '../auth/errorMessage.ts';
 import type { LedgerRepository } from './LedgerRepository.ts';
 
@@ -7,12 +7,18 @@ export function useLedger(repository: LedgerRepository, schemeId: string) {
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
 
+  const [readError, setReadError] = useState('');
+  const latestRead = useRef(0);
   const refresh = useCallback(async () => {
-    setMessage('');
+    const requestId = ++latestRead.current;
     try {
-      setRounds(await repository.list(schemeId));
+      const records = await repository.list(schemeId);
+      if (requestId === latestRead.current) {
+        setRounds(records);
+        setReadError('');
+      }
     } catch (error) {
-      setMessage(errorMessage(error));
+      if (requestId === latestRead.current) setReadError(errorMessage(error));
     }
   }, [repository, schemeId]);
   useEffect(() => { void refresh(); }, [refresh]);
@@ -32,5 +38,5 @@ export function useLedger(repository: LedgerRepository, schemeId: string) {
     }
   }
 
-  return { rounds, message, busy, refresh, save };
+  return { rounds, message: message || readError, busy, refresh, save };
 }

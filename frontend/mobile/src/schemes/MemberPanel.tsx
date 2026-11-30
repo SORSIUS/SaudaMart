@@ -1,3 +1,4 @@
+import { useRefreshOnResume } from '../lifecycle/useRefreshOnResume';
 import { InvitationCode } from './InvitationCode';
 import { AssistantPanel } from '../assistant/AssistantPanel';
 import { assistant } from '../config/assistant';
@@ -9,6 +10,7 @@ import type { MembershipRepository } from '@rotating-savings-ledger/core/schemes
 
 export function MemberPanel({ repository, ledger, schemeId, userId }: { repository: MembershipRepository; ledger: LedgerRepository; schemeId: string; userId: string }) {
   const { members, invite, refresh, code, message, busy } = useMembership(repository, schemeId);
+  useRefreshOnResume(refresh);
   const owner = members.some(member => member.user_id === userId && member.role === 'owner');
   return <View style={{ gap: 8 }}>
     <Text accessibilityRole="header">Members</Text>

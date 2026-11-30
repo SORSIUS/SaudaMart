@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { errorMessage } from '../auth/errorMessage.ts';
 import type { MembershipRepository } from './MembershipRepository.ts';
 
@@ -7,12 +7,18 @@ export function useMembership(repository: MembershipRepository, schemeId: string
   const [code, setCode] = useState('');
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
+  const [readError, setReadError] = useState('');
+  const latestRead = useRef(0);
   const refresh = useCallback(async () => {
-    setMessage('');
+    const requestId = ++latestRead.current;
     try {
-      setMembers(await repository.list(schemeId));
+      const records = await repository.list(schemeId);
+      if (requestId === latestRead.current) {
+        setMembers(records);
+        setReadError('');
+      }
     } catch (error) {
-      setMessage(errorMessage(error));
+      if (requestId === latestRead.current) setReadError(errorMessage(error));
     }
   }, [repository, schemeId]);
   useEffect(() => { void refresh(); }, [refresh]);
@@ -29,5 +35,5 @@ export function useMembership(repository: MembershipRepository, schemeId: string
     }
   }
 
-  return { members, invite, refresh, code, message, busy };
+  return { members, invite, refresh, code, message: message || readError, busy };
 }

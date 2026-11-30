@@ -1,3 +1,4 @@
+import { useRefreshOnResume } from '../lifecycle/useRefreshOnResume';
 import { getRoundStatus } from '@rotating-savings-ledger/core/ledger/getRoundStatus';
 import { useState } from 'react';
 import { useLedger } from '@rotating-savings-ledger/core/ledger/useLedger';
@@ -6,6 +7,7 @@ import { formatPKR } from '@rotating-savings-ledger/core/schemes/formatPKR';
 
 export function LedgerPanel({ repository, schemeId, owner, members }: LedgerPanelProps) {
   const { rounds, message, busy, refresh, save } = useLedger(repository, schemeId);
+  useRefreshOnResume(refresh);
   const [date, setDate] = useState('');
   const [showPaid, setShowPaid] = useState(true);
   const visibleRounds = showPaid ? rounds : rounds.filter(round => getRoundStatus(round) !== 'Paid out');
