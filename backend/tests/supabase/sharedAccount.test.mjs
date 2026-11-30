@@ -1,0 +1,57 @@
+import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+import test from 'node:test';
+import { createClient } from '@supabase/supabase-js';
+import { AccountService } from '../../../packages/core/src/auth/AccountService.ts';
+import { LedgerRepository } from '../../../packages/core/src/ledger/LedgerRepository.ts';
+import { SchemeRepository } from '../../../packages/core/src/schemes/SchemeRepository.ts';
+import { confirmSignup } from './confirmSignup.mjs';
+
+test('two independently signed-in clients share the same account and ledger', { timeout: 45_000 }, async t => {
+  const { RSL_SUPABASE_URL, RSL_SUPABASE_PUBLISHABLE_KEY, RSL_MAILPIT_URL } = process.env;
+  assert.ok(RSL_SUPABASE_URL && RSL_SUPABASE_PUBLISHABLE_KEY && RSL_MAILPIT_URL,
+    'Set RSL_SUPABASE_URL, RSL_SUPABASE_PUBLISHABLE_KEY and RSL_MAILPIT_URL from the local Supabase stack.');
+  const api = new URL(RSL_SUPABASE_URL);
+  const mail = new URL(RSL_MAILPIT_URL);
+  for (const url of [api, mail]) {
+    assert.ok(['localhost', '127.0.0.1', '[::1]'].includes(url.hostname), 'Use a local test stack.');
+  }
+  const options = { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } };
+  const mobile = createClient(api.origin, RSL_SUPABASE_PUBLISHABLE_KEY, options);
+  const web = createClient(api.origin, RSL_SUPABASE_PUBLISHABLE_KEY, options);
+  const mobileAccount = new AccountService(mobile);
+  const webAccount = new AccountService(web);
+  t.after(async () => {
+    await Promise.allSettled([mobileAccount.signOut(), webAccount.signOut()]);
+  });
+
+  const stamp = randomUUID();
+  const email = `smoke-${stamp}@example.com`;
+  const password = randomUUID();
+  assert.equal(await mobileAccount.authenticate('signUp', email, password), null, 'Enable email confirmations.');
+  await confirmSignup(mail, api, email);
+
+  const mobileSession = await mobileAccount.authenticate('signIn', email, password);
+  const webSession = await webAccount.authenticate('signIn', email, password);
+  assert.ok(mobileSession && webSession);
+  assert.equal(webSession.user.id, mobileSession.user.id);
+  assert.notEqual(webSession.refresh_token, mobileSession.refresh_token);
+
+  const mobileSchemes = new SchemeRepository(mobile);
+  const webSchemes = new SchemeRepository(web);
+  const scheme = await mobileSchemes.create({ name: `Smoke ${stamp}`, amount: '1500.25', displayName: 'Owner' });
+  assert.ok((await webSchemes.list()).some(row => row.id === scheme));
+
+  const webLedger = new LedgerRepository(web);
+  await webLedger.open(scheme, '2026-12-20');
+  const mobileLedger = new LedgerRepository(mobile);
+  await mobileLedger.pay(scheme, 1, mobileSession.user.id);
+  await webLedger.payout(scheme, 1, webSession.user.id);
+  const [round] = await mobileLedger.list(scheme);
+  assert.equal(round.payments.length, 1);
+  const payout = Array.isArray(round.payouts) ? round.payouts[0] : round.payouts;
+  assert.equal(Number(payout.amount), 1500.25);
+
+  await mobileAccount.signOut();
+  assert.ok((await webSchemes.list()).some(row => row.id === scheme));
+});

@@ -58,6 +58,10 @@ npm run export -w @rotating-savings-ledger/mobile
 
 The database tests run SQL migrations against embedded PostgreSQL with a minimal Supabase Auth fixture. The FastAPI tests mock Supabase and Groq HTTP responses. The native export checks Android and iOS bundling. Running an Android or iOS build on a device requires the regular Expo toolchain. GitHub Actions runs the suites and builds on pushes and pull requests.
 
+### Check real Supabase sessions
+
+With the local Supabase stack running, set `RSL_SUPABASE_URL`, `RSL_SUPABASE_PUBLISHABLE_KEY`, and `RSL_MAILPIT_URL` using `supabase status`, then run `npm run test:supabase`. The smoke test confirms a signup through Mailpit and uses two independent SDK sessions to verify that both clients can see the same ledger. It creates disposable data in the local database.
+
 ## Source layout and maintenance
 
 | Directory | Responsibility |
