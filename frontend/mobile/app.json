@@ -1,0 +1,1 @@
+{"expo":{"name":"Scheme Hisaab","slug":"scheme-hisaab","scheme":"schemehisaab","android":{"package":"com.schemehisaab.app"},"ios":{"bundleIdentifier":"com.schemehisaab.app"},"plugins":["expo-secure-store"]}}

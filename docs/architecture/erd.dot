@@ -1,0 +1,25 @@
+digraph ERD {
+  graph [label="Scheme Hisaab | Entity–relationship diagram\nProposed rotating savings committee model", labelloc=t, fontsize=23, fontname="DejaVu Sans", bgcolor="#f5f8fc", pad=.35, ranksep=.6, nodesep=.6];
+  node [shape=record, style="rounded,filled", fillcolor="white", color="#7892a8", fontname="DejaVu Sans", fontsize=11];
+  edge [dir=both, arrowtail=tee, arrowhead=crow, color="#46667f", fontname="DejaVu Sans", fontcolor="#28465e", fontsize=9, arrowsize=.65];
+  auth [label="{auth.users (managed)|PK id\lemail\l}", fillcolor="#dceefc"];
+  profile [label="{profiles|PK/FK user_id\ldisplay_name\l}"];
+  scheme [label="{schemes|PK id\lFK created_by → profiles\lname, currency\lcontribution_amount\l}"];
+  member [label="{scheme_members|PK scheme_id + user_id\lFK scheme_id → schemes\lFK user_id → profiles\lrole (owner or member)\l}"];
+  round [label="{rounds|PK scheme_id + round_no\lFK scheme_id → schemes\ldue_date\l}"];
+  payment [label="{payments|PK scheme_id + round_no + member_id\lFK scheme_id + round_no → rounds\lFK scheme_id + member_id → scheme_members\lamount, recorded_at\l}", fillcolor="#ddf3e8"];
+  payout [label="{payouts|PK scheme_id + round_no\lFK scheme_id + round_no → rounds\lFK scheme_id + recipient_id → scheme_members\lamount, recorded_at\l}", fillcolor="#ddf3e8"];
+  auth -> profile [arrowhead=tee, label="1 to 0..1"];
+  profile -> scheme [label="creates"];
+  profile -> member [label="joins"];
+  scheme -> member [label="has members"];
+  scheme -> round [label="has rounds"];
+  {rank=same; member; round}
+  member -> payment [label="contributes"];
+  round -> payment [label="has payments"];
+  member -> payout [label="receives"];
+  round -> payout [arrowhead=tee, label="1 to 0..1"];
+  {rank=same; payment; payout}
+  notes [shape=note, label="Crow's foot = zero or many. Every child references one parent per FK.\nComposite foreign keys keep contributions and payouts within the same scheme.\nMVP assumes one recorded payment per member per round and one payout per round.", fillcolor="#fff4d9"];
+  {payment payout} -> notes [style=invis];
+}

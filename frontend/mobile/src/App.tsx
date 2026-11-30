@@ -1,0 +1,40 @@
+import { useEffect, useState } from 'react';
+import { AppState, Button, ScrollView, Text } from 'react-native';
+import type { Session } from '@supabase/supabase-js';
+import { AccountService } from '@hisaab/core/auth/AccountService';
+import { errorMessage } from '@hisaab/core/auth/errorMessage';
+import { subscribeSession } from '@hisaab/core/auth/subscribeSession';
+import { AccountForm } from './auth/AccountForm';
+import { client } from './config/client';
+
+const account = client && new AccountService(client);
+
+export function App() {
+  const [session, setSession] = useState<Session | null>();
+  const [message, setMessage] = useState('');
+  useEffect(() => {
+    if (!client) return;
+    const auth = client.auth;
+    const unsubscribe = subscribeSession(client, setSession);
+    const subscription = AppState.addEventListener('change', state => {
+      if (state === 'active') void auth.startAutoRefresh();
+      else void auth.stopAutoRefresh();
+    });
+    return () => {
+      unsubscribe();
+      subscription.remove();
+      void auth.stopAutoRefresh();
+    };
+  }, []);
+
+  return <ScrollView contentContainerStyle={{ padding: 24, paddingTop: 72, gap: 16 }} keyboardShouldPersistTaps="handled">
+    <Text accessibilityRole="header" style={{ fontSize: 32, fontWeight: '700' }}>Scheme Hisaab</Text>
+    {!account ? <Text>Configure the Supabase URL and publishable key to connect.</Text>
+      : session === undefined ? <Text>Loading account…</Text>
+      : session ? <>
+        <Text>{session.user.email}</Text>
+        <Button title="Sign out" onPress={() => account.signOut().catch(error => setMessage(errorMessage(error)))} />
+        <Text accessibilityLiveRegion="polite">{message}</Text>
+      </> : <AccountForm account={account} />}
+  </ScrollView>;
+}

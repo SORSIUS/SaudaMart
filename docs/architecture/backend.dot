@@ -1,0 +1,23 @@
+digraph Backend {
+  graph [label="Scheme Hisaab | Backend architecture\nOne online project for both apps", labelloc=t, fontsize=23, fontname="DejaVu Sans", bgcolor="#f5f8fc", pad=.35, nodesep=.45, ranksep=.65];
+  node [shape=box, style="rounded,filled", fillcolor=white, color="#7892a8", fontname="DejaVu Sans", fontsize=11, margin=".20,.14"];
+  edge [color="#46667f", fontcolor="#28465e", fontname="DejaVu Sans", fontsize=10];
+  web [label="Web app\nBrowser session"];
+  mobile [label="Mobile app\nDevice session"];
+  {rank=same; web; mobile}
+  subgraph cluster_cloud {
+    label="Shared Supabase project"; fontname="DejaVu Sans"; color="#7892a8"; style=rounded;
+    auth [label="Supabase Auth\nEmail/password, verification and reset\nIssues a separate session per login", fillcolor="#dceefc"];
+    api [label="Supabase Data API and RPC\nValidate access token\nRun database reads and transactional writes", fillcolor="#dceefc"];
+    db [label="PostgreSQL\nShared profiles, schemes and ledger\nRow-level security checks user and scheme membership", fillcolor="#ddf3e8"];
+    {rank=same; auth; api}
+    auth -> api [label="Trusted token issuer", style=dashed];
+    api -> db [label="Act as the signed-in user"];
+  }
+  web -> auth [label="HTTPS login"];
+  mobile -> auth [label="HTTPS login"];
+  web -> api [label="HTTPS + token"];
+  mobile -> api [label="HTTPS + token"];
+  note [shape=note, label="Sign up on mobile, verify email, then sign in on the web\nwith the same email and password. Both sessions identify the same user.\nDifferent networks work. Login and sync require internet access.", fillcolor="#fff4d9"];
+  db -> note [style=invis];
+}

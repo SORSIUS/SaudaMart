@@ -1,0 +1,20 @@
+digraph Frontend {
+  graph [label="Scheme Hisaab | Frontend architecture\nPlatform-specific screens and a common backend contract", labelloc=t, fontsize=22, fontname="DejaVu Sans", bgcolor="#f5f8fc", pad=.35, nodesep=.45, ranksep=.48];
+  node [shape=box, style="rounded,filled", fillcolor=white, color="#7892a8", fontname="DejaVu Sans", fontsize=11, margin=".20,.14"];
+  edge [color="#46667f", fontname="DejaVu Sans", fontsize=10];
+  web [label="Web app · React (proposed)\nResponsive routes and browser session"];
+  mobile [label="Mobile app · Expo / React Native (proposed)\nNative navigation and secure device session storage"];
+  {rank=same; web; mobile}
+  auth [label="Account screens\nSign up, verify, sign in, reset password"];
+  scheme [label="Scheme screens\nDashboard, members, rounds, payments and payouts"];
+  {rank=same; auth; scheme}
+  state [label="Per-app session and data state\nRestore session, refresh data on entry or focus\nRefresh affected views after a successful save\nClear account data on sign-out", fillcolor="#dceefc"];
+  data [label="Supabase client in each app\nCommon types, validation rules and API contract\nPublic project configuration and signed-in session", fillcolor="#dceefc"];
+  backend [label="Supabase Auth + Data API\nServer confirmation determines whether a write succeeded", fillcolor="#ddf3e8"];
+  offline [shape=note, label="When offline, show connection status and any already-loaded data.\nRequire a connection for login and writes. Refresh when reconnected.", fillcolor="#fff4d9"];
+  web -> {auth scheme};
+  mobile -> {auth scheme};
+  {auth scheme} -> state;
+  state -> data -> backend;
+  backend -> offline [style=invis];
+}
