@@ -8,7 +8,7 @@ import { useMembership } from '@rotating-savings-ledger/core/schemes/useMembersh
 import type { MembershipRepository } from '@rotating-savings-ledger/core/schemes/MembershipRepository';
 
 export function MemberPanel({ repository, ledger, schemeId, userId }: { repository: MembershipRepository; ledger: LedgerRepository; schemeId: string; userId: string }) {
-  const { members, invite, refresh, code, message, busy } = useMembership(repository, schemeId);
+  const { members, invite, revokeInvites, refresh, code, message, busy } = useMembership(repository, schemeId);
   useRefreshOnResume(refresh);
   const owner = members.some(member => member.user_id === userId && member.role === 'owner');
   return <section>
@@ -17,6 +17,9 @@ export function MemberPanel({ repository, ledger, schemeId, userId }: { reposito
     <button className="secondary" onClick={refresh}>Refresh members</button>{' '}
     {owner &&
       <button disabled={busy} onClick={invite}>Generate invitation</button>}
+    {owner && <button className="secondary" disabled={busy} onClick={() => {
+      if (window.confirm('Revoke all unused invitations for this scheme?')) void revokeInvites();
+    }}>Revoke unused invitations</button>}
     {code !== '' && <InvitationCode key={code} code={code} />}
     <p role="status">{message}</p>
     {assistant && <AssistantPanel client={assistant} schemeId={schemeId} />}

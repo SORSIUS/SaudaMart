@@ -35,5 +35,19 @@ export function useMembership(repository: MembershipRepository, schemeId: string
     }
   }
 
-  return { members, invite, refresh, code, message: message || readError, busy };
+  async function revokeInvites() {
+    setBusy(true);
+    setMessage('');
+    try {
+      await repository.revokeInvites(schemeId);
+      setCode('');
+      setMessage('Unused invitations revoked.');
+    } catch (error) {
+      setMessage(errorMessage(error));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return { members, invite, revokeInvites, refresh, code, message: message || readError, busy };
 }

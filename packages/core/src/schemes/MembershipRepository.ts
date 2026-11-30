@@ -17,6 +17,11 @@ export class MembershipRepository {
     return data as string;
   }
 
+  async revokeInvites(schemeId: string) {
+    const { error } = await this.client.rpc('revoke_scheme_invites', { p_scheme: schemeId });
+    if (error) throw error;
+  }
+
   async join(code: string, displayName: string) {
     const input = z.object({
       code: z.uuid({ error: 'Enter the full invitation code.' }),
