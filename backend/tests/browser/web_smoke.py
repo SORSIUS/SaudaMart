@@ -3,6 +3,7 @@ import json
 import os
 import re
 import time
+from pathlib import Path
 from urllib.parse import urlparse
 from urllib.request import urlopen
 
@@ -11,12 +12,40 @@ from playwright.sync_api import expect, sync_playwright
 WEB = os.getenv("RSL_WEB_URL", "http://127.0.0.1:5173")
 MAIL = os.getenv("RSL_MAILPIT_URL", "http://127.0.0.1:54324")
 AXE = os.getenv("RSL_AXE_SCRIPT")
+WEB_DIST = os.getenv("RSL_WEB_DIST")
+SCREENSHOT = os.getenv("RSL_SCREENSHOT")
 for address in (WEB, MAIL):
     assert urlparse(address).hostname in ("localhost", "127.0.0.1", "::1"), "Use a disposable local stack."
 PASSWORD = "Safe-test-password-2026"
 STAMP = str(int(time.time()))
 OWNER = f"owner-{STAMP}@example.com"
 MEMBER = f"member-{STAMP}@example.com"
+
+
+def new_context(browser, **options):
+    context = browser.new_context(**options)
+    if WEB_DIST:
+        output = Path(WEB_DIST).resolve()
+
+        def serve_build(route):
+            path = urlparse(route.request.url).path.removeprefix("/")
+            asset = (output / (path or "index.html")).resolve()
+            if asset.is_relative_to(output) and asset.is_file():
+                route.fulfill(path=str(asset))
+            else:
+                route.fulfill(status=404)
+
+        context.route(f"{WEB}/**", serve_build)
+        context.route("http://localhost:5173/**", serve_build)
+        api = os.environ["RSL_SUPABASE_URL"]
+        assert urlparse(api).hostname in ("localhost", "127.0.0.1", "::1")
+
+        def forward_api(route):
+            response = route.fetch(max_redirects=0)
+            route.fulfill(response=response)
+
+        context.route(f"{api}/**", forward_api)
+    return context
 
 
 def email_message(address, subject):
@@ -59,18 +88,20 @@ def sign_in(page, address, password=PASSWORD):
 with sync_playwright() as playwright:
     browser = playwright.chromium.launch(executable_path=os.getenv("RSL_CHROMIUM"))
     for address in (OWNER, MEMBER):
-        onboard = browser.new_context()
+        onboard = new_context(browser)
         register(onboard.new_page(), address)
         onboard.close()
 
-    owner = browser.new_context(permissions=["clipboard-read", "clipboard-write"]).new_page()
-    member = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True).new_page()
+    owner = new_context(browser, permissions=["clipboard-read", "clipboard-write"]).new_page()
+    member = new_context(browser, viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True).new_page()
     sign_in(owner, OWNER)
     owner.get_by_label("Scheme name").fill("QA committee")
     owner.get_by_label("Contribution per round (PKR)").fill("1500.25")
     owner.get_by_role("heading", name="Create a scheme").locator("..").get_by_label("Your display name").fill("Organizer")
     owner.get_by_role("button", name="Create scheme").click()
-    owner.get_by_role("button", name="QA committee").click()
+    selected = owner.get_by_role("button", name=re.compile(r"^QA committee"))
+    expect(selected).to_have_attribute("aria-pressed", "true")
+    expect(owner.get_by_role("heading", name="QA committee", exact=True)).to_be_visible()
     owner.get_by_role("button", name="Generate invitation").click()
     code = owner.locator("code").inner_text()
 
@@ -78,11 +109,11 @@ with sync_playwright() as playwright:
     expect(owner.get_by_text("Invitation code copied.")).to_be_visible()
     assert owner.evaluate("navigator.clipboard.readText()") == code
     sign_in(member, MEMBER)
-    expect(member.get_by_role("button", name="QA committee")).to_have_count(0)
+    expect(member.get_by_role("button", name=re.compile(r"^QA committee"))).to_have_count(0)
     member.get_by_label("Invitation code").fill(code)
     member.get_by_role("heading", name="Join a scheme").locator("..").get_by_label("Your display name").fill("Participant")
     member.get_by_role("button", name="Join scheme").click()
-    member.get_by_role("button", name="QA committee").click()
+    member.get_by_role("button", name=re.compile(r"^QA committee")).click()
     expect(member.get_by_text("Participant (member)")).to_be_visible()
     expect(member.get_by_role("button", name="Generate invitation")).to_have_count(0)
 
@@ -118,6 +149,8 @@ with sync_playwright() as playwright:
     assert member.evaluate("document.documentElement.scrollWidth === innerWidth")
     member.get_by_label("Show paid-out rounds").check()
 
+    if SCREENSHOT:
+        owner.screenshot(path=SCREENSHOT, full_page=True)
     if AXE:
         for tab in (owner, member):
             tab.add_script_tag(path=AXE)
@@ -125,7 +158,7 @@ with sync_playwright() as playwright:
             assert not violations, f"Accessibility violations at {tab.viewport_size}: {violations}"
             print(f"No axe violations at {tab.viewport_size}", flush=True)
     member.get_by_role("button", name="Sign out", exact=True).click()
-    keyboard = browser.new_context().new_page()
+    keyboard = new_context(browser).new_page()
     keyboard.goto(WEB)
     expect(keyboard.get_by_label("Email", exact=True)).to_be_visible()
     keyboard.keyboard.press("Tab")
@@ -143,6 +176,6 @@ with sync_playwright() as playwright:
     member.get_by_role("button", name="Set password").click()
     expect(member.get_by_text("Password updated", exact=False)).to_be_visible()
     sign_in(member, MEMBER, PASSWORD + "-changed")
-    expect(member.get_by_role("button", name="QA committee")).to_be_visible()
+    expect(member.get_by_role("button", name=re.compile(r"^QA committee"))).to_be_visible()
     print("Browser smoke passed: verified signup, independent sessions, isolation, invitation, contribution, payout and password recovery.")
     browser.close()

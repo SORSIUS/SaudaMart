@@ -1,10 +1,12 @@
+import { Button } from '../ui/Button';
+import { ui } from '../ui/theme';
 import { getOutstandingRounds } from '@rotating-savings-ledger/core/ledger/getOutstandingRounds';
 import { PersonalDues } from './PersonalDues';
 import { formatEntryAttribution } from '@rotating-savings-ledger/core/ledger/formatEntryAttribution';
 import { useRefreshOnResume } from '../lifecycle/useRefreshOnResume';
 import { getRoundStatus } from '@rotating-savings-ledger/core/ledger/getRoundStatus';
 import { useState } from 'react';
-import { Alert, Button, Switch, Text, TextInput, View } from 'react-native';
+import { Alert, Switch, Text, TextInput, View } from 'react-native';
 import { useLedger } from '@rotating-savings-ledger/core/ledger/useLedger';
 import type { LedgerPanelProps } from '@rotating-savings-ledger/core/ledger/LedgerPanelProps';
 import { formatPKR } from '@rotating-savings-ledger/core/schemes/formatPKR';
@@ -16,17 +18,17 @@ export function LedgerPanel({ repository, schemeId, userId, owner, members }: Le
   const [showPaid, setShowPaid] = useState(true);
   const visibleRounds = showPaid ? rounds : rounds.filter(round => getRoundStatus(round) !== 'Paid out');
 
-  return <View style={{ gap: 8 }}>
-    <Text accessibilityRole="header">Rounds and payments</Text>
-    <Button title="Refresh ledger" disabled={busy} onPress={refresh} />
+  return <View style={{ gap: 14 }}>
+    <Text accessibilityRole="header" style={ui.heading}>Rounds and payments</Text>
+    <Button variant="secondary" title="Refresh ledger" disabled={busy} onPress={refresh} />
     {loaded && <PersonalDues rounds={getOutstandingRounds(rounds, userId)} />}
     {owner && <>
-      <TextInput accessibilityLabel="Due date" placeholder="YYYY-MM-DD" value={date} onChangeText={setDate} />
+      <TextInput style={ui.input} accessibilityLabel="Due date" placeholder="YYYY-MM-DD" value={date} onChangeText={setDate} />
       <Button title="Open round" disabled={busy} onPress={async () => {
         if (await save(() => repository.open(schemeId, date))) setDate('');
       }} />
     </>}
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+    <View style={ui.row}>
       <Text>Show paid-out rounds</Text>
       <Switch accessibilityLabel="Show paid-out rounds" value={showPaid} onValueChange={setShowPaid} />
     </View>
@@ -34,8 +36,8 @@ export function LedgerPanel({ repository, schemeId, userId, owner, members }: Le
     {visibleRounds.map(round => {
       const payout = Array.isArray(round.payouts) ? round.payouts[0] : round.payouts;
       const status = getRoundStatus(round);
-      return <View key={round.round_no} style={{ gap: 8 }}>
-        <Text accessibilityRole="header">Round {round.round_no} · {round.due_date} · {status}</Text>
+      return <View key={round.round_no} style={ui.card}>
+        <Text accessibilityRole="header" style={ui.heading}>Round {round.round_no} · {round.due_date} · {status}</Text>
         <Text>{round.payments.length}/{round.round_members.length} paid · {formatPKR(round.contribution_amount)} each</Text>
         {payout && <Text>Paid out {formatPKR(payout.amount)} to {members.find(member => member.user_id === payout.recipient_id)?.display_name ?? 'member'}</Text>}
         {payout && <Text>{formatEntryAttribution(payout, members)}</Text>}
@@ -45,7 +47,7 @@ export function LedgerPanel({ repository, schemeId, userId, owner, members }: Le
           return <View key={member_id}>
             <Text>{name} · {payment ? 'Paid' : 'Due'}</Text>
             {payment && <Text>{formatEntryAttribution(payment, members)}</Text>}
-            {owner && payment && !payout && <Button title="Undo contribution" disabled={busy} onPress={() => {
+            {owner && payment && !payout && <Button variant="secondary" title="Undo contribution" disabled={busy} onPress={() => {
               Alert.alert('Undo contribution', `Undo the recorded contribution for ${name}?`, [
                 { text: 'Cancel', style: 'cancel' },
                 { text: 'Undo', style: 'destructive', onPress: () => void save(() => repository.correctContribution(schemeId, round.round_no, member_id, payment.entry_id)) }

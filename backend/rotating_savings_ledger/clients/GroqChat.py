@@ -21,4 +21,7 @@ class GroqChat:
             json=payload,
         )
         response.raise_for_status()
-        return response.json()["choices"][0]["message"]
+        message = response.json()["choices"][0]["message"]
+        if not isinstance(message, dict):
+            raise ValueError("Provider did not return a message object")
+        return message

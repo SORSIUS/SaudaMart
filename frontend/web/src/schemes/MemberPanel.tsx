@@ -11,18 +11,22 @@ export function MemberPanel({ repository, ledger, schemeId, userId }: { reposito
   const { members, invite, revokeInvites, refresh, code, message, busy } = useMembership(repository, schemeId);
   useRefreshOnResume(refresh);
   const owner = members.some(member => member.user_id === userId && member.role === 'owner');
-  return <section>
+  return <div className="scheme-panels">
+    <section className="panel member-panel">
     <h3>Members</h3>
-    <ul>{members.map(member => <li key={member.user_id}>{member.display_name} ({member.role})</li>)}</ul>
-    <button className="secondary" onClick={refresh}>Refresh members</button>{' '}
+    <ul className="member-list">{members.map(member => <li key={member.user_id}>{member.display_name} ({member.role})</li>)}</ul>
+    <div className="button-row">
+    <button className="secondary" onClick={refresh}>Refresh members</button>
     {owner &&
       <button disabled={busy} onClick={invite}>Generate invitation</button>}
     {owner && <button className="secondary" disabled={busy} onClick={() => {
       if (window.confirm('Revoke all unused invitations for this scheme?')) void revokeInvites();
     }}>Revoke unused invitations</button>}
+    </div>
     {code !== '' && <InvitationCode key={code} code={code} />}
     <p role="status">{message}</p>
-    {assistant && <AssistantPanel client={assistant} schemeId={schemeId} />}
+    </section>
     <LedgerPanel repository={ledger} schemeId={schemeId} userId={userId} owner={owner} members={members} />
-  </section>;
+    {assistant && <section className="panel"><AssistantPanel client={assistant} schemeId={schemeId} /></section>}
+  </div>;
 }

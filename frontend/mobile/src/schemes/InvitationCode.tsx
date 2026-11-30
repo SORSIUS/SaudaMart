@@ -1,5 +1,7 @@
+import { Button } from '../ui/Button';
+import { ui } from '../ui/theme';
 import { useState } from 'react';
-import { Button, Share, Text, View } from 'react-native';
+import { Share, Text, View } from 'react-native';
 
 export function InvitationCode({ code }: { code: string }) {
   const [message, setMessage] = useState('');
@@ -13,7 +15,7 @@ export function InvitationCode({ code }: { code: string }) {
     }
   }
 
-  return <View style={{ gap: 8 }}>
+  return <View style={ui.dues}>
     <Text selectable>Share this single-use code within 24 hours {code}</Text>
     <Button title="Share invitation code" onPress={share} />
     {message !== '' && <Text accessibilityLiveRegion="polite">{message}</Text>}

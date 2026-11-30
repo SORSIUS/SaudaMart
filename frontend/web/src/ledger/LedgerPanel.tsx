@@ -15,9 +15,9 @@ export function LedgerPanel({ repository, schemeId, userId, owner, members }: Le
   const [showPaid, setShowPaid] = useState(true);
   const visibleRounds = showPaid ? rounds : rounds.filter(round => getRoundStatus(round) !== 'Paid out');
 
-  return <section>
-    <h3>Rounds and payments</h3>
-    <button className="secondary" disabled={busy} onClick={refresh}>Refresh ledger</button>
+  return <section className="panel ledger-panel">
+    <div className="section-heading"><h3>Rounds and payments</h3>
+    <button className="secondary" disabled={busy} onClick={refresh}>Refresh ledger</button></div>
     {loaded && <PersonalDues rounds={getOutstandingRounds(rounds, userId)} />}
     {owner && <form onSubmit={async event => {
       event.preventDefault();
@@ -34,8 +34,8 @@ export function LedgerPanel({ repository, schemeId, userId, owner, members }: Le
     {visibleRounds.map(round => {
       const payout = Array.isArray(round.payouts) ? round.payouts[0] : round.payouts;
       const status = getRoundStatus(round);
-      return <article key={round.round_no}>
-        <h4>Round {round.round_no} · {round.due_date} · {status}</h4>
+      return <article className="round-card" key={round.round_no}>
+        <div className="section-heading"><h4>Round {round.round_no} · {round.due_date}</h4><span className="round-status">{status}</span></div>
         <p>{round.payments.length}/{round.round_members.length} paid · {formatPKR(round.contribution_amount)} each</p>
         {payout && <p>Paid out {formatPKR(payout.amount)} to {members.find(member => member.user_id === payout.recipient_id)?.display_name ?? 'member'}</p>}
         {payout && <p>{formatEntryAttribution(payout, members)}</p>}

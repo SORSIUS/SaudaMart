@@ -46,3 +46,9 @@ python backend/tests/browser/web_smoke.py
 ```
 
 The browser smoke defaults to web port 5173 and Mailpit port 54324. Use `RSL_WEB_URL` and `RSL_MAILPIT_URL` to override them. Set `RSL_AXE_SCRIPT` to the path of an installed axe-core script to run the automated accessibility assertions. Set `RSL_CHROMIUM` to use a system Chromium binary. The test creates disposable accounts and ledger entries.
+
+## Dashboard redesign verification
+
+The Chromium workflow passed with real local Supabase services and the production web build. It verified that a newly created scheme is selected, then exercised invitations, outstanding dues, corrections, payouts and password recovery. Axe found no violations in the tested desktop and 390-pixel ledger views after the scheme button’s accessible name was aligned with its visible text. Android and iOS bundles exported successfully. The four FastAPI tests include malformed provider messages and upstream rate limits. Native runtime and live Groq still require separate verification.
+
+For a built frontend, set `RSL_WEB_DIST` to the Vite output folder and `RSL_SUPABASE_URL` to the local URL used in the build. The browser test then serves those files within Chromium and forwards requests to the local API.

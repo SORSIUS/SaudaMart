@@ -45,6 +45,10 @@ Set `VITE_ASSISTANT_URL` and `EXPO_PUBLIC_ASSISTANT_URL` to the reachable FastAP
 
 The assistant sends the user's question and up to 12 recent rounds of aggregate ledger data to Groq. The tool result contains contribution amounts, due dates, counts and payout amounts. FastAPI forwards the user's Supabase token to enforce database access and gives Groq a read-only tool. Each question uses at most two model calls. Configure rate limits at the API gateway before making the endpoint broadly available.
 
+## Project guide
+
+Read the [PDF project guide](docs/development/Rotating-Savings-Ledger-Project-Guide.pdf) or its [editable source](docs/development/project-guide.md) for the file reference, code paths, and a guided test session.
+
 ## Verify changes
 
 See the [functional and non-functional test report](docs/qa/test-report.md) for coverage and browser test instructions.

@@ -39,12 +39,13 @@ export function SchemeDashboard({ repository, membership, ledger, userId }: { re
     setBusy(true);
     setMessage('');
     try {
-      await repository.create({
+      const schemeId = await repository.create({
         name: String(fields.get('name')),
         amount: String(fields.get('amount')),
         displayName: String(fields.get('displayName'))
       });
       form.reset();
+      setSelected(schemeId);
       await refresh();
     } catch (error) {
       setMessage(errorMessage(error));
@@ -53,23 +54,49 @@ export function SchemeDashboard({ repository, membership, ledger, userId }: { re
     }
   }
 
+  const selectedScheme = schemes?.find(scheme => scheme.id === selected);
+
   return <div className="dashboard">
-    <section>
-      <h2>Your schemes</h2>
-      {schemes?.length === 0 && <p>Create your first savings scheme.</p>}
-      {schemes && schemes.length > 0 && <ul>{schemes.map(scheme =>
-        <li key={scheme.id}><button className="secondary" onClick={() => setSelected(scheme.id)}>{scheme.name}</button> · {formatPKR(scheme.contribution_amount)} per round</li>)}</ul>}
-      <button className="secondary" onClick={refresh}>Refresh schemes</button>
-    </section>
-    {selected && <MemberPanel key={selected} repository={membership} ledger={ledger} schemeId={selected} userId={userId} />}
-    <JoinForm repository={membership} onJoined={refresh} />
-    <form onSubmit={submit}>
-      <h2>Create a scheme</h2>
-      <label>Scheme name<input name="name" maxLength={100} required /></label>
-      <label>Your display name<input name="displayName" maxLength={80} required /></label>
-      <label>Contribution per round (PKR)<input name="amount" inputMode="decimal" required /></label>
-      <button disabled={busy}>Create scheme</button>
-    </form>
-    <p role="status">{message}</p>
+    <aside className="scheme-sidebar" aria-label="Scheme selection">
+      <section className="panel scheme-picker">
+        <div className="section-heading">
+          <h2>Your schemes</h2>
+          <button className="text-button" onClick={refresh}>Refresh schemes</button>
+        </div>
+        {schemes === undefined && !message && <p role="status">Loading schemes…</p>}
+        {schemes?.length === 0 && <p>Create your first savings scheme or join one with a code.</p>}
+        {schemes && schemes.length > 0 && <ul className="scheme-list">{schemes.map(scheme =>
+          <li key={scheme.id}>
+            <button className="scheme-option" aria-pressed={selected === scheme.id} onClick={() => setSelected(scheme.id)}>
+              <strong>{scheme.name}</strong>
+              <span>{formatPKR(scheme.contribution_amount)} per round</span>
+            </button>
+          </li>)}</ul>}
+      </section>
+      <details className="panel action-panel" open={schemes?.length === 0 ? true : undefined}>
+        <summary>Create or join a scheme</summary>
+        <form onSubmit={submit}>
+          <h3>Create a scheme</h3>
+          <label>Scheme name<input name="name" maxLength={100} required /></label>
+          <label>Your display name<input name="displayName" maxLength={80} required /></label>
+          <label>Contribution per round (PKR)<input name="amount" inputMode="decimal" required /></label>
+          <button disabled={busy}>Create scheme</button>
+        </form>
+        <JoinForm repository={membership} onJoined={refresh} />
+      </details>
+      <p role="status">{message}</p>
+    </aside>
+    <div className="scheme-content">
+      {selectedScheme ? <>
+        <div className="scheme-header">
+          <h2>{selectedScheme.name}</h2>
+          <p>{formatPKR(selectedScheme.contribution_amount)} per round</p>
+        </div>
+        <MemberPanel key={selectedScheme.id} repository={membership} ledger={ledger} schemeId={selectedScheme.id} userId={userId} />
+      </> : <section className="panel empty-workspace">
+        <h2>Scheme workspace</h2>
+        <p>Select a scheme to see its members, contributions, and payouts.</p>
+      </section>}
+    </div>
   </div>;
 }

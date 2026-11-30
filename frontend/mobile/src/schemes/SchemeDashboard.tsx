@@ -1,9 +1,11 @@
+import { Button } from '../ui/Button';
+import { ui } from '../ui/theme';
 import type { LedgerRepository } from '@rotating-savings-ledger/core/ledger/LedgerRepository';
 import type { MembershipRepository } from '@rotating-savings-ledger/core/schemes/MembershipRepository';
 import { MemberPanel } from './MemberPanel';
 import { JoinForm } from './JoinForm';
 import { useCallback, useEffect, useState } from 'react';
-import { AppState, Button, Text, TextInput, View } from 'react-native';
+import { AppState, Pressable, Text, TextInput, View } from 'react-native';
 import { errorMessage } from '@rotating-savings-ledger/core/auth/errorMessage';
 import { formatPKR } from '@rotating-savings-ledger/core/schemes/formatPKR';
 import type { SchemeRepository } from '@rotating-savings-ledger/core/schemes/SchemeRepository';
@@ -37,7 +39,7 @@ export function SchemeDashboard({ repository, membership, ledger, userId }: { re
     setBusy(true);
     setMessage('');
     try {
-      await repository.create({ name, amount, displayName });
+      setSelected(await repository.create({ name, amount, displayName }));
       setName('');
       setAmount('');
       setDisplayName('');
@@ -49,18 +51,35 @@ export function SchemeDashboard({ repository, membership, ledger, userId }: { re
     }
   }
 
-  return <View style={{ gap: 12 }}>
-    <Text accessibilityRole="header">Your schemes</Text>
-    {schemes?.length === 0 && <Text>Create your first savings scheme.</Text>}
-    {schemes?.map(scheme => <Button key={scheme.id} title={scheme.name + " · " + formatPKR(scheme.contribution_amount)} onPress={() => setSelected(scheme.id)} />)}
-    <Button title="Refresh schemes" onPress={refresh} />
-    {selected && <MemberPanel key={selected} repository={membership} ledger={ledger} schemeId={selected} userId={userId} />}
+  const selectedScheme = schemes?.find(scheme => scheme.id === selected);
+  return <View style={{ gap: 16 }}>
+    <View style={ui.card}>
+      <Text accessibilityRole="header" style={ui.heading}>Your schemes</Text>
+      {schemes === undefined && !message && <Text style={ui.quiet}>Loading schemes…</Text>}
+      {schemes?.length === 0 && <Text style={ui.quiet}>Create your first savings scheme or join one with a code.</Text>}
+      {schemes?.map(scheme => <Pressable key={scheme.id} accessibilityRole="button"
+        accessibilityState={{ selected: selected === scheme.id }} onPress={() => setSelected(scheme.id)}
+        style={[ui.schemeOption, selected === scheme.id && ui.schemeSelected]}>
+        <Text style={ui.body}>{scheme.name}</Text>
+        <Text style={ui.quiet}>{formatPKR(scheme.contribution_amount)} per round</Text>
+      </Pressable>)}
+      <Button variant="secondary" title="Refresh schemes" onPress={refresh} />
+    </View>
+    {selectedScheme && <>
+      <View style={ui.hero}>
+        <Text accessibilityRole="header" style={ui.title}>{selectedScheme.name}</Text>
+        <Text style={ui.subtitle}>{formatPKR(selectedScheme.contribution_amount)} per round</Text>
+      </View>
+      <MemberPanel key={selectedScheme.id} repository={membership} ledger={ledger} schemeId={selectedScheme.id} userId={userId} />
+    </>}
+    <View style={ui.card}>
+      <Text accessibilityRole="header" style={ui.heading}>Create a scheme</Text>
+      <TextInput style={ui.input} accessibilityLabel="Scheme name" placeholder="Scheme name" value={name} onChangeText={setName} maxLength={100} />
+      <TextInput style={ui.input} accessibilityLabel="Your display name" placeholder="Your display name" value={displayName} onChangeText={setDisplayName} maxLength={80} />
+      <TextInput style={ui.input} accessibilityLabel="Contribution per round (PKR)" placeholder="Contribution per round (PKR)" value={amount} onChangeText={setAmount} keyboardType="decimal-pad" />
+      <Button title="Create scheme" disabled={busy} onPress={submit} />
+      <Text accessibilityLiveRegion="polite">{message}</Text>
+    </View>
     <JoinForm repository={membership} onJoined={refresh} />
-    <Text accessibilityRole="header">Create a scheme</Text>
-    <TextInput accessibilityLabel="Scheme name" placeholder="Scheme name" value={name} onChangeText={setName} maxLength={100} />
-    <TextInput accessibilityLabel="Your display name" placeholder="Your display name" value={displayName} onChangeText={setDisplayName} maxLength={80} />
-    <TextInput accessibilityLabel="Contribution per round (PKR)" placeholder="Contribution per round (PKR)" value={amount} onChangeText={setAmount} keyboardType="decimal-pad" />
-    <Button title="Create scheme" disabled={busy} onPress={submit} />
-    <Text accessibilityLiveRegion="polite">{message}</Text>
   </View>;
 }

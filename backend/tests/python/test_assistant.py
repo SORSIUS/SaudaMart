@@ -51,3 +51,31 @@ def test_agent_never_calls_groq_for_inaccessible_scheme():
 
     client = TestClient(create_app(SETTINGS, httpx.MockTransport(respond)))
     assert client.post("/v1/assistant", json=REQUEST, headers=HEADERS).status_code == 404
+
+
+def test_agent_handles_invalid_provider_messages_without_exposing_payload():
+    def respond(request):
+        if request.url.host == "database.test":
+            return httpx.Response(200, json={"currency": "PKR", "rounds": []})
+        return httpx.Response(200, json={"choices": [{"message": ["invalid provider content"]}]})
+
+    client = TestClient(create_app(SETTINGS, httpx.MockTransport(respond)))
+    result = client.post("/v1/assistant", json=REQUEST, headers=HEADERS)
+    assert result.status_code == 502
+    assert result.json() == {"detail": "The ledger assistant is temporarily unavailable."}
+
+
+def test_agent_reports_provider_rate_limit_without_retrying():
+    calls = []
+
+    def respond(request):
+        if request.url.host == "database.test":
+            return httpx.Response(200, json={"currency": "PKR", "rounds": []})
+        calls.append(request)
+        return httpx.Response(429, json={"error": "provider details"})
+
+    client = TestClient(create_app(SETTINGS, httpx.MockTransport(respond)))
+    result = client.post("/v1/assistant", json=REQUEST, headers=HEADERS)
+    assert result.status_code == 429
+    assert result.json() == {"detail": "The assistant is busy. Try again shortly."}
+    assert len(calls) == 1

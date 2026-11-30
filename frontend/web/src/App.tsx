@@ -22,22 +22,40 @@ export function App() {
   const [message, setMessage] = useState('');
   useEffect(() => client && subscribeSession(client, setSession), []);
 
-  return <main>
-    <header><h1>Rotating-Savings-Ledger</h1></header>
-    {!account || !schemes || !membership || !ledger ? <p>Configure the Supabase URL and publishable key to connect.</p>
-      : session === undefined ? <p role="status">Loading account…</p>
-      : session ? <section>
-        <p>{session.user.email}</p>
-        <button className="secondary" onClick={() => account.signOut().catch(error => setMessage(errorMessage(error)))}>Sign out</button>
-        <p role="status">{message}</p>
-        <SchemeDashboard key={session.user.id} repository={schemes} membership={membership} ledger={ledger} userId={session.user.id} />
-      </section> : reset && recovery ? <RecoveryForm recovery={recovery} onBack={changed => {
-        setReset(false);
-        setMessage(changed ? 'Password updated. Sign in with your new password.' : '');
-      }} /> : <>
-        <AccountForm account={account} />
-        {recovery && <button className="secondary" onClick={() => setReset(true)}>Forgot password?</button>}
-        <p role="status">{message}</p>
-      </>}
-  </main>;
+  const configured = account && schemes && membership && ledger;
+  return <>
+    <header className="topbar">
+      <div className="topbar-inner">
+        <div className="wordmark"><span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>
+          <span>Rotating Savings Ledger</span>
+        </div>
+        {session && account && <div className="user-tools">
+          <span className="account-email">{session.user.email}</span>
+          <button className="secondary" onClick={() => account.signOut().catch(error => setMessage(errorMessage(error)))}>Sign out</button>
+        </div>}
+      </div>
+    </header>
+    <main className={session ? 'workspace' : 'auth-layout'}>
+      {!session && <div className="auth-intro">
+        <h1>Rotating Savings Ledger</h1>
+        <p>Track what each member contributes and where every payout goes.</p>
+      </div>}
+      {session && <h1 className="visually-hidden">Rotating Savings Ledger workspace</h1>}
+      {!configured ? <section className="panel"><h2>Connect your workspace</h2><p>Configure the Supabase URL and publishable key to connect.</p></section>
+        : session === undefined ? <section className="panel"><p role="status">Loading account…</p></section>
+        : session ? <div>
+          <p role="status">{message}</p>
+          <SchemeDashboard key={session.user.id} repository={schemes} membership={membership} ledger={ledger} userId={session.user.id} />
+        </div> : <section className="panel auth-panel">
+          {reset && recovery ? <RecoveryForm recovery={recovery} onBack={changed => {
+            setReset(false);
+            setMessage(changed ? 'Password updated. Sign in with your new password.' : '');
+          }} /> : <>
+            <AccountForm account={account} />
+            {recovery && <button className="text-button" onClick={() => { setMessage(''); setReset(true); }}>Forgot password?</button>}
+            <p role="status">{message}</p>
+          </>}
+        </section>}
+    </main>
+  </>;
 }

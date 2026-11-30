@@ -1,7 +1,9 @@
+import { Button } from './ui/Button';
+import { ui } from './ui/theme';
 import { LedgerRepository } from '@rotating-savings-ledger/core/ledger/LedgerRepository';
 import { MembershipRepository } from '@rotating-savings-ledger/core/schemes/MembershipRepository';
 import { useEffect, useState } from 'react';
-import { AppState, Button, ScrollView, Text } from 'react-native';
+import { AppState, KeyboardAvoidingView, Platform, ScrollView, StatusBar, Text, View } from 'react-native';
 import type { Session } from '@supabase/supabase-js';
 import { AccountService } from '@rotating-savings-ledger/core/auth/AccountService';
 import { errorMessage } from '@rotating-savings-ledger/core/auth/errorMessage';
@@ -36,13 +38,16 @@ export function App() {
     };
   }, []);
 
-  return <ScrollView contentContainerStyle={{ padding: 24, paddingTop: 72, gap: 16 }} keyboardShouldPersistTaps="handled">
-    <Text accessibilityRole="header" style={{ fontSize: 32, fontWeight: '700' }}>Rotating-Savings-Ledger</Text>
+  return <KeyboardAvoidingView style={ui.screen} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <ScrollView contentContainerStyle={[ui.content, { paddingTop: Platform.OS === 'ios' ? 64 : (StatusBar.currentHeight ?? 20) + 12 }]} keyboardShouldPersistTaps="handled">
+    <View style={ui.hero}>
+      <Text accessibilityRole="header" style={ui.title}>Rotating Savings Ledger</Text>
+      {session && <Text style={ui.subtitle}>{session.user.email}</Text>}
+    </View>
     {!account || !schemes || !membership || !ledger ? <Text>Configure the Supabase URL and publishable key to connect.</Text>
       : session === undefined ? <Text>Loading account…</Text>
       : session ? <>
-        <Text>{session.user.email}</Text>
-        <Button title="Sign out" onPress={() => account.signOut().catch(error => setMessage(errorMessage(error)))} />
+        <Button variant="secondary" title="Sign out" onPress={() => account.signOut().catch(error => setMessage(errorMessage(error)))} />
         <Text accessibilityLiveRegion="polite">{message}</Text>
         <SchemeDashboard key={session.user.id} repository={schemes} membership={membership} ledger={ledger} userId={session.user.id} />
       </> : reset && recovery ? <RecoveryForm recovery={recovery} onBack={changed => {
@@ -50,8 +55,9 @@ export function App() {
         setMessage(changed ? 'Password updated. Sign in with your new password.' : '');
       }} /> : <>
         <AccountForm account={account} />
-        {recovery && <Button title="Forgot password?" onPress={() => setReset(true)} />}
+        {recovery && <Button variant="secondary" title="Forgot password?" onPress={() => setReset(true)} />}
         <Text accessibilityLiveRegion="polite">{message}</Text>
       </>}
-  </ScrollView>;
+    </ScrollView>
+  </KeyboardAvoidingView>;
 }

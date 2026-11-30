@@ -25,7 +25,7 @@ export function JoinForm({ repository, onJoined }: { repository: MembershipRepos
   }
 
   return <form onSubmit={join}>
-    <h2>Join a scheme</h2>
+    <h3>Join a scheme</h3>
     <label>Invitation code<input name="code" maxLength={36} required /></label>
     <label>Your display name<input name="displayName" maxLength={80} required /></label>
     <button disabled={busy}>Join scheme</button>

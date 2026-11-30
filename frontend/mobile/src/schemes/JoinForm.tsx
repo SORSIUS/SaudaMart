@@ -1,5 +1,7 @@
+import { Button } from '../ui/Button';
+import { ui } from '../ui/theme';
 import { useState } from 'react';
-import { Button, Text, TextInput, View } from 'react-native';
+import { Text, TextInput, View } from 'react-native';
 import { errorMessage } from '@rotating-savings-ledger/core/auth/errorMessage';
 import type { MembershipRepository } from '@rotating-savings-ledger/core/schemes/MembershipRepository';
 
@@ -25,10 +27,10 @@ export function JoinForm({ repository, onJoined }: { repository: MembershipRepos
     }
   }
 
-  return <View style={{ gap: 8 }}>
-    <Text accessibilityRole="header">Join a scheme</Text>
-    <TextInput accessibilityLabel="Invitation code" placeholder="Invitation code" value={code} onChangeText={setCode} autoCapitalize="none" maxLength={36} />
-    <TextInput accessibilityLabel="Your display name" placeholder="Your display name" value={displayName} onChangeText={setDisplayName} maxLength={80} />
+  return <View style={ui.card}>
+    <Text accessibilityRole="header" style={ui.heading}>Join a scheme</Text>
+    <TextInput style={ui.input} accessibilityLabel="Invitation code" placeholder="Invitation code" value={code} onChangeText={setCode} autoCapitalize="none" maxLength={36} />
+    <TextInput style={ui.input} accessibilityLabel="Your display name" placeholder="Your display name" value={displayName} onChangeText={setDisplayName} maxLength={80} />
     <Button title="Join scheme" disabled={busy} onPress={join} />
     <Text accessibilityLiveRegion="polite">{message}</Text>
   </View>;
