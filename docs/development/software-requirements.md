@@ -1,6 +1,6 @@
-# Rotating Savings Ledger Software Requirements Specification
+# SaudaMart Software Requirements Specification
 
-Rotating Savings Ledger helps organizers and members of rotating savings committees track who owes, who contributed, and whether each round is ready for payout in a shared ledger.
+SaudaMart helps organizers and members of rotating savings committees track who owes, who contributed, and whether each round is ready for payout in a shared ledger.
 
 ## Scope and roles
 

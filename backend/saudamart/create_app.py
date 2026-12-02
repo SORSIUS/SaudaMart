@@ -15,7 +15,7 @@ def create_app(
     transport: httpx.AsyncBaseTransport | None = None,
     guide_search: Callable[[str], list[dict]] | None = None,
 ):
-    app = FastAPI(title="Rotating-Savings-Ledger")
+    app = FastAPI(title="SaudaMart")
     app.state.settings = settings or Settings()
     app.state.transport = transport
     app.state.guide = GuideIndex(app.state.settings.guide_index, app.state.settings.model_cache)

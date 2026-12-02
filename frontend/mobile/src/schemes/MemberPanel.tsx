@@ -4,12 +4,12 @@ import { useRefreshOnResume } from '../lifecycle/useRefreshOnResume';
 import { InvitationCode } from './InvitationCode';
 import { AssistantPanel } from '../assistant/AssistantPanel';
 import { assistant } from '../config/assistant';
-import type { LedgerRepository } from '@rotating-savings-ledger/core/ledger/LedgerRepository';
+import type { LedgerRepository } from '@saudamart/core/ledger/LedgerRepository';
 import { LedgerPanel } from '../ledger/LedgerPanel';
 import { useState } from 'react';
 import { Alert, Pressable, Text, View } from 'react-native';
-import { useMembership } from '@rotating-savings-ledger/core/schemes/useMembership';
-import type { MembershipRepository } from '@rotating-savings-ledger/core/schemes/MembershipRepository';
+import { useMembership } from '@saudamart/core/schemes/useMembership';
+import type { MembershipRepository } from '@saudamart/core/schemes/MembershipRepository';
 
 export function MemberPanel({ repository, ledger, schemeId, userId }: { repository: MembershipRepository; ledger: LedgerRepository; schemeId: string; userId: string }) {
   const { members, invite, revokeInvites, refresh, code, message, busy } = useMembership(repository, schemeId);

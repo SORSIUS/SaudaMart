@@ -8,17 +8,17 @@ import { SchemeRepository } from '../../../packages/core/src/schemes/SchemeRepos
 import { confirmSignup } from './confirmSignup.mjs';
 
 test('two independently signed-in clients share the same account and ledger', { timeout: 45_000 }, async t => {
-  const { RSL_SUPABASE_URL, RSL_SUPABASE_PUBLISHABLE_KEY, RSL_MAILPIT_URL } = process.env;
-  assert.ok(RSL_SUPABASE_URL && RSL_SUPABASE_PUBLISHABLE_KEY && RSL_MAILPIT_URL,
-    'Set RSL_SUPABASE_URL, RSL_SUPABASE_PUBLISHABLE_KEY and RSL_MAILPIT_URL from the local Supabase stack.');
-  const api = new URL(RSL_SUPABASE_URL);
-  const mail = new URL(RSL_MAILPIT_URL);
+  const { SAUDAMART_SUPABASE_URL, SAUDAMART_SUPABASE_PUBLISHABLE_KEY, SAUDAMART_MAILPIT_URL } = process.env;
+  assert.ok(SAUDAMART_SUPABASE_URL && SAUDAMART_SUPABASE_PUBLISHABLE_KEY && SAUDAMART_MAILPIT_URL,
+    'Set SAUDAMART_SUPABASE_URL, SAUDAMART_SUPABASE_PUBLISHABLE_KEY and SAUDAMART_MAILPIT_URL from the local Supabase stack.');
+  const api = new URL(SAUDAMART_SUPABASE_URL);
+  const mail = new URL(SAUDAMART_MAILPIT_URL);
   for (const url of [api, mail]) {
     assert.ok(['localhost', '127.0.0.1', '[::1]'].includes(url.hostname), 'Use a local test stack.');
   }
   const options = { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } };
-  const mobile = createClient(api.origin, RSL_SUPABASE_PUBLISHABLE_KEY, options);
-  const web = createClient(api.origin, RSL_SUPABASE_PUBLISHABLE_KEY, options);
+  const mobile = createClient(api.origin, SAUDAMART_SUPABASE_PUBLISHABLE_KEY, options);
+  const web = createClient(api.origin, SAUDAMART_SUPABASE_PUBLISHABLE_KEY, options);
   const mobileAccount = new AccountService(mobile);
   const webAccount = new AccountService(web);
   t.after(async () => {

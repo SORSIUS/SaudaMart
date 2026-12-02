@@ -16,7 +16,7 @@ class SupabaseLedger:
             json={"p_scheme": scheme_id},
         )
         if result.status_code == 401:
-            raise HTTPException(401, "Sign in again to ask Rotating-Savings-Ledger.")
+            raise HTTPException(401, "Sign in again to ask SaudaMart.")
         if result.status_code == 403:
             raise HTTPException(404, "Scheme is unavailable.")
         result.raise_for_status()

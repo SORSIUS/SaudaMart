@@ -2,8 +2,8 @@ from pathlib import Path
 
 import pytest
 
-from rotating_savings_ledger.GuideIndex import GuideIndex, GuideUnavailable
-from rotating_savings_ledger.agent.round_review import review_round
+from saudamart.GuideIndex import GuideIndex, GuideUnavailable
+from saudamart.agent.round_review import review_round
 
 
 class FixtureEmbeddings:

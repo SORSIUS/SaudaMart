@@ -9,11 +9,11 @@ from urllib.request import urlopen
 
 from playwright.sync_api import expect, sync_playwright
 
-WEB = os.getenv("RSL_WEB_URL", "http://127.0.0.1:5173")
-MAIL = os.getenv("RSL_MAILPIT_URL", "http://127.0.0.1:54324")
-AXE = os.getenv("RSL_AXE_SCRIPT")
-WEB_DIST = os.getenv("RSL_WEB_DIST")
-SCREENSHOT = os.getenv("RSL_SCREENSHOT")
+WEB = os.getenv("SAUDAMART_WEB_URL", "http://127.0.0.1:5173")
+MAIL = os.getenv("SAUDAMART_MAILPIT_URL", "http://127.0.0.1:54324")
+AXE = os.getenv("SAUDAMART_AXE_SCRIPT")
+WEB_DIST = os.getenv("SAUDAMART_WEB_DIST")
+SCREENSHOT = os.getenv("SAUDAMART_SCREENSHOT")
 for address in (WEB, MAIL):
     assert urlparse(address).hostname in ("localhost", "127.0.0.1", "::1"), "Use a disposable local stack."
 PASSWORD = "Safe-test-password-2026"
@@ -37,7 +37,7 @@ def new_context(browser, **options):
 
         context.route(f"{WEB}/**", serve_build)
         context.route("http://localhost:5173/**", serve_build)
-        api = os.environ["RSL_SUPABASE_URL"]
+        api = os.environ["SAUDAMART_SUPABASE_URL"]
         assert urlparse(api).hostname in ("localhost", "127.0.0.1", "::1")
 
         def forward_api(route):
@@ -88,7 +88,7 @@ def sign_in(page, address, password=PASSWORD):
 
 
 with sync_playwright() as playwright:
-    browser = playwright.chromium.launch(executable_path=os.getenv("RSL_CHROMIUM"))
+    browser = playwright.chromium.launch(executable_path=os.getenv("SAUDAMART_CHROMIUM"))
     for address in (OWNER, MEMBER):
         onboard = new_context(browser)
         register(onboard.new_page(), address)

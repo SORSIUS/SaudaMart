@@ -1,12 +1,12 @@
-import { getPersonalLedger } from '@rotating-savings-ledger/core/ledger/getPersonalLedger';
+import { getPersonalLedger } from '@saudamart/core/ledger/getPersonalLedger';
 import { MyLedger } from './MyLedger';
-import { formatEntryAttribution } from '@rotating-savings-ledger/core/ledger/formatEntryAttribution';
+import { formatEntryAttribution } from '@saudamart/core/ledger/formatEntryAttribution';
 import { useRefreshOnResume } from '../lifecycle/useRefreshOnResume';
-import { getRoundStatus } from '@rotating-savings-ledger/core/ledger/getRoundStatus';
+import { getRoundStatus } from '@saudamart/core/ledger/getRoundStatus';
 import { useState } from 'react';
-import { useLedger } from '@rotating-savings-ledger/core/ledger/useLedger';
-import type { LedgerPanelProps } from '@rotating-savings-ledger/core/ledger/LedgerPanelProps';
-import { formatPKR } from '@rotating-savings-ledger/core/schemes/formatPKR';
+import { useLedger } from '@saudamart/core/ledger/useLedger';
+import type { LedgerPanelProps } from '@saudamart/core/ledger/LedgerPanelProps';
+import { formatPKR } from '@saudamart/core/schemes/formatPKR';
 
 export function LedgerPanel({ repository, schemeId, userId, owner, members }: LedgerPanelProps) {
   const { rounds, loaded, message, busy, refresh, save } = useLedger(repository, schemeId);

@@ -1,20 +1,20 @@
 import { Button } from './ui/Button';
 import { ui } from './ui/theme';
-import { LedgerRepository } from '@rotating-savings-ledger/core/ledger/LedgerRepository';
-import { MembershipRepository } from '@rotating-savings-ledger/core/schemes/MembershipRepository';
+import { LedgerRepository } from '@saudamart/core/ledger/LedgerRepository';
+import { MembershipRepository } from '@saudamart/core/schemes/MembershipRepository';
 import { useEffect, useState } from 'react';
 import { AppState, KeyboardAvoidingView, Platform, Pressable, ScrollView, StatusBar, Text, View } from 'react-native';
 import type { Session } from '@supabase/supabase-js';
-import { AccountService } from '@rotating-savings-ledger/core/auth/AccountService';
-import { errorMessage } from '@rotating-savings-ledger/core/auth/errorMessage';
-import { subscribeSession } from '@rotating-savings-ledger/core/auth/subscribeSession';
+import { AccountService } from '@saudamart/core/auth/AccountService';
+import { errorMessage } from '@saudamart/core/auth/errorMessage';
+import { subscribeSession } from '@saudamart/core/auth/subscribeSession';
 import { AccountForm } from './auth/AccountForm';
 import { SchemeDashboard } from './schemes/SchemeDashboard';
-import { SchemeRepository } from '@rotating-savings-ledger/core/schemes/SchemeRepository';
+import { SchemeRepository } from '@saudamart/core/schemes/SchemeRepository';
 import { RecoveryForm } from './auth/RecoveryForm';
 import { client, recovery } from './config/client';
 import { LedgerPreview } from './preview/LedgerPreview';
-import { InventoryRepository } from '@rotating-savings-ledger/core/inventory/InventoryRepository';
+import { InventoryRepository } from '@saudamart/core/inventory/InventoryRepository';
 import { InventoryPanel } from './inventory/InventoryPanel';
 
 const ledger = client && new LedgerRepository(client);
@@ -50,7 +50,7 @@ export function App() {
     <StatusBar barStyle="dark-content" />
     <ScrollView contentContainerStyle={[ui.content, { paddingTop: Platform.OS === 'ios' ? 64 : (StatusBar.currentHeight ?? 20) + 12 }]} keyboardShouldPersistTaps="handled">
     {!session && <View style={ui.hero}>
-      <Text accessibilityRole="header" style={ui.title}>Rotating Savings Ledger</Text>
+      <Text accessibilityRole="header" style={ui.title}>SaudaMart</Text>
       <Text style={ui.subtitle}>Track group contributions, payouts, and your own stock.</Text>
     </View>}
     {!account || !schemes || !membership || !ledger || !inventory ? (
@@ -60,7 +60,7 @@ export function App() {
       : session ? <>
         <View style={ui.workspaceHeader}>
           <View style={ui.workspaceIdentity}>
-            <Text accessibilityRole="header" style={ui.strong}>Rotating Savings Ledger</Text>
+            <Text accessibilityRole="header" style={ui.strong}>SaudaMart</Text>
             <Text style={ui.quiet} numberOfLines={1}>{session.user.email}</Text>
           </View>
           <Button variant="secondary" title="Sign out" onPress={() => account.signOut().then(() => {

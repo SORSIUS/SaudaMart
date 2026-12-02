@@ -10,9 +10,9 @@ import pytest
 from fastapi.testclient import TestClient
 from standardwebhooks.webhooks import Webhook
 
-from rotating_savings_ledger.clients.SmtpMailer import SmtpMailer
-from rotating_savings_ledger.create_app import create_app
-from rotating_savings_ledger.Settings import Settings
+from saudamart.clients.SmtpMailer import SmtpMailer
+from saudamart.create_app import create_app
+from saudamart.Settings import Settings
 
 
 SECRET = "whsec_" + b64encode(secrets.token_bytes(32)).decode("ascii")

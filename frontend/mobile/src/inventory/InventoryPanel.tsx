@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Text, TextInput, View } from 'react-native';
-import type { InventoryRepository, StockItem } from '@rotating-savings-ledger/core/inventory/InventoryRepository';
-import { stockFormFields, stockFormValues, type StockFormValues } from '@rotating-savings-ledger/core/inventory/StockInput';
-import { useInventory } from '@rotating-savings-ledger/core/inventory/useInventory';
-import { formatPKR } from '@rotating-savings-ledger/core/schemes/formatPKR';
+import type { InventoryRepository, StockItem } from '@saudamart/core/inventory/InventoryRepository';
+import { stockFormFields, stockFormValues, type StockFormValues } from '@saudamart/core/inventory/StockInput';
+import { useInventory } from '@saudamart/core/inventory/useInventory';
+import { formatPKR } from '@saudamart/core/schemes/formatPKR';
 import { useRefreshOnResume } from '../lifecycle/useRefreshOnResume';
 import { Button } from '../ui/Button';
 import { ui } from '../ui/theme';

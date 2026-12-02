@@ -11,14 +11,14 @@ import httpx
 from fastapi.testclient import TestClient
 from playwright.sync_api import expect, sync_playwright
 
-from rotating_savings_ledger.create_app import create_app
-from rotating_savings_ledger.Settings import Settings
+from saudamart.create_app import create_app
+from saudamart.Settings import Settings
 
 
 WEB = "http://127.0.0.1:55110"
 SUPABASE = "http://127.0.0.1:55431"
 ASSISTANT = "http://127.0.0.1:55111"
-DIST = Path(os.environ["RSL_BROWSER_DIST"]).resolve()
+DIST = Path(os.environ["SAUDAMART_BROWSER_DIST"]).resolve()
 SCHEME = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"
 SECOND_SCHEME = "dddddddd-dddd-4ddd-8ddd-dddddddddddd"
 USER = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
@@ -198,7 +198,7 @@ def check_workspace(browser, api, width):
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(WEB)
     expect(page.get_by_role("heading", name="Sign in", exact=True)).to_be_visible()
-    screenshot_dir = os.getenv("RSL_BROWSER_SCREENSHOTS")
+    screenshot_dir = os.getenv("SAUDAMART_BROWSER_SCREENSHOTS")
     if screenshot_dir:
         if width > 760:
             page.locator(".auth-image").evaluate("(image) => image.decode()")
@@ -224,7 +224,7 @@ def check_workspace(browser, api, width):
     result.locator("summary").click()
     expect(result.get_by_role("heading", name="Collecting contributions")).to_be_visible()
     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
-    if axe := os.getenv("RSL_AXE_SCRIPT"):
+    if axe := os.getenv("SAUDAMART_AXE_SCRIPT"):
         page.add_script_tag(path=axe)
         violations = page.evaluate("async () => (await axe.run()).violations.map(v => v.id)")
         assert not violations, violations
@@ -236,7 +236,7 @@ def check_workspace(browser, api, width):
     check_inventory(page)
     if screenshot_dir:
         page.screenshot(path=str(Path(screenshot_dir) / f"inventory-{width}.png"), full_page=True)
-    if axe := os.getenv("RSL_AXE_SCRIPT"):
+    if axe := os.getenv("SAUDAMART_AXE_SCRIPT"):
         violations = page.evaluate("async () => (await axe.run()).violations.map(v => v.id)")
         assert not violations, violations
     page.get_by_role("button", name="Savings ledger", exact=True).click()
@@ -252,7 +252,7 @@ if __name__ == "__main__":
         supabase_url="https://database.test", supabase_key="test-publishable", groq_key="fixture", origins=WEB,
     )
     with TestClient(create_app(settings, httpx.MockTransport(provider_fixture))) as api, sync_playwright() as playwright:
-        browser = playwright.chromium.launch(executable_path=os.getenv("RSL_CHROMIUM"))
+        browser = playwright.chromium.launch(executable_path=os.getenv("SAUDAMART_CHROMIUM"))
         for viewport in (1280, 390):
             check_workspace(browser, api, viewport)
         browser.close()

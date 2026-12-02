@@ -1,4 +1,4 @@
-project_id = "rotating-savings-ledger"
+project_id = "saudamart"
 
 [auth]
 site_url = "http://localhost:5173"
@@ -9,5 +9,5 @@ enable_signup = true
 enable_confirmations = true
 
 [auth.email.template.recovery]
-subject = "Reset your Rotating-Savings-Ledger password"
+subject = "Reset your SaudaMart password"
 content_path = "./supabase/templates/recovery.html"

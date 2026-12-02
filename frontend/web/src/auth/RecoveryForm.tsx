@@ -1,5 +1,5 @@
-import type { PasswordRecovery } from '@rotating-savings-ledger/core/auth/PasswordRecovery';
-import { useRecovery } from '@rotating-savings-ledger/core/auth/useRecovery';
+import type { PasswordRecovery } from '@saudamart/core/auth/PasswordRecovery';
+import { useRecovery } from '@saudamart/core/auth/useRecovery';
 
 export function RecoveryForm({ recovery, onBack }: { recovery: PasswordRecovery; onBack: (reset: boolean) => void }) {
   const state = useRecovery(recovery);

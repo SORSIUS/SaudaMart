@@ -2,8 +2,8 @@ import { Button } from '../ui/Button';
 import { ui } from '../ui/theme';
 import { useState } from 'react';
 import { Text, TextInput, View } from 'react-native';
-import { AccountService } from '@rotating-savings-ledger/core/auth/AccountService';
-import { errorMessage } from '@rotating-savings-ledger/core/auth/errorMessage';
+import { AccountService } from '@saudamart/core/auth/AccountService';
+import { errorMessage } from '@saudamart/core/auth/errorMessage';
 
 export function AccountForm({ account }: { account: AccountService }) {
   const [mode, setMode] = useState<'signIn' | 'signUp'>('signIn');

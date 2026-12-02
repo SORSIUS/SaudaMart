@@ -1,5 +1,5 @@
 import { Text, View } from 'react-native';
-import { formatPKR } from '@rotating-savings-ledger/core/schemes/formatPKR';
+import { formatPKR } from '@saudamart/core/schemes/formatPKR';
 import { LedgerPanel } from '../ledger/LedgerPanel';
 import { ui } from '../ui/theme';
 

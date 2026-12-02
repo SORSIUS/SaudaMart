@@ -1,4 +1,4 @@
-# Rotating Savings Ledger
+# SaudaMart
 
 Project walkthrough and file reference • November 30, 2026
 
@@ -168,39 +168,39 @@ The reference covers versioned project files. Each entry describes the file’s 
 
 ## FastAPI application
 
-- `backend/rotating_savings_ledger/Settings.py`
+- `backend/saudamart/Settings.py`
   Loads backend settings from environment variables or explicit test values.
-- `backend/rotating_savings_ledger/__init__.py`
+- `backend/saudamart/__init__.py`
   Declares a Python package for imports.
-- `backend/rotating_savings_ledger/agent/AskRequest.py`
+- `backend/saudamart/agent/AskRequest.py`
   Validates the question and selected scheme identifier.
-- `backend/rotating_savings_ledger/agent/LedgerAgent.py`
+- `backend/saudamart/agent/LedgerAgent.py`
   Runs the two read-only tool calls in order and returns the model explanation with the computed review and retrieved sources.
-- `backend/rotating_savings_ledger/agent/ReadLedgerTool.py`
+- `backend/saudamart/agent/ReadLedgerTool.py`
   Declares the summary and round-review function schemas.
-- `backend/rotating_savings_ledger/agent/round_review.py`
+- `backend/saudamart/agent/round_review.py`
   Computes the payout state, exact collected and outstanding totals, and the guide topic for the selected round.
-- `backend/rotating_savings_ledger/GuideIndex.py`
+- `backend/saudamart/GuideIndex.py`
   Embeds the public operating guide and stores sections and vectors in SQLite. Reads the persisted index for cosine similarity searches.
-- `backend/rotating_savings_ledger/index_guide.py`
+- `backend/saudamart/index_guide.py`
   Builds the local guide index using the configured paths.
-- `backend/rotating_savings_ledger/agent/__init__.py`
+- `backend/saudamart/agent/__init__.py`
   Declares a Python package for imports.
-- `backend/rotating_savings_ledger/clients/GroqChat.py`
+- `backend/saudamart/clients/GroqChat.py`
   Sends provider requests and validates the message envelope before returning it. Named functions include `complete` sends a provider completion request.
-- `backend/rotating_savings_ledger/clients/SupabaseLedger.py`
+- `backend/saudamart/clients/SupabaseLedger.py`
   Reads a scheme summary with the caller’s Supabase token. Named functions include `read_summary` loads the caller-authorized summary.
-- `backend/rotating_savings_ledger/clients/__init__.py`
+- `backend/saudamart/clients/__init__.py`
   Declares a Python package for imports.
-- `backend/rotating_savings_ledger/create_app.py`
+- `backend/saudamart/create_app.py`
   Constructs FastAPI, configures CORS, stores settings, and registers routes. Named functions include `create_app` assembles the API and registers its routes.
-- `backend/rotating_savings_ledger/main.py`
+- `backend/saudamart/main.py`
   Creates and exports the FastAPI application for Uvicorn.
-- `backend/rotating_savings_ledger/routes/__init__.py`
+- `backend/saudamart/routes/__init__.py`
   Declares a Python package for imports.
-- `backend/rotating_savings_ledger/routes/ask.py`
+- `backend/saudamart/routes/ask.py`
   Validates assistant configuration, authorizes the ledger read, calls the agent and maps upstream failures to HTTP responses. Named functions include `ask` handles a scoped assistant request.
-- `backend/rotating_savings_ledger/routes/health.py`
+- `backend/saudamart/routes/health.py`
   Returns the FastAPI health response. Named functions include `health` reports that the API responds.
 
 ## Backend and browser testing
@@ -249,7 +249,7 @@ The reference covers versioned project files. Each entry describes the file’s 
 
 ## Documentation and diagrams
 
-- `docs/architecture/Rotating-Savings-Ledger-Architecture.pdf`
+- `docs/architecture/SaudaMart-Foundation-Architecture.pdf`
   Contains the backend, frontend and database relationship diagrams.
 - `docs/architecture/backend.dot`
   Graphviz source for the backend boundary and call flow.
@@ -257,7 +257,7 @@ The reference covers versioned project files. Each entry describes the file’s 
   Graphviz source for the schema relationship diagram.
 - `docs/architecture/frontend.dot`
   Graphviz source for the frontend architecture.
-- `docs/development/Rotating-Savings-Ledger-Project-Guide.pdf`
+- `docs/development/SaudaMart-Foundation-Project-Guide.pdf`
   Printable project walkthrough and file reference.
 - `docs/development/project-guide.md`
   Editable source for this project guide.

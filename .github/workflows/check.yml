@@ -18,7 +18,7 @@ jobs:
       - run: npm run test:db
       - run: npm run typecheck
       - run: npm run build
-      - run: npm run export -w @rotating-savings-ledger/mobile
+      - run: npm run export -w @saudamart/mobile
   fastapi:
     runs-on: ubuntu-latest
     defaults:
@@ -55,18 +55,18 @@ jobs:
             const status = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
             const key = status.PUBLISHABLE_KEY || status.ANON_KEY;
             if (!status.API_URL || !key) throw new Error("Local API configuration is missing.");
-            console.log("RSL_SUPABASE_URL=" + status.API_URL);
-            console.log("RSL_SUPABASE_PUBLISHABLE_KEY=" + key);
-            console.log("RSL_MAILPIT_URL=" + (status.MAILPIT_URL || status.INBUCKET_URL || "http://127.0.0.1:54324"));
+            console.log("SAUDAMART_SUPABASE_URL=" + status.API_URL);
+            console.log("SAUDAMART_SUPABASE_PUBLISHABLE_KEY=" + key);
+            console.log("SAUDAMART_MAILPIT_URL=" + (status.MAILPIT_URL || status.INBUCKET_URL || "http://127.0.0.1:54324"));
           ' >> "$GITHUB_ENV"
       - run: npm ci
       - run: npm run test:supabase
       - name: Build web client for the disposable stack
-        run: VITE_SUPABASE_URL="$RSL_SUPABASE_URL" VITE_SUPABASE_PUBLISHABLE_KEY="$RSL_SUPABASE_PUBLISHABLE_KEY" npm run build
+        run: VITE_SUPABASE_URL="$SAUDAMART_SUPABASE_URL" VITE_SUPABASE_PUBLISHABLE_KEY="$SAUDAMART_SUPABASE_PUBLISHABLE_KEY" npm run build
       - run: python -m pip install playwright
       - run: python -m playwright install --with-deps chromium
-      - run: npm install --prefix "$RUNNER_TEMP/rsl-browser-tools" --no-save --no-package-lock --no-audit --no-fund axe-core
+      - run: npm install --prefix "$RUNNER_TEMP/saudamart-browser-tools" --no-save --no-package-lock --no-audit --no-fund axe-core
       - name: Exercise real sign-in, recovery and ledger flows in Chromium
         env:
-          RSL_WEB_DIST: frontend/web/dist
-        run: RSL_AXE_SCRIPT="$RUNNER_TEMP/rsl-browser-tools/node_modules/axe-core/axe.min.js" python backend/tests/browser/web_smoke.py
+          SAUDAMART_WEB_DIST: frontend/web/dist
+        run: SAUDAMART_AXE_SCRIPT="$RUNNER_TEMP/saudamart-browser-tools/node_modules/axe-core/axe.min.js" python backend/tests/browser/web_smoke.py

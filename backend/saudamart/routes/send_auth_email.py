@@ -48,12 +48,12 @@ def _auth_email(event: AuthEmailEvent, sender: Address, supabase_url: str) -> Em
             raise ValueError("Missing or invalid signup details")
         query = urlencode({"token": data.token_hash, "type": "signup", "redirect_to": data.site_url})
         verify_url = f"{supabase_url.rstrip('/')}/auth/v1/verify?{query}"
-        message["Subject"] = "Confirm your Rotating Savings Ledger account"
+        message["Subject"] = "Confirm your SaudaMart account"
         message.set_content(f"Open this link to confirm your email address:\n\n{verify_url}\n")
     else:
         if not re.fullmatch(r"[0-9]{6,10}", data.token):
             raise ValueError("Invalid recovery code")
-        message["Subject"] = "Your Rotating Savings Ledger recovery code"
+        message["Subject"] = "Your SaudaMart recovery code"
         message.set_content(
             f"Enter this code on the password recovery screen:\n\n{data.token}\n\n"
             "If you did not request a password reset, you can ignore this email.\n"
@@ -74,7 +74,7 @@ async def send_auth_email(request: Request):
         port = int(settings.smtp_port)
         if not 1 <= port <= 65535:
             raise ValueError("Invalid SMTP port")
-        sender = Address("Rotating Savings Ledger", addr_spec=settings.smtp_from_email)
+        sender = Address("SaudaMart", addr_spec=settings.smtp_from_email)
         if not sender.username or not sender.domain:
             raise ValueError("Invalid sender")
     except (EmptyWebhookSecretError, MessageError, ValueError):

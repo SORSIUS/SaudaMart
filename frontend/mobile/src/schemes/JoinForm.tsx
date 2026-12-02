@@ -2,8 +2,8 @@ import { Button } from '../ui/Button';
 import { ui } from '../ui/theme';
 import { useState } from 'react';
 import { Text, TextInput, View } from 'react-native';
-import { errorMessage } from '@rotating-savings-ledger/core/auth/errorMessage';
-import type { MembershipRepository } from '@rotating-savings-ledger/core/schemes/MembershipRepository';
+import { errorMessage } from '@saudamart/core/auth/errorMessage';
+import type { MembershipRepository } from '@saudamart/core/schemes/MembershipRepository';
 
 export function JoinForm({ repository, onJoined, defaultDisplayName }: { repository: MembershipRepository; onJoined: () => Promise<void>; defaultDisplayName: string }) {
   const [code, setCode] = useState('');

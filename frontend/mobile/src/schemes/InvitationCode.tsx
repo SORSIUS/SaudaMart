@@ -9,7 +9,7 @@ export function InvitationCode({ code }: { code: string }) {
   async function share() {
     setMessage('');
     try {
-      await Share.share({ message: `Join my group in Rotating-Savings-Ledger with this single-use invitation code: ${code}` });
+      await Share.share({ message: `Join my group in SaudaMart with this single-use invitation code: ${code}` });
     } catch {
       setMessage('Select the code above and copy it manually.');
     }

@@ -2,8 +2,8 @@ import { ui } from '../ui/theme';
 import { useState } from 'react';
 import { Button } from '../ui/Button';
 import { Text, View } from 'react-native';
-import type { getPersonalLedger } from '@rotating-savings-ledger/core/ledger/getPersonalLedger';
-import { formatPKR } from '@rotating-savings-ledger/core/schemes/formatPKR';
+import type { getPersonalLedger } from '@saudamart/core/ledger/getPersonalLedger';
+import { formatPKR } from '@saudamart/core/schemes/formatPKR';
 
 const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium' });
 

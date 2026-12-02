@@ -1,14 +1,14 @@
 import { Button } from '../ui/Button';
 import { ui } from '../ui/theme';
-import type { LedgerRepository } from '@rotating-savings-ledger/core/ledger/LedgerRepository';
-import type { MembershipRepository } from '@rotating-savings-ledger/core/schemes/MembershipRepository';
+import type { LedgerRepository } from '@saudamart/core/ledger/LedgerRepository';
+import type { MembershipRepository } from '@saudamart/core/schemes/MembershipRepository';
 import { MemberPanel } from './MemberPanel';
 import { JoinForm } from './JoinForm';
 import { useCallback, useEffect, useState } from 'react';
 import { AppState, Pressable, Text, TextInput, View } from 'react-native';
-import { errorMessage } from '@rotating-savings-ledger/core/auth/errorMessage';
-import { formatPKR } from '@rotating-savings-ledger/core/schemes/formatPKR';
-import type { SchemeRepository } from '@rotating-savings-ledger/core/schemes/SchemeRepository';
+import { errorMessage } from '@saudamart/core/auth/errorMessage';
+import { formatPKR } from '@saudamart/core/schemes/formatPKR';
+import type { SchemeRepository } from '@saudamart/core/schemes/SchemeRepository';
 
 export function SchemeDashboard({ repository, membership, ledger, userId, defaultDisplayName, selected, onSelect }: {
   repository: SchemeRepository;

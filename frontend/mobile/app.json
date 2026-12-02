@@ -1,13 +1,13 @@
 {
   "expo": {
-    "name": "Rotating-Savings-Ledger",
-    "slug": "rotating-savings-ledger",
-    "scheme": "rotatingsavingsledger",
+    "name": "SaudaMart",
+    "slug": "saudamart",
+    "scheme": "saudamart",
     "android": {
-      "package": "com.rotatingsavingsledger.app"
+      "package": "com.saudamart.app"
     },
     "ios": {
-      "bundleIdentifier": "com.rotatingsavingsledger.app"
+      "bundleIdentifier": "com.saudamart.app"
     },
     "plugins": [
       "expo-secure-store"

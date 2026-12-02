@@ -1,9 +1,9 @@
 import { Button } from '../ui/Button';
 import { ui } from '../ui/theme';
 import { Text, TextInput, View } from 'react-native';
-import { reviewStatusLabel, type AssistantClient } from '@rotating-savings-ledger/core/assistant/AssistantClient';
-import { useAssistant } from '@rotating-savings-ledger/core/assistant/useAssistant';
-import { formatPKR } from '@rotating-savings-ledger/core/schemes/formatPKR';
+import { reviewStatusLabel, type AssistantClient } from '@saudamart/core/assistant/AssistantClient';
+import { useAssistant } from '@saudamart/core/assistant/useAssistant';
+import { formatPKR } from '@saudamart/core/schemes/formatPKR';
 
 export function AssistantPanel({ client, schemeId }: { client: AssistantClient; schemeId: string }) {
   const { question, setQuestion, result, message, busy, ask } = useAssistant(client, schemeId);

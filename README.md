@@ -1,6 +1,10 @@
-# Rotating-Savings-Ledger
+# SaudaMart
 
-Rotating Savings Ledger gives savings committee organizers and members one place to track who has paid, what is due and whether a round is ready for payout. Sign in with the same account on React web and Expo mobile.
+SaudaMart is a planned retail and wholesale marketplace for small shops, suppliers and household customers. Shopkeepers will manage inventory and compare replenishment orders with delivery included. Sellers will publish products and fulfill orders. Customers will shop at retail or qualify for bulk prices.
+
+The [product and launch blueprint](docs/development/SaudaMart-Architecture-and-Proposal.pdf) defines the marketplace workflows, architecture, and first working release. The current checkout contains the reusable account, stock, and ledger foundation on React web and Expo mobile. The catalog, checkout, fulfillment, and Pro workflows are part of the marketplace rebuild.
+
+## Existing foundation
 
 | Area | What you can do |
 | --- | --- |
@@ -34,7 +38,7 @@ flowchart LR
     Mailer -.-> SMTP["SMTP provider"]
 ```
 
-See the [architecture and ERD PDF](docs/architecture/Rotating-Savings-Ledger-Architecture.pdf) or edit the [ERD source](docs/architecture/erd.dot).
+See the [foundation architecture and ERD PDF](docs/architecture/SaudaMart-Foundation-Architecture.pdf) or edit the [ERD source](docs/architecture/erd.dot). The marketplace ERD follows the launch blueprint.
 
 ## Run locally
 
@@ -49,8 +53,8 @@ supabase status
 Copy `frontend/web/.env.example` and `frontend/mobile/.env.example` to `.env` in their respective folders. Set each app's Supabase URL and publishable key using the local CLI output. Both apps must point to the same project. On a physical phone, replace localhost with the development computer's LAN address and use the same reachable network. Android Emulator usually reaches its host through `10.0.2.2`.
 
 ```sh
-npm run dev -w @rotating-savings-ledger/web
-npm run start -w @rotating-savings-ledger/mobile
+npm run dev -w @saudamart/web
+npm run start -w @saudamart/mobile
 ```
 
 To preview the React Native ledger while the services are unavailable, start Expo with the mobile Supabase values unset. The development app shows sample dues, round progress, and a paid-round filter. The preview is read-only and uses local sample data. Production builds require configuration to show a ledger.
@@ -68,8 +72,8 @@ cd backend
 python -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements-dev.txt
-python -m rotating_savings_ledger.index_guide
-python -m uvicorn rotating_savings_ledger.main:app --host 0.0.0.0 --port 8100
+python -m saudamart.index_guide
+python -m uvicorn saudamart.main:app --host 0.0.0.0 --port 8100
 ```
 
 In Windows PowerShell, activate the environment with `. .\.venv\Scripts\Activate.ps1`, or run the same commands using `.\.venv\Scripts\python.exe`.
@@ -85,7 +89,7 @@ Set `VITE_ASSISTANT_URL` and `EXPO_PUBLIC_ASSISTANT_URL` to the reachable FastAP
 | Accounts, schemes, rounds, payments, payouts and inventory | Supabase Auth and PostgreSQL. Scheme membership policies protect the shared ledger. Each inventory item belongs to one account. |
 | Guide text and embeddings | The FastAPI host builds `backend/.ledger-data/guide.sqlite` from the versioned [operating guide](backend/knowledge/savings-committee-guide.md). FastEmbed uses `BAAI/bge-small-en-v1.5`. SQLite stores the embeddings and sqlite-vec computes cosine distances for retrieval. |
 
-Deploy FastAPI with the Python dependencies in `backend/requirements.txt`. Run `python -m rotating_savings_ledger.index_guide` from `backend` at deploy time and whenever the guide changes. The first build downloads the model. Keep the built index and model cache with the API image or on persistent storage. Set `LEDGER_GUIDE_INDEX` and `LEDGER_MODEL_CACHE` to absolute paths if needed. The web bundle and Expo builds use the FastAPI HTTPS URL. They need neither ChromaDB nor local copies of the embedding model or vector index.
+Deploy FastAPI with the Python dependencies in `backend/requirements.txt`. Run `python -m saudamart.index_guide` from `backend` at deploy time and whenever the guide changes. The first build downloads the model. Keep the built index and model cache with the API image or on persistent storage. Set `LEDGER_GUIDE_INDEX` and `LEDGER_MODEL_CACHE` to absolute paths if needed. The web bundle and Expo builds use the FastAPI HTTPS URL. They need neither ChromaDB nor local copies of the embedding model or vector index.
 
 For the current public guide, keep the tested SQLite and sqlite-vec setup. An in-app document uploader would be a separate feature. For shared uploads, use private Supabase Storage for original files and Postgres with pgvector for chunks, embeddings and source metadata. Run extraction and embedding on the server, and apply matching account or scheme access policies to both files and retrieved chunks. [Supabase vector search](https://supabase.com/docs/guides/ai/semantic-search) · [Storage access controls](https://supabase.com/docs/guides/storage/security/access-control)
 
@@ -100,7 +104,7 @@ FastAPI retrieves the selected scheme's aggregate data on demand using the calle
 
 ## Project guide
 
-Start with the [workflow PDF](docs/development/Rotating-Savings-Ledger-Workflow.pdf) for the committee workflow and the SaaS, Agentic AI, and RAG implementation. See the [Software Requirements Specification](docs/development/software-requirements.md) for acceptance checks and course brief coverage. The [editable project guide](docs/development/project-guide.md) explains the code paths. The [printable project guide](docs/development/Rotating-Savings-Ledger-Project-Guide.pdf) documents the ledger baseline.
+See the [foundation workflow PDF](docs/development/SaudaMart-Foundation-Workflow.pdf) for the implemented committee and assistant flows. The [foundation requirements](docs/development/software-requirements.md) and [editable project guide](docs/development/project-guide.md) describe the current code and its tests. The [printable foundation guide](docs/development/SaudaMart-Foundation-Project-Guide.pdf) is also available.
 
 ## Verify changes
 
@@ -111,7 +115,7 @@ npm test
 npm run test:db
 npm run typecheck
 npm run build
-npm run export -w @rotating-savings-ledger/mobile
+npm run export -w @saudamart/mobile
 (cd backend && python -m pytest -q tests/python)
 ```
 
@@ -119,7 +123,7 @@ The database tests run SQL migrations against embedded PostgreSQL with a minimal
 
 ### Check real Supabase sessions
 
-With the local Supabase stack running, set `RSL_SUPABASE_URL`, `RSL_SUPABASE_PUBLISHABLE_KEY`, and `RSL_MAILPIT_URL` using `supabase status`, then run `npm run test:supabase`. The smoke test confirms a signup through Mailpit and uses two independent SDK sessions to verify that both clients can see the same ledger, including a recorded contribution, its correction, and the final payout. It creates disposable data in the local database.
+With the local Supabase stack running, set `SAUDAMART_SUPABASE_URL`, `SAUDAMART_SUPABASE_PUBLISHABLE_KEY`, and `SAUDAMART_MAILPIT_URL` using `supabase status`, then run `npm run test:supabase`. The smoke test confirms a signup through Mailpit and uses two independent SDK sessions to verify that both clients can see the same ledger, including a recorded contribution, its correction, and the final payout. It creates disposable data in the local database.
 
 ## Source layout and maintenance
 
@@ -128,12 +132,12 @@ With the local Supabase stack running, set `RSL_SUPABASE_URL`, `RSL_SUPABASE_PUB
 | `frontend/web/src` | Browser screens and configuration |
 | `frontend/mobile/src` | Native screens and secure storage configuration |
 | `packages/core/src` | Auth services, repositories, input validation and shared hooks |
-| `backend/rotating_savings_ledger` | FastAPI routes, assistant orchestration and external service clients |
+| `backend/saudamart` | FastAPI routes, assistant orchestration and external service clients |
 | `backend/knowledge` | Public operating guide used as the retrieval corpus |
 | `backend/tests` | PostgreSQL and FastAPI regression tests |
 | `supabase/migrations` | Versioned schema, access policies, ledger operations and stock adjustments |
 | `supabase/templates` | Auth email templates |
-| `docs/architecture` | [Architecture and relationship diagrams](docs/architecture/Rotating-Savings-Ledger-Architecture.pdf) |
+| `docs/architecture` | [Architecture and relationship diagrams](docs/architecture/SaudaMart-Foundation-Architecture.pdf) |
 
 Keep frontend features in their own folders. Put each reusable function, hook, component and service class in a dedicated file. Keep class methods with the class that owns them. Add database changes in a new dated migration. Validate each feature locally and commit it with its tests before starting another.
 

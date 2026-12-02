@@ -1,4 +1,4 @@
-# Rotating-Savings-Ledger test report
+# SaudaMart test report
 
 Tested November 30, 2026 using live local PostgreSQL 17, Supabase Auth, PostgREST and Mailpit, plus Chromium and the repository's automated suites. The live stack used separate containers so it could run within the workspace's Docker storage limit.
 
@@ -45,13 +45,13 @@ python -m playwright install chromium
 python backend/tests/browser/web_smoke.py
 ```
 
-The browser smoke defaults to web port 5173 and Mailpit port 54324. Use `RSL_WEB_URL` and `RSL_MAILPIT_URL` to override them. Set `RSL_AXE_SCRIPT` to the path of an installed axe-core script to run the automated accessibility assertions. Set `RSL_CHROMIUM` to use a system Chromium binary. The test creates disposable accounts and ledger entries.
+The browser smoke defaults to web port 5173 and Mailpit port 54324. Use `SAUDAMART_WEB_URL` and `SAUDAMART_MAILPIT_URL` to override them. Set `SAUDAMART_AXE_SCRIPT` to the path of an installed axe-core script to run the automated accessibility assertions. Set `SAUDAMART_CHROMIUM` to use a system Chromium binary. The test creates disposable accounts and ledger entries.
 
 ## Dashboard redesign verification
 
 The Chromium workflow passed with real local Supabase services and the production web build. It verified that a newly created scheme is selected, then exercised invitations, outstanding dues, corrections, payouts and password recovery. Axe found no violations in the tested desktop and 390-pixel ledger views after the scheme button’s accessible name was aligned with its visible text. Android and iOS bundles exported successfully. The four FastAPI tests include malformed provider messages and upstream rate limits. Native runtime and live Groq still require separate verification.
 
-For a built frontend, set `RSL_WEB_DIST` to the Vite output folder and `RSL_SUPABASE_URL` to the local URL used in the build. The browser test then serves those files within Chromium and forwards requests to the local API.
+For a built frontend, set `SAUDAMART_WEB_DIST` to the Vite output folder and `SAUDAMART_SUPABASE_URL` to the local URL used in the build. The browser test then serves those files within Chromium and forwards requests to the local API.
 
 ## Round review and workspace update
 
@@ -84,18 +84,18 @@ The updated browser contract passed at 1280px and 390px with axe enabled. It ver
 
 ### Reproduce the Windows browser contract
 
-Install Playwright and Chromium or set `RSL_CHROMIUM` to a local Chrome executable. Build the guide index before running the test. From the repo root, build the frontend with test-only origins:
+Install Playwright and Chromium or set `SAUDAMART_CHROMIUM` to a local Chrome executable. Build the guide index before running the test. From the repo root, build the frontend with test-only origins:
 
 ```powershell
 $env:VITE_SUPABASE_URL = 'http://127.0.0.1:55431'
 $env:VITE_SUPABASE_PUBLISHABLE_KEY = 'fixture-key'
 $env:VITE_ASSISTANT_URL = 'http://127.0.0.1:55111'
 $dist = Join-Path $PWD 'backend/.ledger-data/browser-dist'
-npm run build -w @rotating-savings-ledger/web -- --outDir $dist --emptyOutDir
+npm run build -w @saudamart/web -- --outDir $dist --emptyOutDir
 Set-Location backend
 $env:PYTHONPATH = $PWD.Path
-$env:RSL_BROWSER_DIST = $dist
+$env:SAUDAMART_BROWSER_DIST = $dist
 python tests/browser/workspace_contract.py
 ```
 
-Set `RSL_AXE_SCRIPT` to an installed axe-core script to include the accessibility scan. The contract test intercepts the test-only origins and creates no external accounts or records.
+Set `SAUDAMART_AXE_SCRIPT` to an installed axe-core script to include the accessibility scan. The contract test intercepts the test-only origins and creates no external accounts or records.
