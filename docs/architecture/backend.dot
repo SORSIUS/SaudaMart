@@ -1,31 +1,28 @@
 digraph Backend {
-  graph [label="Rotating-Savings-Ledger | Backend architecture\nOne online project for both apps", labelloc=t, fontsize=23, fontname="DejaVu Sans", bgcolor="#f5f8fc", pad=.35, nodesep=.45, ranksep=.65];
-  node [shape=box, style="rounded,filled", fillcolor=white, color="#7892a8", fontname="DejaVu Sans", fontsize=11, margin=".20,.14"];
-  edge [color="#46667f", fontcolor="#28465e", fontname="DejaVu Sans", fontsize=10];
-  web [label="Web app\nBrowser session"];
-  mobile [label="Mobile app\nDevice session"];
-  {rank=same; web; mobile}
-  subgraph cluster_cloud {
-    label="Shared Supabase project"; fontname="DejaVu Sans"; color="#7892a8"; style=rounded;
-    auth [label="Supabase Auth\nEmail/password, verification and reset\nIssues a separate session per login", fillcolor="#dceefc"];
-    api [label="Supabase Data API and RPC\nValidate access token\nRun database reads and transactional writes", fillcolor="#dceefc"];
-    db [label="PostgreSQL\nShared profiles, schemes and ledger\nRow-level security checks user and scheme membership", fillcolor="#ddf3e8"];
-    {rank=same; auth; api}
-    auth -> api [label="Trusted token issuer", style=dashed];
-    api -> db [label="Act as the signed-in user"];
-  }
-  web -> auth [label="HTTPS login"];
-  mobile -> auth [label="HTTPS login"];
-  web -> api [label="HTTPS + token"];
-  mobile -> api [label="HTTPS + token"];
-  note [shape=note, label="Sign up on mobile, verify email, then sign in on the web\nwith the same email and password. Both sessions identify the same user.\nDifferent networks work. Login and sync require internet access.", fillcolor="#fff4d9"];
-  fastapi [label="FastAPI round review\nAuthorizes scope and calculates exact totals", fillcolor="#dceefc"];
-  groq [label="Groq · GPT-OSS 120B\nTwo read-only tool calls and a grounded answer", fillcolor="#fff4d9"];
-  knowledge [label="Public operating guide\nBGE embeddings in SQLite vector index", fillcolor="#ddf3e8"];
-  web -> fastapi [label="Ask about ledger"];
-  mobile -> fastapi [label="Ask about ledger"];
-  fastapi -> api [label="Read selected scheme summary"];
-  fastapi -> groq [label="Bounded tool calls"];
-  fastapi -> knowledge [label="Retrieve source excerpts"];
-  db -> note [style=invis];
+  graph [rankdir=TB, bgcolor="transparent", pad=.18, ranksep=.52, nodesep=.33, fontname="Segoe UI"];
+  node [shape=box, style="rounded,filled", fillcolor="#f8f7ef", color="#9aaa9c", fontname="Segoe UI", fontsize=14, margin=".15,.10"];
+  edge [color="#547166", fontcolor="#31594a", fontname="Segoe UI", fontsize=10, arrowsize=.7];
+
+  clients [label="React web and Expo mobile\nPublishable key and user session", fillcolor="#e3ede3"];
+  supabase [label="Supabase Auth and Data API\nIssues sessions and runs SQL functions", fillcolor="#dce8df"];
+  review [label="FastAPI assistant\nPOST /v1/assistant", fillcolor="#dce8df"];
+  records [label="Supabase PostgreSQL\nRLS for scheme records and\naccount-owned stock items"];
+  hook [label="FastAPI email hook\nPOST /v1/auth/email-hook"];
+  groq [label="Groq\nTwo read-only tool calls and\na grounded explanation", fillcolor="#efe5d2"];
+  vectors [label="guide.sqlite + sqlite-vec\nGuide excerpts and embeddings", fillcolor="#e3ede3"];
+  smtp [label="SMTP provider\nVerification and recovery emails"];
+  index [label="Versioned Markdown guide\nEmbedded by FastEmbed BGE"];
+  {rank=same; supabase; review}
+  {rank=same; records; hook; groq; vectors}
+  {rank=same; smtp; index}
+
+  clients -> supabase [label="sign in, ledger and stock"];
+  clients -> review [label="user JWT + scheme ID"];
+  review -> supabase [constraint=false, label="authorized summary"];
+  supabase -> records [label="ledger and stock"];
+  supabase -> hook [style=dashed, label="signed email hook"];
+  hook -> smtp [style=dashed, label="TLS"];
+  review -> groq [label="aggregate evidence"];
+  review -> vectors [label="BGE query and cosine search", dir=both];
+  vectors -> index [dir=back, label="index_guide builds"];
 }

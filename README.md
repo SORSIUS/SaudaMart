@@ -1,12 +1,19 @@
 # Rotating-Savings-Ledger
 
-Rotating-Savings-Ledger is a web and mobile app for tracking rotating savings committees. Members use one account across both apps. The owner creates a scheme, invites members, opens rounds and records contributions and payouts. Owners can copy invitation codes on the web or share them through the mobile share sheet. Owners can revoke all unused invitation codes for a scheme. People who already joined keep their membership. Both apps show round progress and can hide paid-out rounds. Members see their outstanding contributions for each scheme, with amounts and due dates. Scheme members can see who recorded each new contribution or payout and when. Older entries retain their timestamp and show that the recorder is unavailable. Owners can undo a mistaken contribution before payout. The contribution becomes due again, and members can see the correction in the round history. The app records payments made outside the app.
+Rotating Savings Ledger gives savings committee organizers and members one place to track who has paid, what is due and whether a round is ready for payout. Sign in with the same account on React web and Expo mobile.
+
+| Area | What you can do |
+| --- | --- |
+| Savings ledger | Create or join a scheme, invite members with single-use codes, and follow round progress. Owners record contributions and payouts made outside the app. A contribution corrected before payout returns to dues, with the original entry and correction attribution in the history. |
+| My Ledger | See your contributions, outstanding amounts and dates, payouts and payment history for the current scheme. |
+| Private inventory | Add products with a PKR unit price, optional SKU or barcode number and a restock threshold. Search by name or code, edit product details, adjust stock and filter items that need restocking. |
+| Ledger assistant | Review a round using authorized ledger totals, exact PKR calculations and excerpts retrieved from the operating guide. |
 
 ## Stack
 
 - **Web** — React, TypeScript and Vite
 - **Mobile** — React Native, Expo and SecureStore
-- **Identity and ledger** — Supabase Auth, PostgreSQL, row-level security and transactional SQL functions
+- **Identity, ledger and inventory** — Supabase Auth, PostgreSQL, row-level security and transactional SQL functions
 - **Assistant API and retrieval** — FastAPI, Groq function calling, BGE text embeddings through FastEmbed, and SQLite vector search through sqlite-vec
 - **Shared client code** — `@supabase/supabase-js`, React hooks and Zod
 
@@ -16,14 +23,18 @@ Rotating-Savings-Ledger is a web and mobile app for tracking rotating savings co
 flowchart LR
     Web["React web client"] --> Supabase["Supabase Auth and Data API"]
     Mobile["Expo mobile client"] --> Supabase
-    Supabase --> Postgres["PostgreSQL membership policies and ledger RPCs"]
+    Supabase --> Postgres["PostgreSQL ledger and inventory with RLS"]
     Web --> API["FastAPI round review"]
     Mobile --> API
     API -->|"Caller token and scheme ID"| Supabase
     API -->|"Function calling and scoped evidence"| Groq["Groq"]
-    API -->|"Semantic guide search"| Index["SQLite vector index"]
+    API -->|"Semantic guide search"| Index["Server-side SQLite + sqlite-vec"]
     Guide["Versioned operating guide"] --> BGE["Local BGE embeddings"] --> Index
+    Supabase -.->|"Signed Send Email Hook"| Mailer["FastAPI SMTP sender"]
+    Mailer -.-> SMTP["SMTP provider"]
 ```
+
+See the [architecture and ERD PDF](docs/architecture/Rotating-Savings-Ledger-Architecture.pdf) or edit the [ERD source](docs/architecture/erd.dot).
 
 ## Run locally
 
@@ -61,11 +72,24 @@ python -m rotating_savings_ledger.index_guide
 python -m uvicorn rotating_savings_ledger.main:app --host 0.0.0.0 --port 8100
 ```
 
+In Windows PowerShell, activate the environment with `. .\.venv\Scripts\Activate.ps1`, or run the same commands using `.\.venv\Scripts\python.exe`.
+
 Set `VITE_ASSISTANT_URL` and `EXPO_PUBLIC_ASSISTANT_URL` to the reachable FastAPI base URL. Restart the clients to pick up environment changes. Set `WEB_ORIGINS` to the exact web origin or a comma-separated list of allowed origins.
 
 **Review latest round** runs a read-only workflow. FastAPI authorizes the scheme with the signed-in user's Supabase token. Groq calls `read_ledger_summary` and `review_round`. The latter calculates exact totals and payout readiness, then looks up guide passages. The final model call explains the result. Both clients show the calculated figures and the retrieved source excerpts. Free-form questions use the latest 12 rounds of aggregate data.
 
-The index command embeds the sections in the [savings committee operating guide](backend/knowledge/savings-committee-guide.md) and stores vectors and source excerpts in a local SQLite database. Its first run downloads the public BGE model. Build the index during API setup and rebuild it whenever the guide changes. Keep the index and model cache available to the API process. Read the optional path overrides in [backend/.env.example](backend/.env.example). The guide index contains public operating guidance. Private round data stays in Supabase and is fetched per authorized request. Only the question, aggregate round facts and retrieved passages go to Groq. Before release, configure API gateway rate limits.
+### RAG storage and packaging
+
+| Data | Where it lives |
+| --- | --- |
+| Accounts, schemes, rounds, payments, payouts and inventory | Supabase Auth and PostgreSQL. Scheme membership policies protect the shared ledger. Each inventory item belongs to one account. |
+| Guide text and embeddings | The FastAPI host builds `backend/.ledger-data/guide.sqlite` from the versioned [operating guide](backend/knowledge/savings-committee-guide.md). FastEmbed uses `BAAI/bge-small-en-v1.5`. SQLite stores the embeddings and sqlite-vec computes cosine distances for retrieval. |
+
+Deploy FastAPI with the Python dependencies in `backend/requirements.txt`. Run `python -m rotating_savings_ledger.index_guide` from `backend` at deploy time and whenever the guide changes. The first build downloads the model. Keep the built index and model cache with the API image or on persistent storage. Set `LEDGER_GUIDE_INDEX` and `LEDGER_MODEL_CACHE` to absolute paths if needed. The web bundle and Expo builds use the FastAPI HTTPS URL. They need neither ChromaDB nor local copies of the embedding model or vector index.
+
+For the current public guide, keep the tested SQLite and sqlite-vec setup. An in-app document uploader would be a separate feature. For shared uploads, use private Supabase Storage for original files and Postgres with pgvector for chunks, embeddings and source metadata. Run extraction and embedding on the server, and apply matching account or scheme access policies to both files and retrieved chunks. [Supabase vector search](https://supabase.com/docs/guides/ai/semantic-search) · [Storage access controls](https://supabase.com/docs/guides/storage/security/access-control)
+
+FastAPI retrieves the selected scheme's aggregate data on demand using the caller's Supabase token. Groq receives the question, scoped aggregate facts and retrieved guide excerpts. Private inventory stays outside the assistant's review scope. Configure API gateway rate limits before release.
 
 ### Send signup and recovery emails in production
 
@@ -107,7 +131,7 @@ With the local Supabase stack running, set `RSL_SUPABASE_URL`, `RSL_SUPABASE_PUB
 | `backend/rotating_savings_ledger` | FastAPI routes, assistant orchestration and external service clients |
 | `backend/knowledge` | Public operating guide used as the retrieval corpus |
 | `backend/tests` | PostgreSQL and FastAPI regression tests |
-| `supabase/migrations` | Versioned schema, access policies and ledger operations |
+| `supabase/migrations` | Versioned schema, access policies, ledger operations and stock adjustments |
 | `supabase/templates` | Auth email templates |
 | `docs/architecture` | [Architecture and relationship diagrams](docs/architecture/Rotating-Savings-Ledger-Architecture.pdf) |
 
