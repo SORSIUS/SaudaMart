@@ -42,6 +42,8 @@ npm run dev -w @rotating-savings-ledger/web
 npm run start -w @rotating-savings-ledger/mobile
 ```
 
+To preview the React Native ledger while the services are unavailable, start Expo with the mobile Supabase values unset. The development app shows sample dues, round progress, and a paid-round filter. The preview is read-only and uses local sample data. Production builds require configuration to show a ledger.
+
 Verify development emails in the Mailpit inbox listed by `supabase status`. In hosted Supabase, set the Auth Site URL to the deployed web app and configure SMTP for verification and recovery. In the hosted **Reset Password** email template, use the contents of [recovery.html](supabase/templates/recovery.html) so both apps can accept an email code.
 
 ### Start the assistant
@@ -65,7 +67,7 @@ The index command embeds the sections in the [savings committee operating guide]
 
 ## Project guide
 
-See the [Software Requirements Specification](docs/development/software-requirements.md) for functional and non-functional acceptance checks and course brief coverage. The [editable project guide](docs/development/project-guide.md) explains the code paths. The [printable project guide](docs/development/Rotating-Savings-Ledger-Project-Guide.pdf) documents the ledger baseline.
+Start with the [workflow PDF](docs/development/Rotating-Savings-Ledger-Workflow.pdf) for the committee workflow and the SaaS, Agentic AI, and RAG implementation. See the [Software Requirements Specification](docs/development/software-requirements.md) for acceptance checks and course brief coverage. The [editable project guide](docs/development/project-guide.md) explains the code paths. The [printable project guide](docs/development/Rotating-Savings-Ledger-Project-Guide.pdf) documents the ledger baseline.
 
 ## Verify changes
 

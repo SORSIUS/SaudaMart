@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { errorMessage } from '../auth/errorMessage.ts';
 import type { LedgerRepository } from './LedgerRepository.ts';
 
-export function useLedger(repository: LedgerRepository, schemeId: string) {
+export function useLedger(repository: Pick<LedgerRepository, 'list'>, schemeId: string) {
   const [rounds, setRounds] = useState<Awaited<ReturnType<LedgerRepository['list']>>>([]);
   const [loaded, setLoaded] = useState(false);
   const [message, setMessage] = useState('');

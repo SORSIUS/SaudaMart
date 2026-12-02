@@ -13,6 +13,7 @@ import { SchemeDashboard } from './schemes/SchemeDashboard';
 import { SchemeRepository } from '@rotating-savings-ledger/core/schemes/SchemeRepository';
 import { RecoveryForm } from './auth/RecoveryForm';
 import { client, recovery } from './config/client';
+import { LedgerPreview } from './preview/LedgerPreview';
 
 const ledger = client && new LedgerRepository(client);
 const membership = client && new MembershipRepository(client);
@@ -45,7 +46,9 @@ export function App() {
       <Text accessibilityRole="header" style={ui.title}>Rotating Savings Ledger</Text>
       <Text style={ui.subtitle}>{session ? session.user.email : 'See what’s due and keep a shared record of contributions and payouts.'}</Text>
     </View>
-    {!account || !schemes || !membership || !ledger ? <Text>Configure the Supabase URL and publishable key to connect.</Text>
+    {!account || !schemes || !membership || !ledger ? (
+      __DEV__ ? <LedgerPreview /> : <Text style={ui.body}>Configure the Supabase URL and publishable key to connect.</Text>
+    )
       : session === undefined ? <Text>Loading account…</Text>
       : session ? <>
         <Button variant="secondary" title="Sign out" onPress={() => account.signOut().catch(error => setMessage(errorMessage(error)))} />
