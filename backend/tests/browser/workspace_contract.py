@@ -20,6 +20,7 @@ SUPABASE = "http://127.0.0.1:55431"
 ASSISTANT = "http://127.0.0.1:55111"
 DIST = Path(os.environ["RSL_BROWSER_DIST"]).resolve()
 SCHEME = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"
+SECOND_SCHEME = "dddddddd-dddd-4ddd-8ddd-dddddddddddd"
 USER = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
 EMAIL = "browser-test@example.test"
 STOCK_ITEM = "cccccccc-cccc-4ccc-8ccc-cccccccccccc"
@@ -108,10 +109,12 @@ def supabase_fixture(route, stock):
     else:
         assert request.headers["authorization"] == f"Bearer {TOKEN}"
         if path.path != "/rest/v1/schemes":
-            assert parse_qs(path.query)["scheme_id"] == [f"eq.{SCHEME}"]
+            assert parse_qs(path.query)["scheme_id"] in ([f"eq.{SCHEME}"], [f"eq.{SECOND_SCHEME}"])
         responses = {
-            "/rest/v1/schemes": [{"id": SCHEME, "name": "Maple committee", "currency": "PKR",
-                                  "contribution_amount": 1500.25}],
+            "/rest/v1/schemes": [
+                {"id": SCHEME, "name": "Maple committee", "currency": "PKR", "contribution_amount": 1500.25},
+                {"id": SECOND_SCHEME, "name": "Garden committee", "currency": "PKR", "contribution_amount": 1500.25},
+            ],
             "/rest/v1/scheme_members": [{"user_id": USER, "display_name": "Organizer", "role": "owner"}],
             "/rest/v1/rounds": [
                 {**ROUND, "round_members": [{"member_id": USER}], "payments": [],
@@ -147,6 +150,8 @@ def check_inventory(page):
     inventory.get_by_label("Unit price (PKR)").fill("455.50")
     inventory.get_by_role("button", name="Save product").click()
     expect(inventory.get_by_text(re.compile(r"Unit price .*455\.50"))).to_be_visible()
+    restock = inventory.get_by_role("button", name=re.compile(r"^Needs restock"))
+    expect(restock).to_have_text(re.compile(r"Needs restock\s*0"))
     for button, amount, remaining in [("Stock out", "3", "2"), ("Stock in", "5", "7")]:
         inventory.get_by_role("button", name="Adjust stock").click()
         inventory.get_by_label("Stock quantity").fill(amount)
@@ -154,8 +159,15 @@ def check_inventory(page):
         expect(inventory.get_by_text(f"{remaining} cartons in stock")).to_be_visible()
         if remaining == "2":
             expect(inventory.get_by_text("Low stock", exact=True)).to_be_visible()
+            expect(restock).to_have_text(re.compile(r"Needs restock\s*1"))
         else:
             expect(inventory.get_by_text("Low stock", exact=True)).to_have_count(0)
+    search.clear()
+    restock.click()
+    expect(restock).to_have_attribute("aria-pressed", "true")
+    expect(inventory.get_by_text("No products need restocking.")).to_be_visible()
+    restock.click()
+    expect(inventory.get_by_text("7 cartons in stock")).to_be_visible()
     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
 
 
@@ -185,6 +197,12 @@ def check_workspace(browser, api, width):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(WEB)
+    expect(page.get_by_role("heading", name="Sign in", exact=True)).to_be_visible()
+    screenshot_dir = os.getenv("RSL_BROWSER_SCREENSHOTS")
+    if screenshot_dir:
+        if width > 760:
+            page.locator(".auth-image").evaluate("(image) => image.decode()")
+        page.screenshot(path=str(Path(screenshot_dir) / f"sign-in-{width}.png"), full_page=True)
     page.get_by_label("Email", exact=True).fill(EMAIL)
     page.get_by_label("Password", exact=True).fill("Fixture-password-only")
     page.get_by_role("button", name="Sign in", exact=True).click()
@@ -210,12 +228,19 @@ def check_workspace(browser, api, width):
         page.add_script_tag(path=axe)
         violations = page.evaluate("async () => (await axe.run()).violations.map(v => v.id)")
         assert not violations, violations
-    if screenshot_dir := os.getenv("RSL_BROWSER_SCREENSHOTS"):
+    if screenshot_dir:
+        page.evaluate("window.scrollTo(0, 0)")
         page.screenshot(path=str(Path(screenshot_dir) / f"workspace-{width}.png"), full_page=True)
+    page.get_by_role("button", name=re.compile(r"^Garden committee")).click()
+    expect(page.get_by_role("heading", name="Garden committee")).to_be_visible()
     check_inventory(page)
+    if screenshot_dir:
+        page.screenshot(path=str(Path(screenshot_dir) / f"inventory-{width}.png"), full_page=True)
     if axe := os.getenv("RSL_AXE_SCRIPT"):
         violations = page.evaluate("async () => (await axe.run()).violations.map(v => v.id)")
         assert not violations, violations
+    page.get_by_role("button", name="Savings ledger", exact=True).click()
+    expect(page.get_by_role("heading", name="Garden committee")).to_be_visible()
     page.get_by_role("button", name="Sign out", exact=True).click()
     expect(page.get_by_role("heading", name="Sign in", exact=True)).to_be_visible()
     assert not errors, errors

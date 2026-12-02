@@ -30,16 +30,17 @@ export function AccountForm({ account }: { account: AccountService }) {
   }
 
   return <View style={ui.card}>
+    <Text accessibilityRole="header" style={ui.heading}>{mode === 'signIn' ? 'Sign in' : 'Create an account'}</Text>
     {mode === 'signUp' && <TextInput style={ui.input} accessibilityLabel="Display name" placeholder="Display name" autoComplete="nickname" value={displayName} onChangeText={setDisplayName} maxLength={80} />}
     <TextInput style={ui.input} accessibilityLabel="Email" placeholder="Email" autoCapitalize="none" autoComplete="email" keyboardType="email-address" value={email} onChangeText={setEmail} />
     <TextInput style={ui.input} accessibilityLabel="Password" placeholder="Password" autoComplete={mode === 'signIn' ? 'current-password' : 'new-password'} secureTextEntry value={password} onChangeText={setPassword} />
     {mode === 'signUp' && <TextInput style={ui.input} accessibilityLabel="Confirm password" placeholder="Confirm password" autoComplete="new-password" secureTextEntry value={confirmPassword} onChangeText={setConfirmPassword} />}
     <Button disabled={busy} title={mode === 'signIn' ? 'Sign in' : 'Create account'} onPress={submit} />
-    <Button disabled={busy} title={mode === 'signIn' ? 'Create an account' : 'Back to sign in'} onPress={() => {
+    <Button variant="secondary" disabled={busy} title={mode === 'signIn' ? 'Create an account' : 'Back to sign in'} onPress={() => {
       setMode(mode === 'signIn' ? 'signUp' : 'signIn');
       setConfirmPassword('');
       setMessage('');
     }} />
-    <Text accessibilityLiveRegion="polite">{message}</Text>
+    {!!message && <Text accessibilityLiveRegion="polite" style={ui.body}>{message}</Text>}
   </View>;
 }

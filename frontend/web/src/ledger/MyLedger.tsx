@@ -8,7 +8,7 @@ export function MyLedger({ ledger }: { ledger: ReturnType<typeof getPersonalLedg
     <h4>My Ledger</h4>
     <dl className="my-ledger-totals">
       <div><dt>Contributed</dt><dd>{formatPKR(ledger.contributed)}</dd></div>
-      <div><dt>Still due</dt><dd>{formatPKR(ledger.outstanding)}</dd></div>
+      <div className={ledger.outstanding > 0 ? 'has-due' : undefined}><dt>Still due</dt><dd>{formatPKR(ledger.outstanding)}</dd></div>
       <div><dt>Payouts received</dt><dd>{formatPKR(ledger.received)}</dd></div>
     </dl>
     <div>

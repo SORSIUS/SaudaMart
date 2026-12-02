@@ -7,8 +7,15 @@ import { errorMessage } from '@rotating-savings-ledger/core/auth/errorMessage';
 import { formatPKR } from '@rotating-savings-ledger/core/schemes/formatPKR';
 import type { SchemeRepository } from '@rotating-savings-ledger/core/schemes/SchemeRepository';
 
-export function SchemeDashboard({ repository, membership, ledger, userId, defaultDisplayName }: { repository: SchemeRepository; membership: MembershipRepository; ledger: LedgerRepository; userId: string; defaultDisplayName: string }) {
-  const [selected, setSelected] = useState<string>();
+export function SchemeDashboard({ repository, membership, ledger, userId, defaultDisplayName, selected, onSelect }: {
+  repository: SchemeRepository;
+  membership: MembershipRepository;
+  ledger: LedgerRepository;
+  userId: string;
+  defaultDisplayName: string;
+  selected?: string;
+  onSelect: (id: string) => void;
+}) {
   const [schemes, setSchemes] = useState<Awaited<ReturnType<SchemeRepository['list']>>>();
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
@@ -45,7 +52,7 @@ export function SchemeDashboard({ repository, membership, ledger, userId, defaul
         displayName: String(fields.get('displayName'))
       });
       form.reset();
-      setSelected(schemeId);
+      onSelect(schemeId);
       await refresh();
     } catch (error) {
       setMessage(errorMessage(error));
@@ -67,7 +74,7 @@ export function SchemeDashboard({ repository, membership, ledger, userId, defaul
         {schemes?.length === 0 && <p>Create your first savings scheme or join one with a code.</p>}
         {schemes && schemes.length > 0 && <ul className="scheme-list">{schemes.map(scheme =>
           <li key={scheme.id}>
-            <button className="scheme-option" aria-pressed={selectedScheme?.id === scheme.id} onClick={() => setSelected(scheme.id)}>
+            <button className="scheme-option" aria-pressed={selectedScheme?.id === scheme.id} onClick={() => onSelect(scheme.id)}>
               <strong>{scheme.name}</strong>
               <span>{formatPKR(scheme.contribution_amount)} per round</span>
             </button>
@@ -96,10 +103,7 @@ export function SchemeDashboard({ repository, membership, ledger, userId, defaul
           </div>
         </div>
         <MemberPanel key={selectedScheme.id} repository={membership} ledger={ledger} schemeId={selectedScheme.id} userId={userId} />
-      </> : <section className="panel empty-workspace">
-        <h2>Scheme workspace</h2>
-        <p>Select a scheme to see its members, contributions, and payouts.</p>
-      </section>}
+      </> : null}
     </div>
   </div>;
 }

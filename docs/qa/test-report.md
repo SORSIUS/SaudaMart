@@ -78,6 +78,10 @@ Supabase recorded inventory migration `20261202000100` on the linked project. Th
 | Automated checks | All 6 shared tests, 7 database tests, and 23 Python tests passed. TypeScript, the web build, and the Android and iOS bundle exports passed. |
 | Release checks | The signed email hook and SMTP path passed with test fixtures. Live signup and recovery email delivery, public HTTPS deployment, and native device runtime remain pending. |
 
+### Interface refresh verification
+
+The updated browser contract passed at 1280px and 390px with axe enabled. It verified inventory search and the restock filter, the selected scheme after switching workspaces, and the displayed assistant citations. The production web build passed a separate run against hosted Supabase and live Groq. That run covered inventory editing and adjustments, account isolation, the savings ledger, and a cited round review. The disposable accounts and test records were removed.
+
 ### Reproduce the Windows browser contract
 
 Install Playwright and Chromium or set `RSL_CHROMIUM` to a local Chrome executable. Build the guide index before running the test. From the repo root, build the frontend with test-only origins:

@@ -10,17 +10,17 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium' });
 export function MyLedger({ ledger }: { ledger: ReturnType<typeof getPersonalLedger> }) {
   const [showHistory, setShowHistory] = useState(false);
   const totals = [
-    ['Contributed', ledger.contributed],
-    ['Still due', ledger.outstanding],
-    ['Payouts received', ledger.received]
+    { label: 'Contributed', amount: ledger.contributed, highlight: false },
+    { label: 'Still due', amount: ledger.outstanding, highlight: ledger.outstanding > 0 },
+    { label: 'Payouts received', amount: ledger.received, highlight: false }
   ] as const;
 
   return <View style={ui.myLedger}>
     <Text accessibilityRole="header" style={ui.heading}>My Ledger</Text>
     <View style={ui.row}>
-      {totals.map(([label, amount]) => <View key={label} style={ui.myLedgerTotal}>
-        <Text style={ui.quiet}>{label}</Text>
-        <Text style={ui.strong}>{formatPKR(amount)}</Text>
+      {totals.map(({ label, amount, highlight }) => <View key={label} style={[ui.myLedgerTotal, highlight && ui.warningSurface]}>
+        <Text style={[ui.quiet, highlight && ui.warningText]}>{label}</Text>
+        <Text style={[ui.amount, highlight && ui.warningText]}>{formatPKR(amount)}</Text>
       </View>)}
     </View>
     <Text accessibilityRole="header" style={ui.strong}>Your outstanding contributions</Text>

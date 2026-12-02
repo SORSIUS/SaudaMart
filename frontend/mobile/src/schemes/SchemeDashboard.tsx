@@ -10,8 +10,15 @@ import { errorMessage } from '@rotating-savings-ledger/core/auth/errorMessage';
 import { formatPKR } from '@rotating-savings-ledger/core/schemes/formatPKR';
 import type { SchemeRepository } from '@rotating-savings-ledger/core/schemes/SchemeRepository';
 
-export function SchemeDashboard({ repository, membership, ledger, userId, defaultDisplayName }: { repository: SchemeRepository; membership: MembershipRepository; ledger: LedgerRepository; userId: string; defaultDisplayName: string }) {
-  const [selected, setSelected] = useState<string>();
+export function SchemeDashboard({ repository, membership, ledger, userId, defaultDisplayName, selected, onSelect }: {
+  repository: SchemeRepository;
+  membership: MembershipRepository;
+  ledger: LedgerRepository;
+  userId: string;
+  defaultDisplayName: string;
+  selected?: string;
+  onSelect: (id: string) => void;
+}) {
   const [schemes, setSchemes] = useState<Awaited<ReturnType<SchemeRepository['list']>>>();
   const [name, setName] = useState('');
   const [displayName, setDisplayName] = useState(defaultDisplayName);
@@ -40,7 +47,7 @@ export function SchemeDashboard({ repository, membership, ledger, userId, defaul
     setBusy(true);
     setMessage('');
     try {
-      setSelected(await repository.create({ name, amount, displayName }));
+      onSelect(await repository.create({ name, amount, displayName }));
       setName('');
       setAmount('');
       setDisplayName(defaultDisplayName);
@@ -59,7 +66,7 @@ export function SchemeDashboard({ repository, membership, ledger, userId, defaul
       {schemes === undefined && !message && <Text style={ui.quiet}>Loading schemes…</Text>}
       {schemes?.length === 0 && <Text style={ui.quiet}>Create your first savings scheme or join one with a code.</Text>}
       {schemes?.map(scheme => <Pressable key={scheme.id} accessibilityRole="button"
-        accessibilityState={{ selected: selectedScheme?.id === scheme.id }} onPress={() => setSelected(scheme.id)}
+        accessibilityState={{ selected: selectedScheme?.id === scheme.id }} onPress={() => onSelect(scheme.id)}
         style={[ui.schemeOption, selectedScheme?.id === scheme.id && ui.schemeSelected]}>
         <Text style={ui.strong}>{scheme.name}</Text>
         <Text style={ui.quiet}>{formatPKR(scheme.contribution_amount)} per round</Text>
@@ -84,7 +91,7 @@ export function SchemeDashboard({ repository, membership, ledger, userId, defaul
       <View style={ui.hero}>
         <Text accessibilityRole="header" style={ui.title}>{selectedScheme.name}</Text>
         <Text style={ui.subtitle}>Contribution per round</Text>
-        <Text style={ui.strong}>{formatPKR(selectedScheme.contribution_amount)}</Text>
+        <Text style={ui.amount}>{formatPKR(selectedScheme.contribution_amount)}</Text>
       </View>
       <MemberPanel key={selectedScheme.id} repository={membership} ledger={ledger} schemeId={selectedScheme.id} userId={userId} />
     </>}

@@ -28,6 +28,7 @@ export function App() {
   const [reset, setReset] = useState(false);
   const [message, setMessage] = useState('');
   const [inventoryUser, setInventoryUser] = useState<string>();
+  const [activeScheme, setActiveScheme] = useState<{ userId: string; id: string }>();
   const name = session?.user.user_metadata.display_name;
   const showInventory = !!session && inventoryUser === session.user.id;
   useEffect(() => {
@@ -48,31 +49,41 @@ export function App() {
   return <KeyboardAvoidingView style={ui.screen} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
     <StatusBar barStyle="dark-content" />
     <ScrollView contentContainerStyle={[ui.content, { paddingTop: Platform.OS === 'ios' ? 64 : (StatusBar.currentHeight ?? 20) + 12 }]} keyboardShouldPersistTaps="handled">
-    <View style={ui.hero}>
+    {!session && <View style={ui.hero}>
       <Text accessibilityRole="header" style={ui.title}>Rotating Savings Ledger</Text>
-      <Text style={ui.subtitle}>{session ? session.user.email : 'See what’s due and keep a shared record of contributions and payouts.'}</Text>
-    </View>
+      <Text style={ui.subtitle}>Track group contributions, payouts, and your own stock.</Text>
+    </View>}
     {!account || !schemes || !membership || !ledger || !inventory ? (
       __DEV__ ? <LedgerPreview /> : <Text style={ui.body}>Configure the Supabase URL and publishable key to connect.</Text>
     )
       : session === undefined ? <Text>Loading account…</Text>
       : session ? <>
-        <Button variant="secondary" title="Sign out" onPress={() => account.signOut()
-          .then(() => setInventoryUser(undefined)).catch(error => setMessage(errorMessage(error)))} />
-        <Text accessibilityLiveRegion="polite">{message}</Text>
-        <View style={ui.row}>
+        <View style={ui.workspaceHeader}>
+          <View style={ui.workspaceIdentity}>
+            <Text accessibilityRole="header" style={ui.strong}>Rotating Savings Ledger</Text>
+            <Text style={ui.quiet} numberOfLines={1}>{session.user.email}</Text>
+          </View>
+          <Button variant="secondary" title="Sign out" onPress={() => account.signOut().then(() => {
+            setInventoryUser(undefined);
+            setActiveScheme(undefined);
+          }).catch(error => setMessage(errorMessage(error)))} />
+        </View>
+        {!!message && <Text accessibilityLiveRegion="polite" style={ui.body}>{message}</Text>}
+        <View style={ui.workspaceNav}>
           <Pressable accessibilityRole="button" accessibilityState={{ selected: !showInventory }}
-            style={[ui.segment, !showInventory && ui.schemeSelected]} onPress={() => setInventoryUser(undefined)}>
-            <Text style={ui.strong}>Savings ledger</Text>
+            style={[ui.workspaceTab, !showInventory && ui.workspaceTabSelected]} onPress={() => setInventoryUser(undefined)}>
+            <Text style={[ui.strong, !showInventory && ui.selectedLabel]}>Savings ledger</Text>
           </Pressable>
           <Pressable accessibilityRole="button" accessibilityState={{ selected: showInventory }}
-            style={[ui.segment, showInventory && ui.schemeSelected]} onPress={() => setInventoryUser(session.user.id)}>
-            <Text style={ui.strong}>Inventory</Text>
+            style={[ui.workspaceTab, showInventory && ui.workspaceTabSelected]} onPress={() => setInventoryUser(session.user.id)}>
+            <Text style={[ui.strong, showInventory && ui.selectedLabel]}>Inventory</Text>
           </Pressable>
         </View>
         {showInventory ? <InventoryPanel key={session.user.id} repository={inventory} userId={session.user.id} />
           : <SchemeDashboard key={session.user.id} repository={schemes} membership={membership} ledger={ledger}
-            userId={session.user.id} defaultDisplayName={typeof name === 'string' ? name.slice(0, 80) : ''} />}
+              userId={session.user.id} defaultDisplayName={typeof name === 'string' ? name.slice(0, 80) : ''}
+              selected={activeScheme?.userId === session.user.id ? activeScheme.id : undefined}
+              onSelect={id => setActiveScheme({ userId: session.user.id, id })} />}
       </> : reset && recovery ? <RecoveryForm recovery={recovery} onBack={changed => {
         setReset(false);
         setMessage(changed ? 'Password updated. Sign in with your new password.' : '');
