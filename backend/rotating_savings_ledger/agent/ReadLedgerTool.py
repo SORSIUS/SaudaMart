@@ -14,11 +14,11 @@ REVIEW_ROUND_TOOL = {
         "description": (
             "Calculate the selected round's contribution totals and payout readiness, "
             "then retrieve relevant passages from the savings committee operating guide. "
-            "Omit round_no for the latest round, or pass the explicitly requested round number."
+            "Omit round_no or use null for the latest round, or pass the explicitly requested round number."
         ),
         "parameters": {
             "type": "object",
-            "properties": {"round_no": {"type": "integer", "minimum": 1}},
+            "properties": {"round_no": {"type": ["integer", "null"], "minimum": 1}},
             "additionalProperties": False,
         },
     },

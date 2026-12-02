@@ -5,9 +5,9 @@ import { Text, TextInput, View } from 'react-native';
 import { errorMessage } from '@rotating-savings-ledger/core/auth/errorMessage';
 import type { MembershipRepository } from '@rotating-savings-ledger/core/schemes/MembershipRepository';
 
-export function JoinForm({ repository, onJoined }: { repository: MembershipRepository; onJoined: () => Promise<void> }) {
+export function JoinForm({ repository, onJoined, defaultDisplayName }: { repository: MembershipRepository; onJoined: () => Promise<void>; defaultDisplayName: string }) {
   const [code, setCode] = useState('');
-  const [displayName, setDisplayName] = useState('');
+  const [displayName, setDisplayName] = useState(defaultDisplayName);
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -17,7 +17,7 @@ export function JoinForm({ repository, onJoined }: { repository: MembershipRepos
     try {
       await repository.join(code, displayName);
       setCode('');
-      setDisplayName('');
+      setDisplayName(defaultDisplayName);
       await onJoined();
       setMessage('You joined the scheme.');
     } catch (error) {

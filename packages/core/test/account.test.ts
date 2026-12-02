@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { AccountService } from '../src/auth/AccountService.ts';
 
-test('registration validates passwords and normalizes the account email', async () => {
+test('registration validates the display name and password confirmation, then sends only account fields', async () => {
   const calls = [];
   const account = new AccountService({ auth: {
     async signUp(input) {
@@ -10,9 +10,12 @@ test('registration validates passwords and normalizes the account email', async 
       return { data: { session: null }, error: null };
     }
   } });
-  await assert.rejects(account.authenticate('signUp', 'ada@example.test', 'short'));
-  assert.equal(await account.authenticate('signUp', ' Ada@Example.test ', 'long password'), null);
-  assert.deepEqual(calls, [{ email: 'ada@example.test', password: 'long password' }]);
+  const input = { email: ' Ada@Example.test ', password: 'long password', confirmPassword: 'long password', displayName: '  Ada  ' };
+  await assert.rejects(account.signUp({ ...input, password: 'short', confirmPassword: 'short' }));
+  await assert.rejects(account.signUp({ ...input, confirmPassword: 'wrong' }), /Passwords must match/);
+  await assert.rejects(account.signUp({ ...input, displayName: ' ' }), /Enter your display name/);
+  assert.equal(await account.signUp(input), null);
+  assert.deepEqual(calls, [{ email: 'ada@example.test', password: 'long password', options: { data: { display_name: 'Ada' } } }]);
 });
 
 test('password recovery validates input and ends the temporary recovery session', async () => {

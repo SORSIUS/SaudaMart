@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { errorMessage } from '@rotating-savings-ledger/core/auth/errorMessage';
 import type { MembershipRepository } from '@rotating-savings-ledger/core/schemes/MembershipRepository';
 
-export function JoinForm({ repository, onJoined }: { repository: MembershipRepository; onJoined: () => Promise<void> }) {
+export function JoinForm({ repository, onJoined, defaultDisplayName }: { repository: MembershipRepository; onJoined: () => Promise<void>; defaultDisplayName: string }) {
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -27,7 +27,7 @@ export function JoinForm({ repository, onJoined }: { repository: MembershipRepos
   return <form onSubmit={join}>
     <h3>Join a scheme</h3>
     <label>Invitation code<input name="code" maxLength={36} required /></label>
-    <label>Your display name<input name="displayName" maxLength={80} required /></label>
+    <label>Your display name<input name="displayName" defaultValue={defaultDisplayName} maxLength={80} required /></label>
     <button disabled={busy}>Join scheme</button>
     <p role="status">{message}</p>
   </form>;

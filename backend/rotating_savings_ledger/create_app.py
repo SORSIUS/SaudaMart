@@ -6,6 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from .routes.ask import ask
 from .GuideIndex import GuideIndex
 from .routes.health import health
+from .routes.send_auth_email import send_auth_email
 from .Settings import Settings
 
 
@@ -28,4 +29,5 @@ def create_app(
     app.get("/health")(health)
 
     app.post("/v1/assistant")(ask)
+    app.post("/v1/auth/email-hook")(send_auth_email)
     return app

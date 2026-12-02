@@ -64,7 +64,19 @@ For a built frontend, set `RSL_WEB_DIST` to the Vite output folder and `RSL_SUPA
 | Web sign-in, scheme selection, round progress, token forwarding and review citations | Production build passed in Chromium at 1280px and 390px using real FastAPI and local vector search with Supabase and Groq service fixtures. No horizontal overflow or axe violations in the checked views |
 | Expo mobile UI | TypeScript passed and both Android and iOS bundles exported. Device behavior is pending |
 
-The disposable Supabase GitHub Actions job runs the live two-session SDK test and the Chromium account, invitation and ledger workflow. Hosted authentication, the live Groq model, the public HTTPS URL and native device checks remain release acceptance items.
+The disposable Supabase GitHub Actions job runs the live two-session SDK test and the Chromium account, invitation and ledger workflow.
+
+## Hosted verification on 2 December 2026
+
+Supabase recorded inventory migration `20261202000100` on the linked project. The production web build was served locally in Chromium and used hosted Supabase with two disposable, pre-confirmed accounts. The test accounts and generated data were removed afterward.
+
+| Check | Result |
+| --- | --- |
+| Inventory on desktop and at 390px | Added a product priced at PKR 450.25 with code `001-TEA`, found it by code, edited the price to PKR 455.50, and recorded stock out and in. Verified the low-stock indicator, rejected an overdraw, checked persistence after reload, and verified that each account saw its own products. |
+| Savings ledger | Signed in through both accounts. Verified display-name defaults, scheme creation, invitations and revocation, contribution dues, a correction, payout, My Ledger history, and the paid-round filter. |
+| Live assistant | The first browser request returned HTTP 502. A follow-up browser run returned HTTP 200, displayed the paid-round review, and showed sources retrieved from the operating guide. |
+| Automated checks | All 6 shared tests, 7 database tests, and 23 Python tests passed. TypeScript, the web build, and the Android and iOS bundle exports passed. |
+| Release checks | The signed email hook and SMTP path passed with test fixtures. Live signup and recovery email delivery, public HTTPS deployment, and native device runtime remain pending. |
 
 ### Reproduce the Windows browser contract
 

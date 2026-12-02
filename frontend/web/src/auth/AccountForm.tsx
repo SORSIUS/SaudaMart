@@ -13,7 +13,13 @@ export function AccountForm({ account }: { account: AccountService }) {
     setBusy(true);
     setMessage('');
     try {
-      const session = await account.authenticate(mode, String(fields.get('email')), String(fields.get('password')));
+      const email = String(fields.get('email'));
+      const password = String(fields.get('password'));
+      const session = mode === 'signUp'
+        ? await account.signUp({
+          email, password, displayName: String(fields.get('displayName')), confirmPassword: String(fields.get('confirmPassword'))
+        })
+        : await account.signIn(email, password);
       if (!session && mode === 'signUp') setMessage('Check your email to verify your account, then sign in.');
     } catch (error) {
       setMessage(errorMessage(error));
@@ -24,8 +30,10 @@ export function AccountForm({ account }: { account: AccountService }) {
 
   return <form onSubmit={submit}>
     <h2>{mode === 'signIn' ? 'Sign in' : 'Create an account'}</h2>
+    {mode === 'signUp' && <label>Display name<input name="displayName" autoComplete="nickname" maxLength={80} required /></label>}
     <label>Email<input name="email" type="email" autoComplete="email" required /></label>
     <label>Password<input name="password" type="password" autoComplete={mode === 'signIn' ? 'current-password' : 'new-password'} required /></label>
+    {mode === 'signUp' && <label>Confirm password<input name="confirmPassword" type="password" autoComplete="new-password" required /></label>}
     <button disabled={busy}>{mode === 'signIn' ? 'Sign in' : 'Create account'}</button>
     <button type="button" className="secondary" disabled={busy} onClick={() => {
       setMode(mode === 'signIn' ? 'signUp' : 'signIn');

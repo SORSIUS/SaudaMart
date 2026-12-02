@@ -7,7 +7,7 @@ import { errorMessage } from '@rotating-savings-ledger/core/auth/errorMessage';
 import { formatPKR } from '@rotating-savings-ledger/core/schemes/formatPKR';
 import type { SchemeRepository } from '@rotating-savings-ledger/core/schemes/SchemeRepository';
 
-export function SchemeDashboard({ repository, membership, ledger, userId }: { repository: SchemeRepository; membership: MembershipRepository; ledger: LedgerRepository; userId: string }) {
+export function SchemeDashboard({ repository, membership, ledger, userId, defaultDisplayName }: { repository: SchemeRepository; membership: MembershipRepository; ledger: LedgerRepository; userId: string; defaultDisplayName: string }) {
   const [selected, setSelected] = useState<string>();
   const [schemes, setSchemes] = useState<Awaited<ReturnType<SchemeRepository['list']>>>();
   const [message, setMessage] = useState('');
@@ -78,11 +78,11 @@ export function SchemeDashboard({ repository, membership, ledger, userId }: { re
         <form onSubmit={submit}>
           <h3>Create a scheme</h3>
           <label>Scheme name<input name="name" maxLength={100} required /></label>
-          <label>Your display name<input name="displayName" maxLength={80} required /></label>
+          <label>Your display name<input name="displayName" defaultValue={defaultDisplayName} maxLength={80} required /></label>
           <label>Contribution per round (PKR)<input name="amount" inputMode="decimal" required /></label>
           <button disabled={busy}>Create scheme</button>
         </form>
-        <JoinForm repository={membership} onJoined={refresh} />
+        <JoinForm repository={membership} onJoined={refresh} defaultDisplayName={defaultDisplayName} />
       </details>
       <p role="status">{message}</p>
     </aside>

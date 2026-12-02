@@ -3,7 +3,7 @@ import { ui } from './ui/theme';
 import { LedgerRepository } from '@rotating-savings-ledger/core/ledger/LedgerRepository';
 import { MembershipRepository } from '@rotating-savings-ledger/core/schemes/MembershipRepository';
 import { useEffect, useState } from 'react';
-import { AppState, KeyboardAvoidingView, Platform, ScrollView, StatusBar, Text, View } from 'react-native';
+import { AppState, KeyboardAvoidingView, Platform, Pressable, ScrollView, StatusBar, Text, View } from 'react-native';
 import type { Session } from '@supabase/supabase-js';
 import { AccountService } from '@rotating-savings-ledger/core/auth/AccountService';
 import { errorMessage } from '@rotating-savings-ledger/core/auth/errorMessage';
@@ -14,16 +14,22 @@ import { SchemeRepository } from '@rotating-savings-ledger/core/schemes/SchemeRe
 import { RecoveryForm } from './auth/RecoveryForm';
 import { client, recovery } from './config/client';
 import { LedgerPreview } from './preview/LedgerPreview';
+import { InventoryRepository } from '@rotating-savings-ledger/core/inventory/InventoryRepository';
+import { InventoryPanel } from './inventory/InventoryPanel';
 
 const ledger = client && new LedgerRepository(client);
 const membership = client && new MembershipRepository(client);
 const schemes = client && new SchemeRepository(client);
 const account = client && new AccountService(client);
+const inventory = client && new InventoryRepository(client);
 
 export function App() {
   const [session, setSession] = useState<Session | null>();
   const [reset, setReset] = useState(false);
   const [message, setMessage] = useState('');
+  const [inventoryUser, setInventoryUser] = useState<string>();
+  const name = session?.user.user_metadata.display_name;
+  const showInventory = !!session && inventoryUser === session.user.id;
   useEffect(() => {
     if (!client) return;
     const auth = client.auth;
@@ -46,14 +52,27 @@ export function App() {
       <Text accessibilityRole="header" style={ui.title}>Rotating Savings Ledger</Text>
       <Text style={ui.subtitle}>{session ? session.user.email : 'See what’s due and keep a shared record of contributions and payouts.'}</Text>
     </View>
-    {!account || !schemes || !membership || !ledger ? (
+    {!account || !schemes || !membership || !ledger || !inventory ? (
       __DEV__ ? <LedgerPreview /> : <Text style={ui.body}>Configure the Supabase URL and publishable key to connect.</Text>
     )
       : session === undefined ? <Text>Loading account…</Text>
       : session ? <>
-        <Button variant="secondary" title="Sign out" onPress={() => account.signOut().catch(error => setMessage(errorMessage(error)))} />
+        <Button variant="secondary" title="Sign out" onPress={() => account.signOut()
+          .then(() => setInventoryUser(undefined)).catch(error => setMessage(errorMessage(error)))} />
         <Text accessibilityLiveRegion="polite">{message}</Text>
-        <SchemeDashboard key={session.user.id} repository={schemes} membership={membership} ledger={ledger} userId={session.user.id} />
+        <View style={ui.row}>
+          <Pressable accessibilityRole="button" accessibilityState={{ selected: !showInventory }}
+            style={[ui.segment, !showInventory && ui.schemeSelected]} onPress={() => setInventoryUser(undefined)}>
+            <Text style={ui.strong}>Savings ledger</Text>
+          </Pressable>
+          <Pressable accessibilityRole="button" accessibilityState={{ selected: showInventory }}
+            style={[ui.segment, showInventory && ui.schemeSelected]} onPress={() => setInventoryUser(session.user.id)}>
+            <Text style={ui.strong}>Inventory</Text>
+          </Pressable>
+        </View>
+        {showInventory ? <InventoryPanel key={session.user.id} repository={inventory} userId={session.user.id} />
+          : <SchemeDashboard key={session.user.id} repository={schemes} membership={membership} ledger={ledger}
+            userId={session.user.id} defaultDisplayName={typeof name === 'string' ? name.slice(0, 80) : ''} />}
       </> : reset && recovery ? <RecoveryForm recovery={recovery} onBack={changed => {
         setReset(false);
         setMessage(changed ? 'Password updated. Sign in with your new password.' : '');

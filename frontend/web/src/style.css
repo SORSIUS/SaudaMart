@@ -32,6 +32,14 @@ ul { padding-inline-start: 1.3rem; }
 .brand-mark i:nth-child(3) { height: 100%; }
 .account-email { color: var(--muted); overflow-wrap: anywhere; font-size: .9rem; }
 .workspace { padding-block: 2rem 4rem; }
+.workspace-views { margin-bottom: 1rem; }
+.inventory-panel { display: grid; gap: 1rem; }
+.inventory-form, .stock-adjustment { padding: .85rem; border: 1px solid var(--line); border-radius: 10px; background: var(--tint); }
+.inventory-fields, .stock-grid { display: grid; gap: .85rem; }
+.inventory-fields { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+.stock-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); align-items: start; }
+.stock-card { margin-block: 0; overflow-wrap: anywhere; }
+.stock-adjustment { margin-top: .7rem; }
 .auth-layout { width: min(100% - 3rem, 66rem); margin: clamp(2rem, 7vw, 6rem) auto; display: grid; grid-template-columns: 1.16fr 1fr; gap: 1.25rem; }
 .auth-intro {
   display: flex; flex-direction: column; justify-content: center; min-height: 390px;
@@ -59,7 +67,7 @@ ul { padding-inline-start: 1.3rem; }
 .scheme-amount { display: grid; gap: .15rem; }
 .scheme-amount span, .round-meta, .round-date { color: var(--muted); }
 .scheme-amount span { font-size: .84rem; }
-.scheme-amount strong, .dues-total, .review-totals dd { font-variant-numeric: tabular-nums; }
+.scheme-amount strong, .my-ledger-totals dd, .review-totals dd { font-variant-numeric: tabular-nums; }
 .scheme-amount strong { font-size: 1.35rem; }
 .scheme-links { display: flex; gap: .6rem; flex-wrap: wrap; }
 .scheme-links a {
@@ -93,9 +101,14 @@ button:disabled { opacity: .65; cursor: wait; }
 .text-button { background: transparent; color: var(--accent-dark); border-color: transparent; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 [role=status]:empty { display: none; }
-.personal-dues { margin-block: 1rem; padding: .9rem 1rem; background: var(--tint); border-radius: 10px; }
-.personal-dues ul, .personal-dues p { margin-bottom: 0; }
-.dues-total { font-size: 1.23rem; }
+.my-ledger { display: grid; gap: .85rem; margin-block: 1rem; padding: .9rem 1rem; background: var(--tint); border-radius: 10px; }
+.my-ledger h4, .my-ledger h5, .my-ledger p, .my-ledger ul { margin: 0; }
+.my-ledger h5, .my-ledger-history summary { font-size: 1rem; font-weight: 650; }
+.my-ledger-history summary { cursor: pointer; padding-block: .3rem; }
+.my-ledger ul, .my-ledger p { margin-top: .35rem; }
+.my-ledger-totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); gap: .5rem; margin: 0; }
+.my-ledger-totals div { padding: .65rem .75rem; background: var(--surface); border-radius: 8px; }
+.my-ledger-totals dd { margin: .2rem 0 0; font-weight: 700; overflow-wrap: anywhere; }
 .ledger-panel form { margin-block: 1.1rem; grid-template-columns: minmax(0, 17rem) auto; align-items: end; justify-content: start; }
 .ledger-filter { display: flex; align-items: center; margin-block: 1rem; gap: .55rem; }
 .ledger-filter input { width: 1.1rem; height: 1.1rem; min-height: 0; accent-color: var(--accent); }

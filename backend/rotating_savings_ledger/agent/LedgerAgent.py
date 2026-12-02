@@ -55,7 +55,7 @@ class LedgerAgent:
         call_id, arguments = await self._tool_call(messages, REVIEW_ROUND_TOOL)
         round_no = arguments.get("round_no")
         if set(arguments) - {"round_no"} or (
-            "round_no" in arguments and (type(round_no) is not int or not 1 <= round_no <= 2_147_483_647)
+            round_no is not None and (type(round_no) is not int or not 1 <= round_no <= 2_147_483_647)
         ):
             raise ValueError("Unexpected review tool arguments")
         review = review_round(summary, None if review_latest else round_no)

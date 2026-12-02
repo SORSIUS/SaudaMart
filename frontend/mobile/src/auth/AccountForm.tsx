@@ -9,6 +9,8 @@ export function AccountForm({ account }: { account: AccountService }) {
   const [mode, setMode] = useState<'signIn' | 'signUp'>('signIn');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [displayName, setDisplayName] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -16,7 +18,9 @@ export function AccountForm({ account }: { account: AccountService }) {
     setBusy(true);
     setMessage('');
     try {
-      const session = await account.authenticate(mode, email, password);
+      const session = mode === 'signUp'
+        ? await account.signUp({ email, password, displayName, confirmPassword })
+        : await account.signIn(email, password);
       if (!session && mode === 'signUp') setMessage('Check your email to verify your account, then sign in.');
     } catch (error) {
       setMessage(errorMessage(error));
@@ -26,11 +30,14 @@ export function AccountForm({ account }: { account: AccountService }) {
   }
 
   return <View style={ui.card}>
+    {mode === 'signUp' && <TextInput style={ui.input} accessibilityLabel="Display name" placeholder="Display name" autoComplete="nickname" value={displayName} onChangeText={setDisplayName} maxLength={80} />}
     <TextInput style={ui.input} accessibilityLabel="Email" placeholder="Email" autoCapitalize="none" autoComplete="email" keyboardType="email-address" value={email} onChangeText={setEmail} />
     <TextInput style={ui.input} accessibilityLabel="Password" placeholder="Password" autoComplete={mode === 'signIn' ? 'current-password' : 'new-password'} secureTextEntry value={password} onChangeText={setPassword} />
+    {mode === 'signUp' && <TextInput style={ui.input} accessibilityLabel="Confirm password" placeholder="Confirm password" autoComplete="new-password" secureTextEntry value={confirmPassword} onChangeText={setConfirmPassword} />}
     <Button disabled={busy} title={mode === 'signIn' ? 'Sign in' : 'Create account'} onPress={submit} />
     <Button disabled={busy} title={mode === 'signIn' ? 'Create an account' : 'Back to sign in'} onPress={() => {
       setMode(mode === 'signIn' ? 'signUp' : 'signIn');
+      setConfirmPassword('');
       setMessage('');
     }} />
     <Text accessibilityLiveRegion="polite">{message}</Text>

@@ -63,8 +63,10 @@ def email_message(address, subject):
 def register(page, address):
     page.goto(WEB)
     page.get_by_role("button", name="Create an account", exact=True).click()
+    page.get_by_label("Display name", exact=True).fill("Test user")
     page.get_by_label("Email", exact=True).fill(address)
     page.get_by_label("Password", exact=True).fill(PASSWORD)
+    page.get_by_label("Confirm password", exact=True).fill(PASSWORD)
     page.get_by_role("button", name="Create account", exact=True).click()
     expect(page.get_by_text("Check your email", exact=False)).to_be_visible()
     message = email_message(address, "Confirm")

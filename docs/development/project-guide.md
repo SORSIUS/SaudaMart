@@ -51,8 +51,8 @@ The reference covers versioned project files. Each entry describes the file’s 
   Creates the platform Supabase clients and recovery service. Mobile sessions use SecureStore.
 - `frontend/web/src/ledger/LedgerPanel.tsx`
   Presents round status, personal dues and correction history, and offers owner-only ledger actions. Named functions include `LedgerPanel`.
-- `frontend/web/src/ledger/PersonalDues.tsx`
-  Renders the signed-in member’s outstanding amounts and due dates. Named functions include `PersonalDues`.
+- `frontend/web/src/ledger/MyLedger.tsx`
+  Shows the signed-in member’s totals, dues, and payment history for the selected scheme.
 - `frontend/web/src/lifecycle/useRefreshOnResume.ts`
   Refreshes the active screen on web focus or reconnect, or on native app foreground. Named functions include `useRefreshOnResume`.
 - `frontend/web/src/main.tsx`
@@ -94,8 +94,8 @@ The reference covers versioned project files. Each entry describes the file’s 
   Creates the platform Supabase clients and recovery service. Mobile sessions use SecureStore.
 - `frontend/mobile/src/ledger/LedgerPanel.tsx`
   Presents round status, personal dues and correction history, and offers owner-only ledger actions. Named functions include `LedgerPanel`.
-- `frontend/mobile/src/ledger/PersonalDues.tsx`
-  Renders the signed-in member’s outstanding amounts and due dates. Named functions include `PersonalDues`.
+- `frontend/mobile/src/ledger/MyLedger.tsx`
+  Shows the same totals, dues, and payment history in the native app.
 - `frontend/mobile/src/lifecycle/useRefreshOnResume.ts`
   Refreshes the active screen on web focus or reconnect, or on native app foreground. Named functions include `useRefreshOnResume`.
 - `frontend/mobile/src/schemes/InvitationCode.tsx`

@@ -31,6 +31,8 @@ export const ui = StyleSheet.create({
   schemeOption: { padding: 12, minHeight: 52, borderWidth: 1, borderColor: palette.line, borderRadius: 9, gap: 3 },
   schemeSelected: { backgroundColor: palette.tint, borderColor: palette.teal },
   dues: { padding: 14, backgroundColor: palette.tint, borderRadius: 10, gap: 6 },
+  myLedger: { padding: 14, backgroundColor: palette.tint, borderRadius: 10, gap: 10 },
+  myLedgerTotal: { flexGrow: 1, padding: 10, backgroundColor: palette.surface, borderRadius: 9 },
   segment: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', minHeight: 46, paddingHorizontal: 10, borderWidth: 1, borderColor: palette.line, backgroundColor: palette.surface, borderRadius: 9 },
   ledgerRow: { borderTopWidth: 1, borderTopColor: palette.line, paddingTop: 10, gap: 5 },
   progressTrack: { height: 8, overflow: 'hidden', backgroundColor: palette.line, borderRadius: 4 },

@@ -3,6 +3,7 @@
 import base64
 import json
 import os
+import re
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
@@ -21,10 +22,12 @@ DIST = Path(os.environ["RSL_BROWSER_DIST"]).resolve()
 SCHEME = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"
 USER = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
 EMAIL = "browser-test@example.test"
+STOCK_ITEM = "cccccccc-cccc-4ccc-8ccc-cccccccccccc"
 head = base64.urlsafe_b64encode(b'{"alg":"HS256","typ":"JWT"}').decode().rstrip("=")
 body = base64.urlsafe_b64encode(json.dumps({"sub": USER, "aud": "authenticated"}).encode()).decode().rstrip("=")
 TOKEN = f"{head}.{body}.Rml4dHVyZQ"
 ROUND = {"round_no": 1, "due_date": "2026-12-20", "contribution_amount": 1500.25}
+RECORDED = {"recorded_by": USER, "recorded_at": "2026-12-19T12:00:00Z", "amount": 1500.25}
 CORS = {"Access-Control-Allow-Origin": WEB, "Access-Control-Allow-Headers": "*",
         "Access-Control-Allow-Methods": "GET, POST, OPTIONS"}
 
@@ -58,7 +61,7 @@ def static_file(route):
         route.fulfill(status=404)
 
 
-def supabase_fixture(route):
+def supabase_fixture(route, stock):
     request = route.request
     path = urlparse(request.url)
     if request.method == "OPTIONS":
@@ -76,6 +79,32 @@ def supabase_fixture(route):
         assert request.headers["authorization"] == f"Bearer {TOKEN}"
         route.fulfill(status=204, headers=CORS)
         return
+    elif path.path == "/rest/v1/stock_items":
+        assert request.headers["authorization"] == f"Bearer {TOKEN}"
+        if request.method == "GET":
+            assert parse_qs(path.query)["owner_id"] == [f"eq.{USER}"]
+            result = list(stock.values())
+        elif request.method == "POST":
+            product = request.post_data_json
+            assert product == {"name": "Tea", "code": "001-TEA", "unit_price": 450.25,
+                               "low_stock": 2, "unit": "cartons", "quantity": 5, "owner_id": USER}
+            stock[STOCK_ITEM] = {**product, "id": STOCK_ITEM, "stock_revision": 0}
+            route.fulfill(status=201, headers=CORS)
+            return
+        else:
+            assert request.method == "PATCH"
+            assert parse_qs(path.query)["id"] == [f"eq.{STOCK_ITEM}"]
+            assert request.post_data_json == {"name": "Tea", "code": "001-TEA", "unit_price": 455.50, "low_stock": 2}
+            stock[STOCK_ITEM].update(request.post_data_json)
+            result = {"id": STOCK_ITEM}
+    elif path.path == "/rest/v1/rpc/adjust_stock":
+        assert request.headers["authorization"] == f"Bearer {TOKEN}"
+        action = request.post_data_json
+        item = stock[STOCK_ITEM]
+        assert action["p_item"] == STOCK_ITEM and action["p_revision"] == item["stock_revision"]
+        item["quantity"] += action["p_delta"]
+        item["stock_revision"] += 1
+        result = None
     else:
         assert request.headers["authorization"] == f"Bearer {TOKEN}"
         if path.path != "/rest/v1/schemes":
@@ -84,11 +113,50 @@ def supabase_fixture(route):
             "/rest/v1/schemes": [{"id": SCHEME, "name": "Maple committee", "currency": "PKR",
                                   "contribution_amount": 1500.25}],
             "/rest/v1/scheme_members": [{"user_id": USER, "display_name": "Organizer", "role": "owner"}],
-            "/rest/v1/rounds": [{**ROUND, "round_members": [{"member_id": USER}], "payments": [],
-                                 "payouts": [], "contribution_corrections": []}],
+            "/rest/v1/rounds": [
+                {**ROUND, "round_members": [{"member_id": USER}], "payments": [],
+                 "payouts": [], "contribution_corrections": []},
+                {**ROUND, "round_no": 2, "round_members": [{"member_id": USER}],
+                 "payments": [{**RECORDED, "member_id": USER, "entry_id": "payment-2"}],
+                 "payouts": [{**RECORDED, "recipient_id": USER}], "contribution_corrections": []},
+            ],
         }
         result = responses[path.path]
     route.fulfill(status=200, headers=CORS, json=result)
+
+
+def check_inventory(page):
+    page.get_by_role("button", name="Inventory", exact=True).click()
+    inventory = page.get_by_role("region", name="Inventory")
+    expect(inventory.get_by_text("No products yet.")).to_be_visible()
+    inventory.get_by_role("button", name="Add product").click()
+    for label, value in {
+        "Product name": "Tea", "Product code (optional)": "001-TEA", "Unit price (PKR)": "450.25",
+        "Low-stock threshold": "2", "Unit (e.g. cartons)": "cartons", "Opening stock": "5"
+    }.items():
+        inventory.get_by_label(label, exact=True).fill(value)
+    inventory.get_by_role("button", name="Save product").click()
+    expect(inventory.get_by_text("5 cartons in stock")).to_be_visible()
+    expect(inventory.get_by_text(re.compile(r"Unit price .*450\.25"))).to_be_visible()
+    search = inventory.get_by_role("searchbox")
+    search.fill("missing")
+    expect(inventory.get_by_text("No products match your search.")).to_be_visible()
+    search.fill("001-tea")
+    expect(inventory.get_by_text("Code 001-TEA")).to_be_visible()
+    inventory.get_by_role("button", name="Edit product").click()
+    inventory.get_by_label("Unit price (PKR)").fill("455.50")
+    inventory.get_by_role("button", name="Save product").click()
+    expect(inventory.get_by_text(re.compile(r"Unit price .*455\.50"))).to_be_visible()
+    for button, amount, remaining in [("Stock out", "3", "2"), ("Stock in", "5", "7")]:
+        inventory.get_by_role("button", name="Adjust stock").click()
+        inventory.get_by_label("Stock quantity").fill(amount)
+        inventory.get_by_role("button", name=button).click()
+        expect(inventory.get_by_text(f"{remaining} cartons in stock")).to_be_visible()
+        if remaining == "2":
+            expect(inventory.get_by_text("Low stock", exact=True)).to_be_visible()
+        else:
+            expect(inventory.get_by_text("Low stock", exact=True)).to_have_count(0)
+    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
 
 
 def check_workspace(browser, api, width):
@@ -110,7 +178,8 @@ def check_workspace(browser, api, width):
 
     context = browser.new_context(viewport={"width": width, "height": 900})
     context.route(f"{WEB}/**", static_file)
-    context.route(f"{SUPABASE}/**", supabase_fixture)
+    stock = {}
+    context.route(f"{SUPABASE}/**", lambda route: supabase_fixture(route, stock))
     context.route(f"{ASSISTANT}/**", forward_assistant)
     page = context.new_page()
     errors = []
@@ -120,8 +189,15 @@ def check_workspace(browser, api, width):
     page.get_by_label("Password", exact=True).fill("Fixture-password-only")
     page.get_by_role("button", name="Sign in", exact=True).click()
     expect(page.get_by_role("heading", name="Maple committee")).to_be_visible()
-    expect(page.get_by_role("progressbar")).to_have_attribute("value", "0")
+    expect(page.get_by_role("progressbar", name="Contributions recorded for round 1")).to_have_attribute("value", "0")
     expect(page.get_by_text("0/1 paid", exact=False)).to_be_visible()
+    ledger = page.get_by_role("heading", name="My Ledger").locator("..")
+    expect(ledger.get_by_text("Payouts received")).to_be_visible()
+    expect(ledger.locator("dd")).to_have_text([re.compile(r"1,500\.25")] * 3)
+    expect(ledger.get_by_text("Due 2026-12-20", exact=False)).to_be_visible()
+    ledger.get_by_text("Payment history", exact=True).click()
+    expect(ledger.get_by_text("Contribution · Round 2", exact=False)).to_be_visible()
+    expect(ledger.get_by_text("Payout · Round 2", exact=False)).to_be_visible()
     page.get_by_role("link", name="Assistant", exact=True).click()
     result = page.get_by_role("region", name="Ledger assistant result")
     page.get_by_role("button", name="Review latest round").click()
@@ -136,6 +212,10 @@ def check_workspace(browser, api, width):
         assert not violations, violations
     if screenshot_dir := os.getenv("RSL_BROWSER_SCREENSHOTS"):
         page.screenshot(path=str(Path(screenshot_dir) / f"workspace-{width}.png"), full_page=True)
+    check_inventory(page)
+    if axe := os.getenv("RSL_AXE_SCRIPT"):
+        violations = page.evaluate("async () => (await axe.run()).violations.map(v => v.id)")
+        assert not violations, violations
     page.get_by_role("button", name="Sign out", exact=True).click()
     expect(page.get_by_role("heading", name="Sign in", exact=True)).to_be_visible()
     assert not errors, errors
@@ -151,4 +231,4 @@ if __name__ == "__main__":
         for viewport in (1280, 390):
             check_workspace(browser, api, viewport)
         browser.close()
-    print("Browser contract passed at 1280px and 390px, including FastAPI review and vector citations.")
+    print("Browser contract passed at 1280px and 390px, including stock, FastAPI review, and vector citations.")

@@ -1,5 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { Credentials, Registration } from './Credentials.ts';
+import type { z } from 'zod';
+import { Credentials, SignUpDetails } from './Credentials.ts';
 
 export class AccountService {
   private readonly client: SupabaseClient;
@@ -8,15 +9,21 @@ export class AccountService {
     this.client = client;
   }
 
-  async authenticate(mode: 'signIn' | 'signUp', email: string, password: string) {
-    const input = (mode === 'signUp' ? Registration : Credentials).parse({
-      email: email.trim(), password
+  async signUp(input: z.input<typeof SignUpDetails>) {
+    const { email, password, displayName } = SignUpDetails.parse(input);
+    const { data, error } = await this.client.auth.signUp({
+      email, password, options: { data: { display_name: displayName } }
     });
-    const result = mode === 'signUp'
-      ? await this.client.auth.signUp(input)
-      : await this.client.auth.signInWithPassword(input);
-    if (result.error) throw result.error;
-    return result.data.session;
+    if (error) throw error;
+    return data.session;
+  }
+
+  async signIn(email: string, password: string) {
+    const { data, error } = await this.client.auth.signInWithPassword(
+      Credentials.parse({ email, password })
+    );
+    if (error) throw error;
+    return data.session;
   }
 
   async signOut() {

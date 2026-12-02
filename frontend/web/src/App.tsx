@@ -10,19 +10,25 @@ import { SchemeDashboard } from './schemes/SchemeDashboard';
 import { SchemeRepository } from '@rotating-savings-ledger/core/schemes/SchemeRepository';
 import { RecoveryForm } from './auth/RecoveryForm';
 import { client, recovery } from './config/client';
+import { InventoryRepository } from '@rotating-savings-ledger/core/inventory/InventoryRepository';
+import { InventoryPanel } from './inventory/InventoryPanel';
 
 const ledger = client && new LedgerRepository(client);
 const membership = client && new MembershipRepository(client);
 const schemes = client && new SchemeRepository(client);
 const account = client && new AccountService(client);
+const inventory = client && new InventoryRepository(client);
 
 export function App() {
   const [session, setSession] = useState<Session | null>();
   const [reset, setReset] = useState(false);
   const [message, setMessage] = useState('');
+  const [inventoryUser, setInventoryUser] = useState<string>();
   useEffect(() => client && subscribeSession(client, setSession), []);
 
-  const configured = account && schemes && membership && ledger;
+  const configured = account && schemes && membership && ledger && inventory;
+  const name = session?.user.user_metadata.display_name;
+  const showInventory = !!session && inventoryUser === session.user.id;
   return <>
     <header className="topbar">
       <div className="topbar-inner">
@@ -31,7 +37,8 @@ export function App() {
         </div>
         {session && account && <div className="user-tools">
           <span className="account-email">{session.user.email}</span>
-          <button className="secondary" onClick={() => account.signOut().catch(error => setMessage(errorMessage(error)))}>Sign out</button>
+          <button className="secondary" onClick={() => account.signOut()
+            .then(() => setInventoryUser(undefined)).catch(error => setMessage(errorMessage(error)))}>Sign out</button>
         </div>}
       </div>
     </header>
@@ -49,7 +56,15 @@ export function App() {
         : session === undefined ? <section className="panel"><p role="status">Loading account…</p></section>
         : session ? <div>
           <p role="status">{message}</p>
-          <SchemeDashboard key={session.user.id} repository={schemes} membership={membership} ledger={ledger} userId={session.user.id} />
+          <nav className="button-row workspace-views" aria-label="Workspace">
+            <button className={showInventory ? 'secondary' : undefined} aria-pressed={!showInventory}
+              onClick={() => setInventoryUser(undefined)}>Savings ledger</button>
+            <button className={showInventory ? undefined : 'secondary'} aria-pressed={showInventory}
+              onClick={() => setInventoryUser(session.user.id)}>Inventory</button>
+          </nav>
+          {showInventory ? <InventoryPanel key={session.user.id} repository={inventory} userId={session.user.id} />
+            : <SchemeDashboard key={session.user.id} repository={schemes} membership={membership} ledger={ledger}
+              userId={session.user.id} defaultDisplayName={typeof name === 'string' ? name.slice(0, 80) : ''} />}
         </div> : <section className="panel auth-panel">
           {reset && recovery ? <RecoveryForm recovery={recovery} onBack={changed => {
             setReset(false);

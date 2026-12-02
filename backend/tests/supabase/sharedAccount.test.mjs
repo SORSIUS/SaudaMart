@@ -28,13 +28,14 @@ test('two independently signed-in clients share the same account and ledger', { 
   const stamp = randomUUID();
   const email = `smoke-${stamp}@example.com`;
   const password = randomUUID();
-  assert.equal(await mobileAccount.authenticate('signUp', email, password), null, 'Enable email confirmations.');
+  assert.equal(await mobileAccount.signUp({ email, password, confirmPassword: password, displayName: 'Owner' }), null, 'Enable email confirmations.');
   await confirmSignup(mail, api, email);
 
-  const mobileSession = await mobileAccount.authenticate('signIn', email, password);
-  const webSession = await webAccount.authenticate('signIn', email, password);
+  const mobileSession = await mobileAccount.signIn(email, password);
+  const webSession = await webAccount.signIn(email, password);
   assert.ok(mobileSession && webSession);
   assert.equal(webSession.user.id, mobileSession.user.id);
+  assert.equal(webSession.user.user_metadata.display_name, 'Owner');
   assert.notEqual(webSession.refresh_token, mobileSession.refresh_token);
 
   const mobileSchemes = new SchemeRepository(mobile);

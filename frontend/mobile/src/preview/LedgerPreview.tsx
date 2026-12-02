@@ -36,7 +36,7 @@ const previewLedger = {
         payments: members.map(({ user_id }) => ({
           entry_id: `sample-payment-1-${user_id}`, member_id: user_id, amount: contribution, ...previousEntry
         })),
-        payouts: [{ recipient_id: organizer.user_id, amount: contribution * members.length, ...previousEntry }],
+        payouts: [{ recipient_id: member.user_id, amount: contribution * members.length, ...previousEntry }],
         contribution_corrections: []
       }
     ];

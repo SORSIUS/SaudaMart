@@ -38,7 +38,8 @@ def make_client(respond, search=lambda _: GUIDE):
     return TestClient(create_app(SETTINGS, httpx.MockTransport(respond), search))
 
 
-def test_agent_reads_calculates_retrieves_and_cites_selected_scheme():
+@pytest.mark.parametrize("round_arguments", [{"round_no": 1}, {"round_no": None}, {}])
+def test_agent_reads_calculates_retrieves_and_cites_selected_scheme(round_arguments):
     calls = []
     queries = []
 
@@ -57,8 +58,9 @@ def test_agent_reads_calculates_retrieves_and_cites_selected_scheme():
             if name == "read_ledger_summary":
                 return tool_call(name, {})
             assert name == "review_round"
+            assert payload["tools"][0]["function"]["parameters"]["properties"]["round_no"]["type"] == ["integer", "null"]
             assert json.loads(payload["messages"][-1]["content"]) == SUMMARY
-            return tool_call(name, {"round_no": 1})
+            return tool_call(name, round_arguments)
         evidence = json.loads(payload["messages"][-1]["content"])
         assert evidence["review"]["outstanding"] == "1500.25"
         assert evidence["guide_passages"] == GUIDE
@@ -120,7 +122,7 @@ def test_agent_reports_provider_rate_limit_without_retrying():
     assert len(calls) == 1
 
 
-@pytest.mark.parametrize("arguments", [{"scheme_id": SCHEME}, {"round_no": True}, {"round_no": 0}, {"round_no": None}])
+@pytest.mark.parametrize("arguments", [{"scheme_id": SCHEME}, {"round_no": True}, {"round_no": 0}])
 def test_invalid_review_arguments_do_not_reach_retrieval(arguments):
     def respond(request):
         if request.url.host == "database.test":

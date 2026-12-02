@@ -1,5 +1,5 @@
-import { getOutstandingRounds } from '@rotating-savings-ledger/core/ledger/getOutstandingRounds';
-import { PersonalDues } from './PersonalDues';
+import { getPersonalLedger } from '@rotating-savings-ledger/core/ledger/getPersonalLedger';
+import { MyLedger } from './MyLedger';
 import { formatEntryAttribution } from '@rotating-savings-ledger/core/ledger/formatEntryAttribution';
 import { useRefreshOnResume } from '../lifecycle/useRefreshOnResume';
 import { getRoundStatus } from '@rotating-savings-ledger/core/ledger/getRoundStatus';
@@ -18,7 +18,7 @@ export function LedgerPanel({ repository, schemeId, userId, owner, members }: Le
   return <section className="panel ledger-panel" id="ledger-rounds">
     <div className="section-heading"><h3>Rounds and payments</h3>
     <button className="secondary" disabled={busy} onClick={refresh}>Refresh ledger</button></div>
-    {loaded && <PersonalDues rounds={getOutstandingRounds(rounds, userId)} />}
+    {loaded && <MyLedger ledger={getPersonalLedger(rounds, userId)} />}
     {owner && <form onSubmit={async event => {
       event.preventDefault();
       if (await save(() => repository.open(schemeId, date))) setDate('');

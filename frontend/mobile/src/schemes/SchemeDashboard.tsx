@@ -10,11 +10,11 @@ import { errorMessage } from '@rotating-savings-ledger/core/auth/errorMessage';
 import { formatPKR } from '@rotating-savings-ledger/core/schemes/formatPKR';
 import type { SchemeRepository } from '@rotating-savings-ledger/core/schemes/SchemeRepository';
 
-export function SchemeDashboard({ repository, membership, ledger, userId }: { repository: SchemeRepository; membership: MembershipRepository; ledger: LedgerRepository; userId: string }) {
+export function SchemeDashboard({ repository, membership, ledger, userId, defaultDisplayName }: { repository: SchemeRepository; membership: MembershipRepository; ledger: LedgerRepository; userId: string; defaultDisplayName: string }) {
   const [selected, setSelected] = useState<string>();
   const [schemes, setSchemes] = useState<Awaited<ReturnType<SchemeRepository['list']>>>();
   const [name, setName] = useState('');
-  const [displayName, setDisplayName] = useState('');
+  const [displayName, setDisplayName] = useState(defaultDisplayName);
   const [amount, setAmount] = useState('');
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
@@ -43,7 +43,7 @@ export function SchemeDashboard({ repository, membership, ledger, userId }: { re
       setSelected(await repository.create({ name, amount, displayName }));
       setName('');
       setAmount('');
-      setDisplayName('');
+      setDisplayName(defaultDisplayName);
       await refresh();
     } catch (error) {
       setMessage(errorMessage(error));
@@ -77,7 +77,7 @@ export function SchemeDashboard({ repository, membership, ledger, userId }: { re
         <TextInput style={ui.input} accessibilityLabel="Contribution per round (PKR)" placeholder="Contribution per round (PKR)" value={amount} onChangeText={setAmount} keyboardType="decimal-pad" />
         <Button title="Create scheme" disabled={busy} onPress={submit} />
       </View>
-      <JoinForm repository={membership} onJoined={refresh} />
+      <JoinForm repository={membership} onJoined={refresh} defaultDisplayName={defaultDisplayName} />
     </>}
     {!!message && <Text style={ui.quiet} accessibilityLiveRegion="polite">{message}</Text>}
     {selectedScheme && <>

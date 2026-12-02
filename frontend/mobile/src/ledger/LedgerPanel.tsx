@@ -1,7 +1,7 @@
 import { Button } from '../ui/Button';
 import { ui } from '../ui/theme';
-import { getOutstandingRounds } from '@rotating-savings-ledger/core/ledger/getOutstandingRounds';
-import { PersonalDues } from './PersonalDues';
+import { getPersonalLedger } from '@rotating-savings-ledger/core/ledger/getPersonalLedger';
+import { MyLedger } from './MyLedger';
 import { formatEntryAttribution } from '@rotating-savings-ledger/core/ledger/formatEntryAttribution';
 import { useRefreshOnResume } from '../lifecycle/useRefreshOnResume';
 import { getRoundStatus } from '@rotating-savings-ledger/core/ledger/getRoundStatus';
@@ -21,7 +21,7 @@ export function LedgerPanel({ repository, schemeId, userId, owner, members }: Le
   return <View style={{ gap: 14 }}>
     <Text accessibilityRole="header" style={ui.heading}>Rounds and payments</Text>
     <Button variant="secondary" title="Refresh ledger" disabled={busy} onPress={refresh} />
-    {loaded && <PersonalDues rounds={getOutstandingRounds(rounds, userId)} />}
+    {loaded && <MyLedger ledger={getPersonalLedger(rounds, userId)} />}
     {owner && <>
       <TextInput style={ui.input} accessibilityLabel="Due date" placeholder="YYYY-MM-DD" value={date} onChangeText={setDate} />
       <Button title="Open round" disabled={busy} onPress={async () => {
