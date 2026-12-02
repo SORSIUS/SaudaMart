@@ -1,5 +1,7 @@
 import json
+import secrets
 import smtplib
+from base64 import b64encode
 from datetime import datetime, timezone
 from urllib.parse import parse_qs, urlsplit
 from unittest.mock import Mock
@@ -13,7 +15,7 @@ from rotating_savings_ledger.create_app import create_app
 from rotating_savings_ledger.Settings import Settings
 
 
-SECRET = "whsec_YWNjb3VudC1lbWFpbC10ZXN0"
+SECRET = "whsec_" + b64encode(secrets.token_bytes(32)).decode("ascii")
 PATH = "/v1/auth/email-hook"
 
 
