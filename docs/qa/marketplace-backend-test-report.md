@@ -12,8 +12,10 @@ The slice implements DFD process **1.0 Accounts and access** and the identity, v
 | 4. Staff lifecycle | Email-bound invite, acceptance retry, branch-grant scope, revoke invite and membership, and fresh invite after revocation | Passed |
 | 5. Capability review | Only assigned reviewers can decide. An approved case blocks resubmission, a rejected case can be resubmitted, and reasons remain private | Passed |
 | 6. API contract | All 11 routes, validated inputs, forwarded caller token, error mapping, private invite response and CORS | Passed |
-| 7. Regressions | 10 database, 44 Python and 6 shared TypeScript tests, plus workspace typechecks | Passed locally |
-| 8. Real Supabase smoke | Email confirmation, two concurrent creation requests, separate staff/outsider sessions, branch checks and revocation through live FastAPI | Added to disposable GitHub Actions job |
+| 7. Regressions | 10 database, 44 Python and 6 shared TypeScript tests, plus workspace typechecks | Passed locally and in CI |
+| 8. Build and environment | Web build, Android and iOS exports, and Python dependency consistency | Passed locally |
+| 9. Real Supabase smoke | Email confirmation, two concurrent creation requests, separate staff/outsider sessions, branch checks and revocation through live FastAPI | Passed in the [disposable Supabase job](https://github.com/SORSIUS/SaudaMart/actions/runs/47088397756/job/144190521427) |
+| 10. Existing browser workflow | Chromium sign-in, recovery and savings ledger regression against the disposable stack | Passed in the same job |
 
 Local Python verification shared the existing Starlette TestClient guidance warning about the httpx adapter. The Windows checkout used embedded PostgreSQL and HTTP fixtures for these runs. Docker and the Supabase CLI were unavailable on that host. No hosted database was migrated.
 
