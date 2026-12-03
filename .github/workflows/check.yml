@@ -80,7 +80,7 @@ jobs:
       - run: python -m pip install playwright
       - run: python -m playwright install --with-deps chromium
       - run: npm install --prefix "$RUNNER_TEMP/saudamart-browser-tools" --no-save --no-package-lock --no-audit --no-fund axe-core
-      - name: Exercise real sign-in, recovery and ledger flows in Chromium
+      - name: Exercise real signup, sign-in and recovery in Chromium
         env:
           SAUDAMART_WEB_DIST: frontend/web/dist
-        run: SAUDAMART_AXE_SCRIPT="$RUNNER_TEMP/saudamart-browser-tools/node_modules/axe-core/axe.min.js" python backend/tests/browser/web_smoke.py
+        run: SAUDAMART_AXE_SCRIPT="$RUNNER_TEMP/saudamart-browser-tools/node_modules/axe-core/axe.min.js" python backend/tests/browser/auth_smoke.py

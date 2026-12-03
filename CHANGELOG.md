@@ -2,6 +2,13 @@
 
 ## 2026-12-03
 
+### Retire the savings-project backend
+
+- Removed the savings-round assistant, its HTTP route, Groq client, guide corpus, local vector-index code and their runtime dependencies.
+- Removed assistant-only client code and UI entries. The existing signup, recovery, ledger and inventory screens still use their Supabase repositories.
+- Kept the marketplace API, PostgreSQL migrations and signed Auth email hook. Streamlined backend tests around marketplace access and shared authentication.
+- Linked the historical foundation guides to their original Git snapshot.
+
 ### Marketplace backend milestone 1
 
 - Added a backend implementation sheet to the DFD/RDBMS PDF and Draw.io workbook.

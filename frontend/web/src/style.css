@@ -93,7 +93,7 @@ ul { padding-inline-start: 1.3rem; }
 .scheme-amount { display: grid; gap: .05rem; padding: .45rem .75rem; background: var(--surface); border-radius: 10px; }
 .scheme-amount span, .round-meta, .round-date { color: var(--muted); }
 .scheme-amount span { font-size: .84rem; }
-.scheme-amount strong, .my-ledger-totals dd, .review-totals dd { font-variant-numeric: tabular-nums; }
+.scheme-amount strong, .my-ledger-totals dd { font-variant-numeric: tabular-nums; }
 .scheme-amount strong { font-size: 1.35rem; }
 .scheme-links { display: flex; gap: .35rem; flex-wrap: wrap; padding-bottom: .3rem; border-bottom: 1px solid var(--line); }
 .scheme-links a {
@@ -153,15 +153,6 @@ button:disabled { opacity: .65; cursor: wait; }
 .round-status[data-status="Ready for payout"] { background: #dceadc; color: #2d513a; }
 .round-status[data-status="Paid out"] { background: #dfe9eb; color: #32515a; }
 .empty-ledger { color: var(--muted); margin-bottom: 0; }
-.assistant-panel form { margin-top: 1rem; grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
-.review-result { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 1rem; margin-top: 1rem; }
-.review-totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .6rem; }
-.review-totals div { background: var(--tint); border-radius: 8px; padding: .65rem; }
-.review-totals dt { color: var(--muted); font-size: .85rem; }
-.review-totals dd { margin: .15rem 0 0; font-weight: 700; }
-.assistant-answer { white-space: pre-wrap; overflow-wrap: anywhere; }
-.assistant-sources summary { color: var(--accent-dark); font-weight: 700; cursor: pointer; }
-.assistant-sources div { border-top: 1px solid var(--line); margin-top: .7rem; padding-top: .7rem; }
 code { overflow-wrap: anywhere; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 760px) {
@@ -181,6 +172,6 @@ code { overflow-wrap: anywhere; }
   .account-email { display: none; }
 }
 @media (max-width: 450px) {
-  .ledger-panel form, .assistant-panel form { grid-template-columns: minmax(0, 1fr); }
+  .ledger-panel form { grid-template-columns: minmax(0, 1fr); }
   .wordmark { font-size: .9rem; }
 }

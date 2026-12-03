@@ -1,5 +1,7 @@
 # SaudaMart test report
 
+> Historical savings-project reference. The paths and commands below refer to [commit d07f75c](https://github.com/SORSIUS/SaudaMart/tree/d07f75c4e15b64d86b3d3447812c69f5384afcd8). For the current backend, use the [marketplace test report](marketplace-backend-test-report.md).
+
 Tested November 30, 2026 using live local PostgreSQL 17, Supabase Auth, PostgREST and Mailpit, plus Chromium and the repository's automated suites. The live stack used separate containers so it could run within the workspace's Docker storage limit.
 
 ## Functional requirements

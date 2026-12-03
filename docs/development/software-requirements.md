@@ -1,5 +1,7 @@
 # SaudaMart Software Requirements Specification
 
+> Historical savings-project reference. The paths and commands below refer to [commit d07f75c](https://github.com/SORSIUS/SaudaMart/tree/d07f75c4e15b64d86b3d3447812c69f5384afcd8). For the current backend, use the [marketplace test report](../qa/marketplace-backend-test-report.md).
+
 SaudaMart helps organizers and members of rotating savings committees track who owes, who contributed, and whether each round is ready for payout in a shared ledger.
 
 ## Scope and roles

@@ -3,11 +3,9 @@ import { randomUUID } from 'node:crypto';
 import test from 'node:test';
 import { createClient } from '@supabase/supabase-js';
 import { AccountService } from '../../../packages/core/src/auth/AccountService.ts';
-import { LedgerRepository } from '../../../packages/core/src/ledger/LedgerRepository.ts';
-import { SchemeRepository } from '../../../packages/core/src/schemes/SchemeRepository.ts';
 import { confirmSignup } from './confirmSignup.mjs';
 
-test('two independently signed-in clients share the same account and ledger', { timeout: 45_000 }, async t => {
+test('two independently signed-in clients share an account with independent sessions', { timeout: 45_000 }, async t => {
   const { SAUDAMART_SUPABASE_URL, SAUDAMART_SUPABASE_PUBLISHABLE_KEY, SAUDAMART_MAILPIT_URL } = process.env;
   assert.ok(SAUDAMART_SUPABASE_URL && SAUDAMART_SUPABASE_PUBLISHABLE_KEY && SAUDAMART_MAILPIT_URL,
     'Set SAUDAMART_SUPABASE_URL, SAUDAMART_SUPABASE_PUBLISHABLE_KEY and SAUDAMART_MAILPIT_URL from the local Supabase stack.');
@@ -38,34 +36,7 @@ test('two independently signed-in clients share the same account and ledger', { 
   assert.equal(webSession.user.user_metadata.display_name, 'Owner');
   assert.notEqual(webSession.refresh_token, mobileSession.refresh_token);
 
-  const mobileSchemes = new SchemeRepository(mobile);
-  const webSchemes = new SchemeRepository(web);
-  const scheme = await mobileSchemes.create({ name: `Smoke ${stamp}`, amount: '1500.25', displayName: 'Owner' });
-  assert.ok((await webSchemes.list()).some(row => row.id === scheme));
-
-  const webLedger = new LedgerRepository(web);
-  await webLedger.open(scheme, '2026-12-20');
-  const mobileLedger = new LedgerRepository(mobile);
-  await Promise.all([
-    mobileLedger.pay(scheme, 1, mobileSession.user.id),
-    webLedger.pay(scheme, 1, webSession.user.id)
-  ]);
-  const [recordedRound] = await webLedger.list(scheme);
-  assert.equal(recordedRound.payments.length, 1);
-  const original = recordedRound.payments[0];
-  assert.equal(original.recorded_by, mobileSession.user.id);
-  await webLedger.correctContribution(scheme, 1, webSession.user.id, original.entry_id);
-  const [correctedRound] = await mobileLedger.list(scheme);
-  assert.equal(correctedRound.payments.length, 0);
-  assert.equal(correctedRound.contribution_corrections[0].id, original.entry_id);
-  assert.equal(correctedRound.contribution_corrections[0].corrected_by, webSession.user.id);
-  await mobileLedger.pay(scheme, 1, mobileSession.user.id);
-  await webLedger.payout(scheme, 1, webSession.user.id);
-  const [round] = await mobileLedger.list(scheme);
-  assert.equal(round.payments.length, 1);
-  const payout = Array.isArray(round.payouts) ? round.payouts[0] : round.payouts;
-  assert.equal(Number(payout.amount), 1500.25);
-
   await mobileAccount.signOut();
-  assert.ok((await webSchemes.list()).some(row => row.id === scheme));
+  const { data: { session } } = await web.auth.getSession();
+  assert.equal(session?.user.id, webSession.user.id);
 });

@@ -1,5 +1,7 @@
 # SaudaMart
 
+> Historical savings-project reference. The paths and commands below refer to [commit d07f75c](https://github.com/SORSIUS/SaudaMart/tree/d07f75c4e15b64d86b3d3447812c69f5384afcd8). For the current backend, use the [marketplace test report](../qa/marketplace-backend-test-report.md).
+
 Project walkthrough and file reference • November 30, 2026
 
 ## How the project fits together

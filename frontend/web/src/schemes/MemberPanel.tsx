@@ -1,7 +1,5 @@
 import { useRefreshOnResume } from '../lifecycle/useRefreshOnResume';
 import { InvitationCode } from './InvitationCode';
-import { AssistantPanel } from '../assistant/AssistantPanel';
-import { assistant } from '../config/assistant';
 import type { LedgerRepository } from '@saudamart/core/ledger/LedgerRepository';
 import { LedgerPanel } from '../ledger/LedgerPanel';
 import { useMembership } from '@saudamart/core/schemes/useMembership';
@@ -15,7 +13,6 @@ export function MemberPanel({ repository, ledger, schemeId, userId }: { reposito
     <nav className="scheme-links" aria-label="Scheme sections">
       <a href="#ledger-rounds">Ledger</a>
       <a href="#scheme-members">Members</a>
-      {assistant && <a href="#ledger-assistant">Assistant</a>}
     </nav>
     <LedgerPanel repository={ledger} schemeId={schemeId} userId={userId} owner={owner} members={members} />
     <section className="panel member-panel" id="scheme-members">
@@ -31,6 +28,5 @@ export function MemberPanel({ repository, ledger, schemeId, userId }: { reposito
       {code !== '' && <InvitationCode key={code} code={code} />}
       <p role="status">{message}</p>
     </section>
-    {assistant && <section className="panel" id="ledger-assistant"><AssistantPanel client={assistant} schemeId={schemeId} /></section>}
   </div>;
 }

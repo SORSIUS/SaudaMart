@@ -48,3 +48,9 @@ where id = '22222222-2222-2222-2222-222222222222'
 ## Next milestone
 
 Catalog and delivery rules build on verified seller capability and branch scope. Quotes, purchase approval, stock reservation and fulfillment follow that slice. Supplier-document ingestion, vector search and AI tool orchestration follow the transactional backend.
+
+## Backend cleanup
+
+The current suite retains 3 marketplace database tests, 28 FastAPI and signed-email tests, and 6 shared client tests. These passed locally, with TypeScript checks and the web build. The previous milestone counts above refer to its historical test run.
+
+The disposable CI browser step uses `backend/tests/browser/auth_smoke.py` for signup, independent sessions, recovery, and desktop and 390px accessibility checks. The marketplace FastAPI integration test remains part of the same disposable-stack job.

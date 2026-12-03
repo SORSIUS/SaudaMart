@@ -16,7 +16,7 @@ cd backend
 python -m venv .venv
 ```
 
-Activate the virtual environment before installing or running. On Windows PowerShell, use `. .\.venv\Scripts\Activate.ps1`. Set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` in the shell that launches FastAPI, using the local CLI output. Marketplace routes work with these two variables. The guide index, Groq and SMTP settings support the separate foundation features below.
+Activate the virtual environment before installing or running. On Windows PowerShell, use `. .\.venv\Scripts\Activate.ps1`. Set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` in the shell that launches FastAPI, using the local CLI output. Marketplace routes work with these two variables. SMTP settings are only needed for the optional signed email hook.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -41,14 +41,13 @@ Owners share invitation codes privately. Staff accept using the invited, verifie
 | Savings ledger | Create or join a scheme, invite members with single-use codes, and follow round progress. Owners record contributions and payouts made outside the app. A contribution corrected before payout returns to dues, with the original entry and correction attribution in the history. |
 | My Ledger | See your contributions, outstanding amounts and dates, payouts and payment history for the current scheme. |
 | Private inventory | Add products with a PKR unit price, optional SKU or barcode number and a restock threshold. Search by name or code, edit product details, adjust stock and filter items that need restocking. |
-| Ledger assistant | Review a round using authorized ledger totals, exact PKR calculations and excerpts retrieved from the operating guide. |
 
 ## Stack
 
 - **Web** — React, TypeScript and Vite
 - **Mobile** — React Native, Expo and SecureStore
 - **Identity, ledger and inventory** — Supabase Auth, PostgreSQL, row-level security and transactional SQL functions
-- **Assistant API and retrieval** — FastAPI, Groq function calling, BGE text embeddings through FastEmbed, and SQLite vector search through sqlite-vec
+- **Marketplace API** — FastAPI, HTTPX and Supabase RPCs scoped to the caller
 - **Shared client code** — `@supabase/supabase-js`, React hooks and Zod
 
 ## Architecture
@@ -57,13 +56,10 @@ Owners share invitation codes privately. Staff accept using the invited, verifie
 flowchart LR
     Web["React web client"] --> Supabase["Supabase Auth and Data API"]
     Mobile["Expo mobile client"] --> Supabase
-    Supabase --> Postgres["PostgreSQL ledger and inventory with RLS"]
-    Web --> API["FastAPI round review"]
+    Supabase --> Postgres["PostgreSQL with RLS"]
+    Web --> API["Marketplace FastAPI"]
     Mobile --> API
-    API -->|"Caller token and scheme ID"| Supabase
-    API -->|"Function calling and scoped evidence"| Groq["Groq"]
-    API -->|"Semantic guide search"| Index["Server-side SQLite + sqlite-vec"]
-    Guide["Versioned operating guide"] --> BGE["Local BGE embeddings"] --> Index
+    API -->|"Caller session"| Supabase
     Supabase -.->|"Signed Send Email Hook"| Mailer["FastAPI SMTP sender"]
     Mailer -.-> SMTP["SMTP provider"]
 ```
@@ -95,38 +91,6 @@ Open **Inventory** after signing in to manage your own stock. Add a product with
 
 Verify development emails in the Mailpit inbox listed by `supabase status`. The local [Reset Password template](supabase/templates/recovery.html) sends the code both apps accept. For hosted account emails through FastAPI, follow the setup below.
 
-### Start the assistant
-
-The ledger works with the assistant disabled. To enable it, configure the FastAPI process from `backend/.env.example`. Use the Supabase publishable key for that same project and store one Groq key in the API host's secret store. For local testing, set those variables in the shell that launches FastAPI. The `.env.example` file documents the variables and is never loaded automatically.
-
-```sh
-cd backend
-python -m venv .venv
-. .venv/bin/activate
-python -m pip install -r requirements-dev.txt
-python -m saudamart.index_guide
-python -m uvicorn saudamart.main:app --host 0.0.0.0 --port 8100
-```
-
-In Windows PowerShell, activate the environment with `. .\.venv\Scripts\Activate.ps1`, or run the same commands using `.\.venv\Scripts\python.exe`.
-
-Set `VITE_ASSISTANT_URL` and `EXPO_PUBLIC_ASSISTANT_URL` to the reachable FastAPI base URL. Restart the clients to pick up environment changes. Set `WEB_ORIGINS` to the exact web origin or a comma-separated list of allowed origins.
-
-**Review latest round** runs a read-only workflow. FastAPI authorizes the scheme with the signed-in user's Supabase token. Groq calls `read_ledger_summary` and `review_round`. The latter calculates exact totals and payout readiness, then looks up guide passages. The final model call explains the result. Both clients show the calculated figures and the retrieved source excerpts. Free-form questions use the latest 12 rounds of aggregate data.
-
-### RAG storage and packaging
-
-| Data | Where it lives |
-| --- | --- |
-| Accounts, schemes, rounds, payments, payouts and inventory | Supabase Auth and PostgreSQL. Scheme membership policies protect the shared ledger. Each inventory item belongs to one account. |
-| Guide text and embeddings | The FastAPI host builds `backend/.ledger-data/guide.sqlite` from the versioned [operating guide](backend/knowledge/savings-committee-guide.md). FastEmbed uses `BAAI/bge-small-en-v1.5`. SQLite stores the embeddings and sqlite-vec computes cosine distances for retrieval. |
-
-Deploy FastAPI with the Python dependencies in `backend/requirements.txt`. Run `python -m saudamart.index_guide` from `backend` at deploy time and whenever the guide changes. The first build downloads the model. Keep the built index and model cache with the API image or on persistent storage. Set `LEDGER_GUIDE_INDEX` and `LEDGER_MODEL_CACHE` to absolute paths if needed. The web bundle and Expo builds use the FastAPI HTTPS URL. They need neither ChromaDB nor local copies of the embedding model or vector index.
-
-For the current public guide, keep the tested SQLite and sqlite-vec setup. An in-app document uploader would be a separate feature. For shared uploads, use private Supabase Storage for original files and Postgres with pgvector for chunks, embeddings and source metadata. Run extraction and embedding on the server, and apply matching account or scheme access policies to both files and retrieved chunks. [Supabase vector search](https://supabase.com/docs/guides/ai/semantic-search) · [Storage access controls](https://supabase.com/docs/guides/storage/security/access-control)
-
-FastAPI retrieves the selected scheme's aggregate data on demand using the caller's Supabase token. Groq receives the question, scoped aggregate facts and retrieved guide excerpts. Private inventory stays outside the assistant's review scope. Configure API gateway rate limits before release.
-
 ### Send signup and recovery emails in production
 
 1. Run the FastAPI service at a public HTTPS URL with outbound access to your SMTP provider. Set `SUPABASE_URL` to the same project URL the clients use. In that project's Auth URL configuration, set **Site URL** to the deployed web app. Signup links return there after verification, including for accounts created on mobile.
@@ -136,11 +100,11 @@ FastAPI retrieves the selected scheme's aggregate data on demand using the calle
 
 ## Project guide
 
-See the [foundation workflow PDF](docs/development/SaudaMart-Foundation-Workflow.pdf) for the implemented committee and assistant flows. The [foundation requirements](docs/development/software-requirements.md) and [editable project guide](docs/development/project-guide.md) describe the current code and its tests. The [printable foundation guide](docs/development/SaudaMart-Foundation-Project-Guide.pdf) is also available.
+Use the marketplace blueprint, ERD and DFD above for the rebuild. The previous savings-project guides and test reports describe the historical foundation build through [commit d07f75c](https://github.com/SORSIUS/SaudaMart/tree/d07f75c4e15b64d86b3d3447812c69f5384afcd8).
 
 ## Verify changes
 
-See the [functional and non-functional test report](docs/qa/test-report.md) for coverage and browser test instructions.
+See the [marketplace test report](docs/qa/marketplace-backend-test-report.md) for test results and smoke-test instructions.
 
 ```sh
 npm test
@@ -151,11 +115,11 @@ npm run export -w @saudamart/mobile
 (cd backend && python -m pytest -q tests/python)
 ```
 
-The database tests run SQL migrations against embedded PostgreSQL with a minimal Supabase Auth fixture. FastAPI tests use service fixtures and exercise a persisted vector index. The native export checks Android and iOS bundling. Device testing requires the Expo toolchain. GitHub Actions runs the automated checks, plus a disposable Supabase and Chromium integration job.
+The database tests run SQL migrations against embedded PostgreSQL with a minimal Supabase Auth fixture. FastAPI tests cover marketplace routes and the signed auth email hook. The native export checks Android and iOS bundling. Device testing requires the Expo toolchain. GitHub Actions runs the automated checks, plus a disposable Supabase and Chromium integration job.
 
 ### Check real Supabase sessions
 
-With the local Supabase stack running, set `SAUDAMART_SUPABASE_URL`, `SAUDAMART_SUPABASE_PUBLISHABLE_KEY`, and `SAUDAMART_MAILPIT_URL` using `supabase status`, then run `npm run test:supabase`. The smoke test confirms a signup through Mailpit and uses two independent SDK sessions to verify that both clients can see the same ledger, including a recorded contribution, its correction, and the final payout. It creates disposable data in the local database.
+With the local Supabase stack running, set `SAUDAMART_SUPABASE_URL`, `SAUDAMART_SUPABASE_PUBLISHABLE_KEY`, and `SAUDAMART_MAILPIT_URL` using `supabase status`, then run `npm run test:supabase`. The smoke test confirms signup through Mailpit and checks independent SDK sessions. Start FastAPI and use npm run test:marketplace:supabase for the full marketplace session, tenant and roles check.
 
 ## Source layout and maintenance
 
@@ -164,15 +128,12 @@ With the local Supabase stack running, set `SAUDAMART_SUPABASE_URL`, `SAUDAMART_
 | `frontend/web/src` | Browser screens and configuration |
 | `frontend/mobile/src` | Native screens and secure storage configuration |
 | `packages/core/src` | Auth services, repositories, input validation and shared hooks |
-| `backend/saudamart` | FastAPI routes, assistant orchestration and external service clients |
-| `backend/knowledge` | Public operating guide used as the retrieval corpus |
+| `backend/saudamart` | FastAPI marketplace and signed auth email routes |
 | `backend/tests` | PostgreSQL and FastAPI regression tests |
 | `supabase/migrations` | Versioned schema, access policies, ledger operations and stock adjustments |
 | `supabase/templates` | Auth email templates |
 | `docs/architecture` | [Architecture and relationship diagrams](docs/architecture/SaudaMart-Foundation-Architecture.pdf) |
 
 Keep frontend features in their own folders. Put each reusable function, hook, component and service class in a dedicated file. Keep class methods with the class that owns them. Add database changes in a new dated migration. Validate each feature locally and commit it with its tests before starting another.
-
-Money is tracked in PKR with database decimal values. A round snapshots its participants when it opens. Each round member can have one fixed contribution. Owners can record one payout after all contributions are recorded. Membership controls visibility across both apps.
 
 For hosted Supabase, link the intended project and apply migrations with `supabase db push`. Use the same hosted project configuration for the web build, mobile build and FastAPI service.

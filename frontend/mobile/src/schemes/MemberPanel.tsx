@@ -2,8 +2,6 @@ import { Button } from '../ui/Button';
 import { ui } from '../ui/theme';
 import { useRefreshOnResume } from '../lifecycle/useRefreshOnResume';
 import { InvitationCode } from './InvitationCode';
-import { AssistantPanel } from '../assistant/AssistantPanel';
-import { assistant } from '../config/assistant';
 import type { LedgerRepository } from '@saudamart/core/ledger/LedgerRepository';
 import { LedgerPanel } from '../ledger/LedgerPanel';
 import { useState } from 'react';
@@ -14,9 +12,9 @@ import type { MembershipRepository } from '@saudamart/core/schemes/MembershipRep
 export function MemberPanel({ repository, ledger, schemeId, userId }: { repository: MembershipRepository; ledger: LedgerRepository; schemeId: string; userId: string }) {
   const { members, invite, revokeInvites, refresh, code, message, busy } = useMembership(repository, schemeId);
   useRefreshOnResume(refresh);
-  const [section, setSection] = useState<'Ledger' | 'Members' | 'Assistant'>('Ledger');
+  const [section, setSection] = useState<'Ledger' | 'Members'>('Ledger');
   const owner = members.some(member => member.user_id === userId && member.role === 'owner');
-  const tabs = assistant ? ['Ledger', 'Members', 'Assistant'] as const : ['Ledger', 'Members'] as const;
+  const tabs = ['Ledger', 'Members'] as const;
   return <View style={{ gap: 14 }}>
     <View style={ui.row} accessibilityRole="tablist">
       {tabs.map(tab => <Pressable key={tab} accessibilityRole="tab" accessibilityState={{ selected: section === tab }}
@@ -41,9 +39,6 @@ export function MemberPanel({ repository, ledger, schemeId, userId }: { reposito
     }} />}
     {code !== '' && <InvitationCode key={code} code={code} />}
     {!!message && <Text style={ui.quiet} accessibilityLiveRegion="polite">{message}</Text>}
-    </View>}
-    {assistant && <View style={section === 'Assistant' ? undefined : ui.hidden}>
-      <AssistantPanel client={assistant} schemeId={schemeId} />
     </View>}
   </View>;
 }
