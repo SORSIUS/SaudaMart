@@ -8314,4 +8314,144 @@
       </root>
     </mxGraphModel>
   </diagram>
+  <diagram id="backend1" name="Backend milestone - Auth and roles">
+    <mxGraphModel page="1" pageWidth="1660" pageHeight="828" grid="0" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="v1" value="" style="rounded=1;arcSize=8;fillColor=#e4f0e9;strokeColor=#cbd8d2;" parent="1" vertex="1">
+          <mxGeometry x="0" y="0" width="1660" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="v2" value="SAUDAMART / BACKEND BUILD ORDER / DFD 1.0" style="shape=text;html=0;align=left;verticalAlign=middle;spacing=0;fontColor=#23574a;fontSize=14;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="46" y="18" width="1300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="v3" value="Identity, tenancy, and the first backend slice" style="shape=text;html=0;align=left;verticalAlign=middle;spacing=0;fontColor=#15332d;fontSize=35;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="46" y="52" width="1300" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="v4" value="Implementation crosswalk for the ERD roles and DFD Levels 1 and 2." style="shape=text;html=0;align=left;verticalAlign=middle;spacing=0;fontColor=#15332d;fontSize=14;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="46" y="97" width="1480" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="auth" value="" style="rounded=1;arcSize=8;fillColor=#f5f8f6;strokeColor=#cbd8d2;" parent="1" vertex="1">
+          <mxGeometry x="46" y="187" width="284" height="139" as="geometry" />
+        </mxCell>
+        <mxCell id="v6" value="01  Supabase Auth" style="shape=text;html=0;align=left;verticalAlign=middle;spacing=0;fontColor=#23574a;fontSize=17;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="59" y="202" width="254" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="v7" value="Verified email session" style="shape=text;html=0;align=left;verticalAlign=middle;spacing=0;fontColor=#15332d;fontSize=13;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="59" y="232" width="254" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v8" value="Existing signup, sign-in and recovery. The" style="shape=text;html=0;align=left;verticalAlign=middle;spacing=0;fontColor=#15332d;fontSize=12;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="59" y="258" width="254" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="v9" value="access token identifies the caller." style="shape=text;html=0;align=left;verticalAlign=middle;spacing=0;fontColor=#15332d;fontSize=12;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="59" y="275" width="254" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="api" value="" style="rounded=1;arcSize=8;fillColor=#f5f8f6;strokeColor=#cbd8d2;" parent="1" vertex="1">
+          <mxGeometry x="450" y="187" width="284" height="139" as="geometry" />
+        </mxCell>
+        <mxCell id="v11" value="02  FastAPI" style="shape=text;html=0;align=left;verticalAlign=middle;spacing=0;fontColor=#23574a;fontSize=17;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="463" y="202" width="254" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="v12" value="Marketplace HTTP routes" style="shape=text;html=0;align=left;verticalAlign=middle;spacing=0;fontColor=#15332d;fontSize=13;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="463" y="232" width="254" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v13" value="Validate input and forward the caller's bearer" style="shape=text;html=0;align=left;verticalAlign=middle;spacing=0;fontColor=#15332d;fontSize=12;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="463" y="258" width="254" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="v14" value="token and publishable key." style="shape=text;html=0;align=left;verticalAlign=middle;spacing=0;fontColor=#15332d;fontSize=12;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="463" y="275" width="254" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="db" value="" style="rounded=1;arcSize=8;fillColor=#f5f8f6;strokeColor=#cbd8d2;" parent="1" vertex="1">
+          <mxGeometry x="854" y="187" width="284" height="139" as="geometry" />
+        </mxCell>
+        <mxCell id="v16" value="03  PostgreSQL" style="shape=text;html=0;align=left;verticalAlign=middle;spacing=0;fontColor=#23574a;fontSize=17;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="867" y="202" width="254" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="v17" value="Workspace commands" style="shape=text;html=0;align=left;verticalAlign=middle;spacing=0;fontColor=#15332d;fontSize=13;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="867" y="232" width="254" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v18" value="Create a profile or business. Validate owner," style="shape=text;html=0;align=left;verticalAlign=middle;spacing=0;fontColor=#15332d;fontSize=12;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="867" y="258" width="254" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="v19" value="staff, branch scope and reviewer assignment." style="shape=text;html=0;align=left;verticalAlign=middle;spacing=0;fontColor=#15332d;fontSize=12;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="867" y="275" width="254" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="view" value="" style="rounded=1;arcSize=8;fillColor=#f5f8f6;strokeColor=#cbd8d2;" parent="1" vertex="1">
+          <mxGeometry x="1258" y="187" width="284" height="139" as="geometry" />
+        </mxCell>
+        <mxCell id="v21" value="04  Read models" style="shape=text;html=0;align=left;verticalAlign=middle;spacing=0;fontColor=#23574a;fontSize=17;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="1271" y="202" width="254" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="v22" value="Visible workspaces" style="shape=text;html=0;align=left;verticalAlign=middle;spacing=0;fontColor=#15332d;fontSize=13;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="1271" y="232" width="254" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v23" value="Return only the caller's memberships, roles," style="shape=text;html=0;align=left;verticalAlign=middle;spacing=0;fontColor=#15332d;fontSize=12;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="1271" y="258" width="254" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="v24" value="permitted branches and verification status." style="shape=text;html=0;align=left;verticalAlign=middle;spacing=0;fontColor=#15332d;fontSize=12;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="1271" y="275" width="254" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="auth-api" edge="1" parent="1" source="auth" target="api" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=1.6;strokeColor=#23574a;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="v25" value="User JWT" style="shape=text;html=0;align=left;verticalAlign=middle;spacing=0;fontColor=#23574a;fontSize=11;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="343" y="230" width="100" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="api-db" edge="1" parent="1" source="api" target="db" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=1.6;strokeColor=#23574a;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="v26" value="Scoped RPC" style="shape=text;html=0;align=left;verticalAlign=middle;spacing=0;fontColor=#23574a;fontSize=11;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="747" y="230" width="100" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="db-view" edge="1" parent="1" source="db" target="view" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=1.6;strokeColor=#23574a;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="v27" value="Result" style="shape=text;html=0;align=left;verticalAlign=middle;spacing=0;fontColor=#23574a;fontSize=11;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="1151" y="230" width="100" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="v28" value="" style="rounded=1;arcSize=8;fillColor=#e4f0e9;strokeColor=#cbd8d2;" parent="1" vertex="1">
+          <mxGeometry x="46" y="377" width="1568" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="v29" value="Identity" style="shape=text;html=0;align=left;verticalAlign=middle;spacing=0;fontColor=#23574a;fontSize=15;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="62" y="388" width="189" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="v30" value="Require a confirmed email for marketplace provisioning. Keep roles in database memberships and platform grants." style="shape=text;html=0;align=left;verticalAlign=middle;spacing=0;fontColor=#15332d;fontSize=14;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="273" y="393" width="1320" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="v31" value="" style="rounded=1;arcSize=8;fillColor=#f5f8f6;strokeColor=#cbd8d2;" parent="1" vertex="1">
+          <mxGeometry x="46" y="451" width="1568" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="v32" value="Tenancy" style="shape=text;html=0;align=left;verticalAlign=middle;spacing=0;fontColor=#23574a;fontSize=15;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="62" y="462" width="189" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="v33" value="Create the owner membership atomically. Invited staff have an assigned branch scope and can be revoked." style="shape=text;html=0;align=left;verticalAlign=middle;spacing=0;fontColor=#15332d;fontSize=14;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="273" y="467" width="1320" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="v34" value="" style="rounded=1;arcSize=8;fillColor=#e4f0e9;strokeColor=#cbd8d2;" parent="1" vertex="1">
+          <mxGeometry x="46" y="525" width="1568" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="v35" value="Verification" style="shape=text;html=0;align=left;verticalAlign=middle;spacing=0;fontColor=#23574a;fontSize=15;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="62" y="536" width="189" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="v36" value="An owner requests buy or sell capability. An assigned platform reviewer records the decision." style="shape=text;html=0;align=left;verticalAlign=middle;spacing=0;fontColor=#15332d;fontSize=14;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="273" y="541" width="1320" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="v37" value="" style="rounded=1;arcSize=8;fillColor=#f5f8f6;strokeColor=#cbd8d2;" parent="1" vertex="1">
+          <mxGeometry x="46" y="599" width="1568" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="v38" value="Hosted rollout" style="shape=text;html=0;align=left;verticalAlign=middle;spacing=0;fontColor=#23574a;fontSize=15;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="62" y="610" width="189" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="v39" value="Run migrations against a disposable Supabase database first. Keep the existing savings ledger and personal inventory operational." style="shape=text;html=0;align=left;verticalAlign=middle;spacing=0;fontColor=#15332d;fontSize=14;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="273" y="615" width="1320" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="v40" value="Follow-up slices: catalog and delivery rules, quotes and stock, checkout and receiving, settlement, then supplier-sheet retrieval and agent tools." style="shape=text;html=0;align=left;verticalAlign=middle;spacing=0;fontColor=#15332d;fontSize=14;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="46" y="731" width="1440" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="v41" value="Design references: ERD identity and access tables, DFD Level 2 process 1.0, and the relational deployment sheet." style="shape=text;html=0;align=left;verticalAlign=middle;spacing=0;fontColor=#15332d;fontSize=12;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="46" y="783" width="1460" height="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
 </mxfile>
