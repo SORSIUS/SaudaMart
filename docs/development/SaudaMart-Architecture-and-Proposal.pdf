@@ -4,22 +4,22 @@
 <<
 /Outlines 2 0 R
 /PageMode /UseNone
-/Pages 30 0 R
+/Pages 36 0 R
 /Type /Catalog
 >>
 endobj
 2 0 obj
 <<
-/Count 29
+/Count 31
 /First 3 0 R
-/Last 149 0 R
+/Last 165 0 R
 /Type /Outlines
 >>
 endobj
 3 0 obj
 <<
 /Next 4 0 R
-/Dest [ 26 0 R /Fit ]
+/Dest [ 32 0 R /Fit ]
 /Parent 2 0 R
 /Title (01  SaudaMart)
 >>
@@ -28,7 +28,7 @@ endobj
 <<
 /Next 5 0 R
 /Prev 3 0 R
-/Dest [ 28 0 R /Fit ]
+/Dest [ 34 0 R /Fit ]
 /Parent 2 0 R
 /Title (02  What ships at each stage)
 >>
@@ -36,7 +36,7 @@ endobj
 5 0 obj
 <<
 /Next 6 0 R
-/Dest [ 31 0 R /Fit ]
+/Dest [ 37 0 R /Fit ]
 /Parent 2 0 R
 /Prev 4 0 R
 /Title (03  Who can do what)
@@ -45,7 +45,7 @@ endobj
 6 0 obj
 <<
 /Next 7 0 R
-/Dest [ 47 0 R /Fit ]
+/Dest [ 53 0 R /Fit ]
 /Parent 2 0 R
 /Prev 5 0 R
 /Title (04  Prices you can compare)
@@ -54,7 +54,7 @@ endobj
 7 0 obj
 <<
 /Next 8 0 R
-/Dest [ 49 0 R /Fit ]
+/Dest [ 55 0 R /Fit ]
 /Parent 2 0 R
 /Prev 6 0 R
 /Title (05  A clear path for each user)
@@ -63,7 +63,7 @@ endobj
 8 0 obj
 <<
 /Next 9 0 R
-/Dest [ 51 0 R /Fit ]
+/Dest [ 57 0 R /Fit ]
 /Parent 2 0 R
 /Prev 7 0 R
 /Title (06  From low stock to a receipt)
@@ -72,7 +72,7 @@ endobj
 9 0 obj
 <<
 /Next 10 0 R
-/Dest [ 53 0 R /Fit ]
+/Dest [ 59 0 R /Fit ]
 /Parent 2 0 R
 /Prev 8 0 R
 /Title (07  The customer journey)
@@ -81,7 +81,7 @@ endobj
 10 0 obj
 <<
 /Next 11 0 R
-/Dest [ 55 0 R /Fit ]
+/Dest [ 61 0 R /Fit ]
 /Parent 2 0 R
 /Prev 9 0 R
 /Title (08  How delivery would work)
@@ -90,7 +90,7 @@ endobj
 11 0 obj
 <<
 /Next 12 0 R
-/Dest [ 57 0 R /Fit ]
+/Dest [ 63 0 R /Fit ]
 /Parent 2 0 R
 /Prev 10 0 R
 /Title (09  What changes stock and when)
@@ -99,7 +99,7 @@ endobj
 12 0 obj
 <<
 /Next 13 0 R
-/Dest [ 59 0 R /Fit ]
+/Dest [ 65 0 R /Fit ]
 /Parent 2 0 R
 /Prev 11 0 R
 /Title (10  Stars backed by transactions)
@@ -108,7 +108,7 @@ endobj
 13 0 obj
 <<
 /Next 14 0 R
-/Dest [ 61 0 R /Fit ]
+/Dest [ 67 0 R /Fit ]
 /Parent 2 0 R
 /Prev 12 0 R
 /Title (11  What happens when orders go wrong)
@@ -117,7 +117,7 @@ endobj
 14 0 obj
 <<
 /Next 15 0 R
-/Dest [ 63 0 R /Fit ]
+/Dest [ 69 0 R /Fit ]
 /Parent 2 0 R
 /Prev 13 0 R
 /Title (12  Privacy by workspace)
@@ -126,7 +126,7 @@ endobj
 15 0 obj
 <<
 /Next 16 0 R
-/Dest [ 65 0 R /Fit ]
+/Dest [ 71 0 R /Fit ]
 /Parent 2 0 R
 /Prev 14 0 R
 /Title (13  How the system is built)
@@ -135,7 +135,7 @@ endobj
 16 0 obj
 <<
 /Next 17 0 R
-/Dest [ 67 0 R /Fit ]
+/Dest [ 73 0 R /Fit ]
 /Parent 2 0 R
 /Prev 15 0 R
 /Title (14  How the assistant earns trust)
@@ -144,7 +144,7 @@ endobj
 17 0 obj
 <<
 /Next 18 0 R
-/Dest [ 69 0 R /Fit ]
+/Dest [ 75 0 R /Fit ]
 /Parent 2 0 R
 /Prev 16 0 R
 /Title (15  Data groups and API boundaries)
@@ -153,7 +153,7 @@ endobj
 18 0 obj
 <<
 /Next 19 0 R
-/Dest [ 71 0 R /Fit ]
+/Dest [ 77 0 R /Fit ]
 /Parent 2 0 R
 /Prev 17 0 R
 /Title (16  Core functional requirements)
@@ -162,7 +162,7 @@ endobj
 19 0 obj
 <<
 /Next 20 0 R
-/Dest [ 73 0 R /Fit ]
+/Dest [ 79 0 R /Fit ]
 /Parent 2 0 R
 /Prev 18 0 R
 /Title (17  AI and marketplace requirements)
@@ -171,7 +171,7 @@ endobj
 20 0 obj
 <<
 /Next 21 0 R
-/Dest [ 75 0 R /Fit ]
+/Dest [ 81 0 R /Fit ]
 /Parent 2 0 R
 /Prev 19 0 R
 /Title (18  What good looks like)
@@ -180,7 +180,7 @@ endobj
 21 0 obj
 <<
 /Next 22 0 R
-/Dest [ 77 0 R /Fit ]
+/Dest [ 83 0 R /Fit ]
 /Parent 2 0 R
 /Prev 20 0 R
 /Title (19  Where SaudaMart could fail)
@@ -189,7 +189,7 @@ endobj
 22 0 obj
 <<
 /Next 23 0 R
-/Dest [ 79 0 R /Fit ]
+/Dest [ 85 0 R /Fit ]
 /Parent 2 0 R
 /Prev 21 0 R
 /Title (20  Prove one market first)
@@ -198,7 +198,7 @@ endobj
 23 0 obj
 <<
 /Next 24 0 R
-/Dest [ 84 0 R /Fit ]
+/Dest [ 90 0 R /Fit ]
 /Parent 2 0 R
 /Prev 22 0 R
 /Title (21  How to prove it works)
@@ -207,7 +207,7 @@ endobj
 24 0 obj
 <<
 /Next 25 0 R
-/Dest [ 86 0 R /Fit ]
+/Dest [ 92 0 R /Fit ]
 /Parent 2 0 R
 /Prev 23 0 R
 /Title (22  Decisions for the next build)
@@ -215,22 +215,82 @@ endobj
 endobj
 25 0 obj
 <<
-/A 120 0 R
+/Next 26 0 R
+/A 142 0 R
 /Title (23  When SaudaMart Pro pays off)
 /Prev 24 0 R
 /Parent 2 0 R
 /Count 0
-/Next 139 0 R
 >>
 endobj
 26 0 obj
 <<
-/Annots [ 27 0 R 110 0 R 111 0 R 112 0 R 113 0 R 114 0 R 115 0 R 116 0 R 117 0 R 118 0 R ]
-/Contents 119 0 R
+/Next 27 0 R
+/A 143 0 R
+/Title (24  What must work on launch day)
+/Prev 25 0 R
+/Parent 2 0 R
+/Count 0
+>>
+endobj
+27 0 obj
+<<
+/Next 28 0 R
+/A 144 0 R
+/Title (25  A receipt that explains the deal)
+/Prev 26 0 R
+/Parent 2 0 R
+/Count 0
+>>
+endobj
+28 0 obj
+<<
+/Next 29 0 R
+/A 145 0 R
+/Title (26  Useful features after checkout)
+/Prev 27 0 R
+/Parent 2 0 R
+/Count 0
+>>
+endobj
+29 0 obj
+<<
+/Next 30 0 R
+/A 146 0 R
+/Title (27  Would a shop pay for Pro\077)
+/Prev 28 0 R
+/Parent 2 0 R
+/Count 0
+>>
+endobj
+30 0 obj
+<<
+/Next 31 0 R
+/A 147 0 R
+/Title (28  Keep real orders recoverable)
+/Prev 29 0 R
+/Parent 2 0 R
+/Count 0
+>>
+endobj
+31 0 obj
+<<
+/A 148 0 R
+/Title (29  Model the launch rules first)
+/Prev 30 0 R
+/Parent 2 0 R
+/Count 0
+/Next 157 0 R
+>>
+endobj
+32 0 obj
+<<
+/Annots [ 33 0 R 132 0 R 133 0 R 134 0 R 135 0 R 136 0 R 137 0 R 138 0 R 139 0 R 140 0 R ]
+/Contents 141 0 R
 /MediaBox [ 0 0 595.2756 841.8898 ]
-/Parent 30 0 R
+/Parent 36 0 R
 /Resources <<
-/Font 33 0 R
+/Font 39 0 R
 /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >>
 /Rotate 0
@@ -239,23 +299,23 @@ endobj
 /Type /Page
 >>
 endobj
-27 0 obj
+33 0 obj
 <<
 /Border [ 0 0 0 ]
 /Contents ()
-/Dest [ 28 0 R /Fit ]
+/Dest [ 34 0 R /Fit ]
 /Rect [ 42 404.6898 553.2756 418.6898 ]
 /Subtype /Link
 /Type /Annot
 >>
 endobj
-28 0 obj
+34 0 obj
 <<
-/Contents 29 0 R
+/Contents 35 0 R
 /MediaBox [ 0 0 595.2756 841.8898 ]
-/Parent 30 0 R
+/Parent 36 0 R
 /Resources <<
-/Font 33 0 R
+/Font 39 0 R
 /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >>
 /Rotate 0
@@ -264,7 +324,7 @@ endobj
 /Type /Page
 >>
 endobj
-29 0 obj
+35 0 obj
 <<
 /Length 6489
 >>
@@ -688,26 +748,26 @@ BT
 1 0 0 1 528.7893 26 Tm
 /F2+0 9 Tf
 10.8 TL
-(2 \057 29) Tj
+(2 \057 31) Tj
 T*
 ET
 
 endstream
 endobj
-30 0 obj
+36 0 obj
 <<
-/Count 29
-/Kids [ 26 0 R 28 0 R 31 0 R 47 0 R 49 0 R 51 0 R 53 0 R 55 0 R 57 0 R 59 0 R 61 0 R 63 0 R 65 0 R 67 0 R 69 0 R 71 0 R 73 0 R 75 0 R 77 0 R 79 0 R 84 0 R 86 0 R 94 0 R 122 0 R 128 0 R 130 0 R 132 0 R 134 0 R 136 0 R ]
+/Count 31
+/Kids [ 32 0 R 34 0 R 37 0 R 53 0 R 55 0 R 57 0 R 59 0 R 61 0 R 63 0 R 65 0 R 67 0 R 69 0 R 71 0 R 73 0 R 75 0 R 77 0 R 79 0 R 81 0 R 83 0 R 85 0 R 90 0 R 92 0 R 100 0 R 116 0 R 122 0 R 124 0 R 126 0 R 128 0 R 130 0 R 150 0 R 158 0 R ]
 /Type /Pages
 >>
 endobj
-31 0 obj
+37 0 obj
 <<
-/Contents 32 0 R
+/Contents 38 0 R
 /MediaBox [ 0 0 595.2756 841.8898 ]
-/Parent 30 0 R
+/Parent 36 0 R
 /Resources <<
-/Font 33 0 R
+/Font 39 0 R
 /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >>
 /Rotate 0
@@ -716,7 +776,7 @@ endobj
 /Type /Page
 >>
 endobj
-32 0 obj
+38 0 obj
 <<
 /Length 6789
 >>
@@ -1168,21 +1228,21 @@ BT
 1 0 0 1 528.7893 26 Tm
 /F2+0 9 Tf
 10.8 TL
-(3 \057 29) Tj
+(3 \057 31) Tj
 T*
 ET
 
 endstream
 endobj
-33 0 obj
+39 0 obj
 <<
-/F1 34 0 R
-/F2+0 35 0 R
-/F3+0 39 0 R
-/F4+0 43 0 R
+/F1 40 0 R
+/F2+0 41 0 R
+/F3+0 45 0 R
+/F4+0 49 0 R
 >>
 endobj
-34 0 obj
+40 0 obj
 <<
 /BaseFont /Helvetica
 /Encoding /WinAnsiEncoding
@@ -1191,27 +1251,27 @@ endobj
 /Type /Font
 >>
 endobj
-35 0 obj
+41 0 obj
 <<
 /BaseFont /AAAAAA+SegoeUI-Bold
 /FirstChar 0
-/FontDescriptor 36 0 R
+/FontDescriptor 42 0 R
 /LastChar 127
 /Name /F2+0
 /Subtype /TrueType
-/ToUnicode 38 0 R
+/ToUnicode 44 0 R
 /Type /Font
 /Widths [ 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 275.8789 327.1484 493.1641 592.2852 575.1953 867.1875 849.6094 292.9688 369.1406 369.1406 455.0781 707.0312 270.9961 404.2969 270.9961 443.3594 575.1953 575.1953 575.1953 575.1953 575.1953 575.1953 575.1953 575.1953 575.1953 575.1953 270.9961 270.9961 707.0312 707.0312 707.0312 437.9883 954.1016 703.125 641.1133 624.0234 737.3047 532.2266 520.0195 710.9375 766.1133 316.8945 445.3125 648.9258 511.2305 957.0312 790.0391 758.3008 614.2578 758.3008 652.832 560.5469 585.9375 723.1445 666.9922 1004.883 655.2734 606.9336 606.9336 369.1406 436.0352 369.1406 707.0312 415.0391 313.9648 538.0859 620.1172 479.9805 619.1406 541.0156 383.3008 619.1406 602.0508 284.1797 284.1797 559.082 284.1797 916.0156 604.9805 611.3281 620.1172 619.1406 397.9492 439.9414 389.1602 604.9805 541.9922 797.3633 552.2461 538.0859 479.0039 369.1406 326.1719 369.1406 707.0312 645.5078 ]
 >>
 endobj
-36 0 obj
+42 0 obj
 <<
 /Ascent 728.0273
 /CapHeight 700.1953
 /Descent -210.4492
 /Flags 262148
 /FontBBox [ -572.7539 -430.6641 1999.023 1298.34 ]
-/FontFile2 37 0 R
+/FontFile2 43 0 R
 /FontName /AAAAAA+SegoeUI-Bold
 /ItalicAngle 0
 /MissingWidth 645.5078
@@ -1219,7 +1279,7 @@ endobj
 /Type /FontDescriptor
 >>
 endobj
-37 0 obj
+43 0 obj
 <<
 /Filter [ /FlateDecode ]
 /Length1 32104
@@ -1292,7 +1352,7 @@ b–Ø∆k¯  î»¥,ßbˆ}µ´®˛,.-¢ñØ·G)ïuØ·2≠í-ÿbÂ,S%óW–5([TÇmLö±y»»t%ˇ∏é ûgë"ô˛Ÿc+§
 ÆŸ¿“9á7∫„ä7‡‡ùplÇ„é|p„!∏~É*Ë-p∏Ûé<áu®√vËsöáêÌ`CîÂH•«ìQO¿»Å™D‡Ó<A·ã7]¯ xæÀ8ˇ÷]~°‚¬Û~∏¿Î.Œºx◊≈.rÁŸﬁ§¥t„†tSö‡>á[\—f4fM…cJ¿îòdÙ%ôé‡‹àóà7ÍMfã^£’ÈïZœrºaF/∞Ó$[¬Nf?`πG—àÒ‚É[Â18Ã.Éï≥B^úY<∏xPqZqJqr±Ø8±ÿ[Ï.v[ãM≈öb°ò-F≈U·µV†äö—QêR1ut4¨8Ã˙™£π¡ä®¶jfÌAåÔâ@kîπÛ0F5QÓŒ√\¨•3f÷∆q§{£˜9ê8äV‘oº;&Dõ»<ZóâÊí¬}	TÕùıFØ¸¥”S˚≠•ïEó5D3ÀÍ«–À£ÁÀ¢À⁄¢c¢ ⁄†RΩê{É&¿W¡†£™}y?º¿€ÂS¨™ÌõˆÂpé∫£%¿ì´ën?®!¸©™]UW√Q53Í	@Â5®‰CEˆ‚ì+0a
 endstream
 endobj
-38 0 obj
+44 0 obj
 <<
 /Filter [ /FlateDecode ]
 /Length 674
@@ -1301,27 +1361,27 @@ stream
 xúu’Àj€PÖ·πüB√ñRÏ„}K¡ri É^h⁄p‰ì‘ê»Fvy˚ÓÂeíCiˆ˛Öt–7€”Àõ´õasË¶ﬂ«m[›˝fXèuø}˚⁄›’áÕ0)ÛnΩÈßª„ˇ¥⁄M¶y¯ˆe®O7√˝v≤Xt”˘p_∫wÁ«Î√m}ÿ÷_7/∂èÎ˜ìÈ∑q]«ÕøÁ∑œª›c}™√°õMñÀn]ÔÛ3_VªØ´ß⁄MˇqËÌïü/ª⁄Õè˜Ö÷~ªÆ˚›™Ø„jx®ì≈l∂ÏqΩú‘a˝◊≥2?„ôª˚˛˜j<Ω;Àkô]öû7-Mk”÷¥7Mü5˝©ÈÛ¶/öæl˙™ÈœM_øui¸•Òó∆_i¸•Òó∆_i¸•Òó∆_i¸•Òó∆_ˇú˛˘±ÈœëMél˙sd”ü#õ˛ŸÙÁ»¶?G6˝9≤ÈœëMél˙sd”ü#õ˛ŸÙÁ»¶?«d!Ù¸Bø¿/Ù¸Bø¿/Ù¸Bø¿/Ù¸Bø¿/Ù¸Bø¿/Ù¸Bø¿/Ù¸Bø¿/Ù¸Bø¿ØÙ+¸Jø¬ØÙ+¸Jø¬ØÙ+¸Jø¬ØÙ+¸Jø¬ØÙ+¸Jø¬ØÙ+¸Jø¬ØÙ+¸Jø¬ØÙ+¸Jø¬oÙ¸Fø¡oÙ¸Fø¡oÙ¸Fø¡oÙ¸Fø¡oÙ¸Fø¡oÙ¸Fø¡oÙ¸Fø¡oÙ¸Fø¡ÔÙ;¸Nø√ÔÙ;¸Nø√ÔÙ;¸Nø√ÔÙ;¸Nø√ÔÙ;¸Nø√ÔÙ;¸Nø√ÔÙ;¸Nø√ÔÙ;¸Nø√Ù¸A¿Ù¸A¿Ù¸A¿Ù¸A¿Ù¸A¿Ù¸A¿Ù¸A¿Ù¸AˇiCú6v∂›ÎÍü«1‘q%VŒf®Ø[s∑›·~ ûjü‡
 endstream
 endobj
-39 0 obj
+45 0 obj
 <<
 /BaseFont /AAAAAA+Georgia
 /FirstChar 0
-/FontDescriptor 40 0 R
+/FontDescriptor 46 0 R
 /LastChar 127
 /Name /F3+0
 /Subtype /TrueType
-/ToUnicode 42 0 R
+/ToUnicode 48 0 R
 /Type /Font
 /Widths [ 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 241.2109 331.0547 411.6211 643.0664 609.8633 817.3828 710.4492 215.332 375 375 472.168 643.0664 269.5312 374.0234 269.5312 468.75 613.7695 429.6875 558.5938 551.7578 564.9414 528.3203 565.918 502.4414 596.1914 565.918 312.5 312.5 643.0664 643.0664 643.0664 478.5156 928.7109 670.8984 653.8086 642.0898 749.0234 653.3203 599.1211 725.0977 814.9414 389.6484 517.5781 694.3359 603.5156 927.2461 767.0898 744.1406 609.8633 744.1406 701.6602 561.0352 618.6523 756.3477 666.5039 975.5859 710.4492 615.2344 601.5625 375 468.75 375 643.0664 643.0664 500 503.9062 560.0586 454.1016 574.2188 483.3984 325.1953 509.2773 582.0312 292.9688 291.9922 535.6445 286.1328 880.8594 590.8203 539.0625 571.2891 559.5703 409.668 432.1289 345.2148 575.1953 496.582 737.3047 504.8828 492.1875 443.8477 430.1758 375 430.1758 643.0664 1000 ]
 >>
 endobj
-40 0 obj
+46 0 obj
 <<
 /Ascent 756.3477
 /CapHeight 692.8711
 /Descent -216.7969
 /Flags 4
 /FontBBox [ -173.3398 -303.2227 1166.504 949.707 ]
-/FontFile2 41 0 R
+/FontFile2 47 0 R
 /FontName /AAAAAA+Georgia
 /ItalicAngle 0
 /MissingWidth 1000
@@ -1329,7 +1389,7 @@ endobj
 /Type /FontDescriptor
 >>
 endobj
-41 0 obj
+47 0 obj
 <<
 /Filter [ /FlateDecode ]
 /Length1 43696
@@ -1441,7 +1501,7 @@ Q:'Ø◊Èn”i^»vû[=Eà\{äp–¸-Œ#N y´Õç4õ!¨π^«pùP†°Uí"R@ìÉµTƒËPîäb„yXMÖÊúºßHk(
 åéí¸¿¯(yKÁC˘ß®ÜSp’Ü˘Nˇ-CË
 endstream
 endobj
-42 0 obj
+48 0 obj
 <<
 /Filter [ /FlateDecode ]
 /Length 667
@@ -1450,27 +1510,27 @@ stream
 xúm’Àn⁄PÖ·9O·a´»aﬂZ	!•ISe–ãöæ 1äT2dê∑Ô^,îúVµ˚∑ém}≥=ΩπøΩ∂ßn˙}‹˜ı‘≠∑√j¨«˝”ÿ◊Ó±n∂√§Ã∫’∂?]ÓŒˇ˝nyòLÛÂáÁ„©ÓÓáı~2üw”yx<çœ›õÎÛıÓs›èõÌÚÌd˙m\’q;l˛sÙt8¸Æª:ú∫´…b—≠Í:?˛ey¯∫‹’n˙˜ÛØß?üµõùÔq˝~Uèáe_«Â∞©ì˘’’¢õ«›bRá’?geˆûÔ<Æ˚_ÀÒÚÏU^ãÏ“Ù¨iiZõ∂¶ΩÈh˙}”öæn˙c”7Mﬂ6˝©Èª◊.çø4˛“¯K„/çø4˛“¯K„/çø4˛“¯K„/çø4˛“¯K„ü—?;7˝9≤ÈœëMél˙sd”ü#õ˛ŸÙÁ»¶?G6˝9≤ÈœëMél˙sd”ü#õ˛ŸÙÁòÃÖ~Å_Ë¯Ö~Å_Ë¯Ö~Å_Ë¯Ö~Å_Ë¯Ö~Å_Ë¯Ö~Å_Ë¯Ö~Å_Ë¯Ö~Å_Ë¯ï~Ö_ÈW¯ï~Ö_ÈW¯ï~Ö_ÈW¯ï~Ö_ÈW¯ï~Ö_ÈW¯ï~Ö_ÈW¯ï~Ö_ÈW¯ï~Ö_ÈW¯ç~ÉﬂË7¯ç~ÉﬂË7¯ç~ÉﬂË7¯ç~ÉﬂË7¯ç~ÉﬂË7¯ç~ÉﬂË7¯ç~ÉﬂË7¯ç~ÉﬂË7¯ù~áﬂÈw¯ù~áﬂÈw¯ù~áﬂÈw¯ù~áﬂÈw¯ù~áﬂÈw¯ù~áﬂÈw¯ù~áﬂÈw¯ù~áﬂÈw¯É˛Ä?Ë¯É˛Ä?Ë¯É˛Ä?Ë¯É˛Ä?Ë¯É˛Ä?Ë¯É˛Ä?Ë¯É˛Ä?Ë¯É˛Ä?ËølàÀ&¿Æ¿z{Y@˝”8Ên:Ô¿Û‚¡ ŸıeMˆºÖﬂ?©õ]
 endstream
 endobj
-43 0 obj
+49 0 obj
 <<
 /BaseFont /AAAAAA+SegoeUI
 /FirstChar 0
-/FontDescriptor 44 0 R
+/FontDescriptor 50 0 R
 /LastChar 127
 /Name /F4+0
 /Subtype /TrueType
-/ToUnicode 46 0 R
+/ToUnicode 52 0 R
 /Type /Font
 /Widths [ 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 273.9258 284.1797 392.0898 590.8203 539.0625 818.3594 800.293 229.9805 301.7578 301.7578 416.9922 684.082 216.7969 399.9023 216.7969 389.6484 539.0625 539.0625 539.0625 539.0625 539.0625 539.0625 539.0625 539.0625 539.0625 539.0625 216.7969 216.7969 684.082 684.082 684.082 448.2422 955.0781 645.0195 573.2422 619.1406 701.1719 505.8594 488.2812 686.0352 709.9609 266.1133 356.9336 580.0781 470.7031 897.9492 748.0469 753.9062 560.0586 753.9062 598.1445 531.25 523.9258 687.0117 621.0938 934.082 589.8438 552.7344 570.3125 301.7578 378.9062 301.7578 684.082 415.0391 268.0664 508.7891 587.8906 461.9141 588.8672 522.9492 312.9883 588.8672 565.918 242.1875 242.1875 497.0703 242.1875 861.3281 565.918 585.9375 587.8906 588.8672 347.6562 424.3164 338.8672 565.918 479.0039 722.6562 458.9844 483.8867 452.1484 301.7578 239.2578 301.7578 684.082 645.5078 ]
 >>
 endobj
-44 0 obj
+50 0 obj
 <<
 /Ascent 728.0273
 /CapHeight 700.1953
 /Descent -210.4492
 /Flags 4
 /FontBBox [ -572.7539 -411.1328 1999.023 1298.34 ]
-/FontFile2 45 0 R
+/FontFile2 51 0 R
 /FontName /AAAAAA+SegoeUI
 /ItalicAngle 0
 /MissingWidth 645.5078
@@ -1478,7 +1538,7 @@ endobj
 /Type /FontDescriptor
 >>
 endobj
-45 0 obj
+51 0 obj
 <<
 /Filter [ /FlateDecode ]
 /Length1 36660
@@ -1543,7 +1603,7 @@ $f Ω$•å∆àïñ–Rb%&ZFÆÅ´Æﬂ¿%@I	îîêIpÒƒN¬{“>æ3kHê©	ﬁ◊Sº/Qº?áÍ°w§◊¿U◊≥p˝Æo‡í
 
 endstream
 endobj
-46 0 obj
+52 0 obj
 <<
 /Filter [ /FlateDecode ]
 /Length 667
@@ -1553,13 +1613,13 @@ xúm’MkQ∆ÒΩübñ-]Ëıºµ Bö4êE_®Ì0zµBe4ã|˚û«Gí€“=ˇ·Œø›ﬂ>‹=Ùªs7˛6VãzÓ6ª~=‘”·iX
 ö÷
 endstream
 endobj
-47 0 obj
+53 0 obj
 <<
-/Contents 48 0 R
+/Contents 54 0 R
 /MediaBox [ 0 0 595.2756 841.8898 ]
-/Parent 30 0 R
+/Parent 36 0 R
 /Resources <<
-/Font 33 0 R
+/Font 39 0 R
 /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >>
 /Rotate 0
@@ -1568,7 +1628,7 @@ endobj
 /Type /Page
 >>
 endobj
-48 0 obj
+54 0 obj
 <<
 /Length 6142
 >>
@@ -1965,19 +2025,19 @@ BT
 1 0 0 1 528.7893 26 Tm
 /F2+0 9 Tf
 10.8 TL
-(4 \057 29) Tj
+(4 \057 31) Tj
 T*
 ET
 
 endstream
 endobj
-49 0 obj
+55 0 obj
 <<
-/Contents 50 0 R
+/Contents 56 0 R
 /MediaBox [ 0 0 595.2756 841.8898 ]
-/Parent 30 0 R
+/Parent 36 0 R
 /Resources <<
-/Font 33 0 R
+/Font 39 0 R
 /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >>
 /Rotate 0
@@ -1986,7 +2046,7 @@ endobj
 /Type /Page
 >>
 endobj
-50 0 obj
+56 0 obj
 <<
 /Length 6812
 >>
@@ -2449,19 +2509,19 @@ BT
 1 0 0 1 528.7893 26 Tm
 /F2+0 9 Tf
 10.8 TL
-(5 \057 29) Tj
+(5 \057 31) Tj
 T*
 ET
 
 endstream
 endobj
-51 0 obj
+57 0 obj
 <<
-/Contents 52 0 R
+/Contents 58 0 R
 /MediaBox [ 0 0 595.2756 841.8898 ]
-/Parent 30 0 R
+/Parent 36 0 R
 /Resources <<
-/Font 33 0 R
+/Font 39 0 R
 /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >>
 /Rotate 0
@@ -2470,7 +2530,7 @@ endobj
 /Type /Page
 >>
 endobj
-52 0 obj
+58 0 obj
 <<
 /Length 6974
 >>
@@ -2876,19 +2936,19 @@ BT
 1 0 0 1 528.7893 26 Tm
 /F2+0 9 Tf
 10.8 TL
-(6 \057 29) Tj
+(6 \057 31) Tj
 T*
 ET
 
 endstream
 endobj
-53 0 obj
+59 0 obj
 <<
-/Contents 54 0 R
+/Contents 60 0 R
 /MediaBox [ 0 0 595.2756 841.8898 ]
-/Parent 30 0 R
+/Parent 36 0 R
 /Resources <<
-/Font 33 0 R
+/Font 39 0 R
 /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >>
 /Rotate 0
@@ -2897,7 +2957,7 @@ endobj
 /Type /Page
 >>
 endobj
-54 0 obj
+60 0 obj
 <<
 /Length 9060
 >>
@@ -3483,19 +3543,19 @@ BT
 1 0 0 1 528.7893 26 Tm
 /F2+0 9 Tf
 10.8 TL
-(7 \057 29) Tj
+(7 \057 31) Tj
 T*
 ET
 
 endstream
 endobj
-55 0 obj
+61 0 obj
 <<
-/Contents 56 0 R
+/Contents 62 0 R
 /MediaBox [ 0 0 595.2756 841.8898 ]
-/Parent 30 0 R
+/Parent 36 0 R
 /Resources <<
-/Font 33 0 R
+/Font 39 0 R
 /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >>
 /Rotate 0
@@ -3504,7 +3564,7 @@ endobj
 /Type /Page
 >>
 endobj
-56 0 obj
+62 0 obj
 <<
 /Length 9470
 >>
@@ -4097,19 +4157,19 @@ BT
 1 0 0 1 528.7893 26 Tm
 /F2+0 9 Tf
 10.8 TL
-(8 \057 29) Tj
+(8 \057 31) Tj
 T*
 ET
 
 endstream
 endobj
-57 0 obj
+63 0 obj
 <<
-/Contents 58 0 R
+/Contents 64 0 R
 /MediaBox [ 0 0 595.2756 841.8898 ]
-/Parent 30 0 R
+/Parent 36 0 R
 /Resources <<
-/Font 33 0 R
+/Font 39 0 R
 /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >>
 /Rotate 0
@@ -4118,7 +4178,7 @@ endobj
 /Type /Page
 >>
 endobj
-58 0 obj
+64 0 obj
 <<
 /Length 9867
 >>
@@ -4815,19 +4875,19 @@ BT
 1 0 0 1 528.7893 26 Tm
 /F2+0 9 Tf
 10.8 TL
-(9 \057 29) Tj
+(9 \057 31) Tj
 T*
 ET
 
 endstream
 endobj
-59 0 obj
+65 0 obj
 <<
-/Contents 60 0 R
+/Contents 66 0 R
 /MediaBox [ 0 0 595.2756 841.8898 ]
-/Parent 30 0 R
+/Parent 36 0 R
 /Resources <<
-/Font 33 0 R
+/Font 39 0 R
 /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >>
 /Rotate 0
@@ -4836,9 +4896,9 @@ endobj
 /Type /Page
 >>
 endobj
-60 0 obj
+66 0 obj
 <<
-/Length 6148
+/Length 6156
 >>
 stream
 1 0 0 1 0 0 cm
@@ -4901,7 +4961,7 @@ BT
 1 0 0 1 0 3.6 Tm
 /F2+0 12.4 Tf
 16 TL
-(Two\055sided ratings) Tj
+(Review rollout) Tj
 T*
 ET
 Q
@@ -5012,7 +5072,7 @@ BT
 1 0 0 1 0 3.2 Tm
 /F2+0 10 Tf
 13.2 TL
-(Seller) Tj
+(Seller \050pilot\051) Tj
 T*
 ET
 Q
@@ -5131,9 +5191,9 @@ BT
 1 0 0 1 0 18.4 Tm
 /F4+0 10.8 Tf
 14.6 TL
-(Limit each side to one verified review per delivered order in the first version\056 Hide review text until both) Tj
+(At launch\054 buyers may submit one verified review per delivered order\056 Sellers can reply after moderation\056) Tj
 T*
-(submit or a defined review window ends\056 A rating can be edited during that window with an audit trail\056) Tj
+(In the pilot\054 allow one review per side\056 Reveal text after both submit or the review window closes\056) Tj
 T*
 ET
 Q
@@ -5222,7 +5282,7 @@ BT
 14 TL
 (Proposed review window is 14 days and a minimum of three verified reviews before showing an average\056) Tj
 T*
-(Validate these thresholds with pilot users and keep review moderation auditable\056) Tj
+(Validate thresholds with pilot users and keep edits and moderation auditable\056) Tj
 T*
 ET
 Q
@@ -5244,19 +5304,19 @@ BT
 1 0 0 1 523.6125 26 Tm
 /F2+0 9 Tf
 10.8 TL
-(10 \057 29) Tj
+(10 \057 31) Tj
 T*
 ET
 
 endstream
 endobj
-61 0 obj
+67 0 obj
 <<
-/Contents 62 0 R
+/Contents 68 0 R
 /MediaBox [ 0 0 595.2756 841.8898 ]
-/Parent 30 0 R
+/Parent 36 0 R
 /Resources <<
-/Font 33 0 R
+/Font 39 0 R
 /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >>
 /Rotate 0
@@ -5265,7 +5325,7 @@ endobj
 /Type /Page
 >>
 endobj
-62 0 obj
+68 0 obj
 <<
 /Length 6627
 >>
@@ -5711,19 +5771,19 @@ BT
 1 0 0 1 523.6125 26 Tm
 /F2+0 9 Tf
 10.8 TL
-(11 \057 29) Tj
+(11 \057 31) Tj
 T*
 ET
 
 endstream
 endobj
-63 0 obj
+69 0 obj
 <<
-/Contents 64 0 R
+/Contents 70 0 R
 /MediaBox [ 0 0 595.2756 841.8898 ]
-/Parent 30 0 R
+/Parent 36 0 R
 /Resources <<
-/Font 33 0 R
+/Font 39 0 R
 /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >>
 /Rotate 0
@@ -5732,7 +5792,7 @@ endobj
 /Type /Page
 >>
 endobj
-64 0 obj
+70 0 obj
 <<
 /Length 6108
 >>
@@ -6148,19 +6208,19 @@ BT
 1 0 0 1 523.6125 26 Tm
 /F2+0 9 Tf
 10.8 TL
-(12 \057 29) Tj
+(12 \057 31) Tj
 T*
 ET
 
 endstream
 endobj
-65 0 obj
+71 0 obj
 <<
-/Contents 66 0 R
+/Contents 72 0 R
 /MediaBox [ 0 0 595.2756 841.8898 ]
-/Parent 30 0 R
+/Parent 36 0 R
 /Resources <<
-/Font 33 0 R
+/Font 39 0 R
 /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >>
 /Rotate 0
@@ -6169,7 +6229,7 @@ endobj
 /Type /Page
 >>
 endobj
-66 0 obj
+72 0 obj
 <<
 /Length 7851
 >>
@@ -6720,19 +6780,19 @@ BT
 1 0 0 1 523.6125 26 Tm
 /F2+0 9 Tf
 10.8 TL
-(13 \057 29) Tj
+(13 \057 31) Tj
 T*
 ET
 
 endstream
 endobj
-67 0 obj
+73 0 obj
 <<
-/Contents 68 0 R
+/Contents 74 0 R
 /MediaBox [ 0 0 595.2756 841.8898 ]
-/Parent 30 0 R
+/Parent 36 0 R
 /Resources <<
-/Font 33 0 R
+/Font 39 0 R
 /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >>
 /Rotate 0
@@ -6741,7 +6801,7 @@ endobj
 /Type /Page
 >>
 endobj
-68 0 obj
+74 0 obj
 <<
 /Length 8107
 >>
@@ -7191,19 +7251,19 @@ BT
 1 0 0 1 523.6125 26 Tm
 /F2+0 9 Tf
 10.8 TL
-(14 \057 29) Tj
+(14 \057 31) Tj
 T*
 ET
 
 endstream
 endobj
-69 0 obj
+75 0 obj
 <<
-/Contents 70 0 R
+/Contents 76 0 R
 /MediaBox [ 0 0 595.2756 841.8898 ]
-/Parent 30 0 R
+/Parent 36 0 R
 /Resources <<
-/Font 33 0 R
+/Font 39 0 R
 /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >>
 /Rotate 0
@@ -7212,9 +7272,9 @@ endobj
 /Type /Page
 >>
 endobj
-70 0 obj
+76 0 obj
 <<
-/Length 6726
+/Length 6727
 >>
 stream
 1 0 0 1 0 0 cm
@@ -7238,7 +7298,7 @@ BT
 1 0 0 1 0 3 Tm
 /F2+0 10 Tf
 13 TL
-(SAUDAMART \057 BEFORE THE ERD) Tj
+(SAUDAMART \057 MARKETPLACE DATA MODEL) Tj
 T*
 ET
 Q
@@ -7264,7 +7324,7 @@ BT
 1 0 0 1 0 4 Tm
 /F4+0 11 Tf
 15 TL
-(Use these ownership and consistency rules to design the ERD and backend\056) Tj
+(Use these ownership and consistency rules with the ERD reference\056) Tj
 T*
 ET
 Q
@@ -7626,19 +7686,19 @@ BT
 1 0 0 1 523.6125 26 Tm
 /F2+0 9 Tf
 10.8 TL
-(15 \057 29) Tj
+(15 \057 31) Tj
 T*
 ET
 
 endstream
 endobj
-71 0 obj
+77 0 obj
 <<
-/Contents 72 0 R
+/Contents 78 0 R
 /MediaBox [ 0 0 595.2756 841.8898 ]
-/Parent 30 0 R
+/Parent 36 0 R
 /Resources <<
-/Font 33 0 R
+/Font 39 0 R
 /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >>
 /Rotate 0
@@ -7647,7 +7707,7 @@ endobj
 /Type /Page
 >>
 endobj
-72 0 obj
+78 0 obj
 <<
 /Length 7898
 >>
@@ -8289,19 +8349,19 @@ BT
 1 0 0 1 523.6125 26 Tm
 /F2+0 9 Tf
 10.8 TL
-(16 \057 29) Tj
+(16 \057 31) Tj
 T*
 ET
 
 endstream
 endobj
-73 0 obj
+79 0 obj
 <<
-/Contents 74 0 R
+/Contents 80 0 R
 /MediaBox [ 0 0 595.2756 841.8898 ]
-/Parent 30 0 R
+/Parent 36 0 R
 /Resources <<
-/Font 33 0 R
+/Font 39 0 R
 /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >>
 /Rotate 0
@@ -8310,7 +8370,7 @@ endobj
 /Type /Page
 >>
 endobj
-74 0 obj
+80 0 obj
 <<
 /Length 7496
 >>
@@ -8915,19 +8975,19 @@ BT
 1 0 0 1 523.6125 26 Tm
 /F2+0 9 Tf
 10.8 TL
-(17 \057 29) Tj
+(17 \057 31) Tj
 T*
 ET
 
 endstream
 endobj
-75 0 obj
+81 0 obj
 <<
-/Contents 76 0 R
+/Contents 82 0 R
 /MediaBox [ 0 0 595.2756 841.8898 ]
-/Parent 30 0 R
+/Parent 36 0 R
 /Resources <<
-/Font 33 0 R
+/Font 39 0 R
 /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >>
 /Rotate 0
@@ -8936,7 +8996,7 @@ endobj
 /Type /Page
 >>
 endobj
-76 0 obj
+82 0 obj
 <<
 /Length 6208
 >>
@@ -9416,19 +9476,19 @@ BT
 1 0 0 1 523.6125 26 Tm
 /F2+0 9 Tf
 10.8 TL
-(18 \057 29) Tj
+(18 \057 31) Tj
 T*
 ET
 
 endstream
 endobj
-77 0 obj
+83 0 obj
 <<
-/Contents 78 0 R
+/Contents 84 0 R
 /MediaBox [ 0 0 595.2756 841.8898 ]
-/Parent 30 0 R
+/Parent 36 0 R
 /Resources <<
-/Font 33 0 R
+/Font 39 0 R
 /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >>
 /Rotate 0
@@ -9437,7 +9497,7 @@ endobj
 /Type /Page
 >>
 endobj
-78 0 obj
+84 0 obj
 <<
 /Length 6649
 >>
@@ -9966,20 +10026,20 @@ BT
 1 0 0 1 523.6125 26 Tm
 /F2+0 9 Tf
 10.8 TL
-(19 \057 29) Tj
+(19 \057 31) Tj
 T*
 ET
 
 endstream
 endobj
-79 0 obj
+85 0 obj
 <<
-/Annots [ 80 0 R 81 0 R 82 0 R ]
-/Contents 83 0 R
+/Annots [ 86 0 R 87 0 R 88 0 R ]
+/Contents 89 0 R
 /MediaBox [ 0 0 595.2756 841.8898 ]
-/Parent 30 0 R
+/Parent 36 0 R
 /Resources <<
-/Font 33 0 R
+/Font 39 0 R
 /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >>
 /Rotate 0
@@ -9988,7 +10048,7 @@ endobj
 /Type /Page
 >>
 endobj
-80 0 obj
+86 0 obj
 <<
 /A <<
 /S /URI
@@ -10001,7 +10061,7 @@ endobj
 /Type /Annot
 >>
 endobj
-81 0 obj
+87 0 obj
 <<
 /A <<
 /S /URI
@@ -10014,7 +10074,7 @@ endobj
 /Type /Annot
 >>
 endobj
-82 0 obj
+88 0 obj
 <<
 /A <<
 /S /URI
@@ -10027,7 +10087,7 @@ endobj
 /Type /Annot
 >>
 endobj
-83 0 obj
+89 0 obj
 <<
 /Length 5284
 >>
@@ -10327,19 +10387,19 @@ BT
 1 0 0 1 523.6125 26 Tm
 /F2+0 9 Tf
 10.8 TL
-(20 \057 29) Tj
+(20 \057 31) Tj
 T*
 ET
 
 endstream
 endobj
-84 0 obj
+90 0 obj
 <<
-/Contents 85 0 R
+/Contents 91 0 R
 /MediaBox [ 0 0 595.2756 841.8898 ]
-/Parent 30 0 R
+/Parent 36 0 R
 /Resources <<
-/Font 33 0 R
+/Font 39 0 R
 /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >>
 /Rotate 0
@@ -10348,7 +10408,7 @@ endobj
 /Type /Page
 >>
 endobj
-85 0 obj
+91 0 obj
 <<
 /Length 6471
 >>
@@ -10755,20 +10815,20 @@ BT
 1 0 0 1 523.6125 26 Tm
 /F2+0 9 Tf
 10.8 TL
-(21 \057 29) Tj
+(21 \057 31) Tj
 T*
 ET
 
 endstream
 endobj
-86 0 obj
+92 0 obj
 <<
-/Annots [ 87 0 R 88 0 R 89 0 R 90 0 R 91 0 R 92 0 R ]
-/Contents 93 0 R
+/Annots [ 93 0 R 94 0 R 95 0 R 96 0 R 97 0 R 98 0 R ]
+/Contents 99 0 R
 /MediaBox [ 0 0 595.2756 841.8898 ]
-/Parent 30 0 R
+/Parent 36 0 R
 /Resources <<
-/Font 33 0 R
+/Font 39 0 R
 /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >>
 /Rotate 0
@@ -10777,7 +10837,7 @@ endobj
 /Type /Page
 >>
 endobj
-87 0 obj
+93 0 obj
 <<
 /A <<
 /S /URI
@@ -10790,7 +10850,7 @@ endobj
 /Type /Annot
 >>
 endobj
-88 0 obj
+94 0 obj
 <<
 /A <<
 /S /URI
@@ -10803,7 +10863,7 @@ endobj
 /Type /Annot
 >>
 endobj
-89 0 obj
+95 0 obj
 <<
 /A <<
 /S /URI
@@ -10816,7 +10876,7 @@ endobj
 /Type /Annot
 >>
 endobj
-90 0 obj
+96 0 obj
 <<
 /A <<
 /S /URI
@@ -10829,7 +10889,7 @@ endobj
 /Type /Annot
 >>
 endobj
-91 0 obj
+97 0 obj
 <<
 /A <<
 /S /URI
@@ -10842,7 +10902,7 @@ endobj
 /Type /Annot
 >>
 endobj
-92 0 obj
+98 0 obj
 <<
 /A <<
 /S /URI
@@ -10855,9 +10915,9 @@ endobj
 /Type /Annot
 >>
 endobj
-93 0 obj
+99 0 obj
 <<
-/Length 6206
+/Length 6161
 >>
 stream
 1 0 0 1 0 0 cm
@@ -10907,7 +10967,7 @@ BT
 1 0 0 1 0 4 Tm
 /F4+0 11 Tf
 15 TL
-(Use this page as the starting brief for the ERD and for any future chat or contributor\056) Tj
+(Review this brief with the ERD and system diagrams listed on page 31\056) Tj
 T*
 ET
 Q
@@ -11025,9 +11085,9 @@ BT
 1 0 0 1 0 18.4 Tm
 /F4+0 10.8 Tf
 14.6 TL
-(Choose the first service zone\054 fulfillment mode and collection evidence\056 Use one seller per checkout) Tj
+(Choose a service zone\054 fulfillment mode and collection evidence\056 Use one seller and one dispatch) Tj
 T*
-(at launch\056 Choose when order or delivery windows expire\056 See page 29 for ERD rules\056) Tj
+(location per checkout at launch\056 See page 29 for the ERD rules\056) Tj
 T*
 ET
 Q
@@ -11218,28 +11278,28 @@ BT
 1 0 0 1 523.6125 26 Tm
 /F2+0 9 Tf
 10.8 TL
-(22 \057 29) Tj
+(22 \057 31) Tj
 T*
 ET
 
 endstream
 endobj
-94 0 obj
+100 0 obj
 <<
-/Contents 95 0 R
+/Contents 101 0 R
 /MediaBox [ 0 0 595.2756 841.8898 ]
 /Resources <<
-/Font 96 0 R
+/Font 102 0 R
 /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >>
 /Rotate 0
 /Trans <<
 >>
 /Type /Page
-/Parent 30 0 R
+/Parent 36 0 R
 >>
 endobj
-95 0 obj
+101 0 obj
 <<
 /Length 4145
 >>
@@ -11495,21 +11555,21 @@ BT
 1 0 0 1 523.6125 26 Tm
 /F2+0 9 Tf
 10.8 TL
-(23 \057 29) Tj
+(23 \057 31) Tj
 T*
 ET
 
 endstream
 endobj
-96 0 obj
+102 0 obj
 <<
-/F1 97 0 R
-/F2+0 98 0 R
-/F3+0 102 0 R
-/F4+0 106 0 R
+/F1 103 0 R
+/F2+0 104 0 R
+/F3+0 108 0 R
+/F4+0 112 0 R
 >>
 endobj
-97 0 obj
+103 0 obj
 <<
 /BaseFont /Helvetica
 /Encoding /WinAnsiEncoding
@@ -11518,27 +11578,27 @@ endobj
 /Type /Font
 >>
 endobj
-98 0 obj
+104 0 obj
 <<
 /BaseFont /AAAAAA+SegoeUI-Bold
 /FirstChar 0
-/FontDescriptor 99 0 R
+/FontDescriptor 105 0 R
 /LastChar 127
 /Name /F2+0
 /Subtype /TrueType
-/ToUnicode 101 0 R
+/ToUnicode 107 0 R
 /Type /Font
 /Widths [ 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 275.8789 327.1484 493.1641 592.2852 575.1953 867.1875 849.6094 292.9688 369.1406 369.1406 455.0781 707.0312 270.9961 404.2969 270.9961 443.3594 575.1953 575.1953 575.1953 575.1953 575.1953 575.1953 575.1953 575.1953 575.1953 575.1953 270.9961 270.9961 707.0312 707.0312 707.0312 437.9883 954.1016 703.125 641.1133 624.0234 737.3047 532.2266 520.0195 710.9375 766.1133 316.8945 445.3125 648.9258 511.2305 957.0312 790.0391 758.3008 614.2578 758.3008 652.832 560.5469 585.9375 723.1445 666.9922 1004.883 655.2734 606.9336 606.9336 369.1406 436.0352 369.1406 707.0312 415.0391 313.9648 538.0859 620.1172 479.9805 619.1406 541.0156 383.3008 619.1406 602.0508 284.1797 284.1797 559.082 284.1797 916.0156 604.9805 611.3281 620.1172 619.1406 397.9492 439.9414 389.1602 604.9805 541.9922 797.3633 552.2461 538.0859 479.0039 369.1406 326.1719 369.1406 707.0312 645.5078 ]
 >>
 endobj
-99 0 obj
+105 0 obj
 <<
 /Ascent 728.0273
 /CapHeight 700.1953
 /Descent -210.4492
 /Flags 262148
 /FontBBox [ -572.7539 -430.6641 1999.023 1298.34 ]
-/FontFile2 100 0 R
+/FontFile2 106 0 R
 /FontName /AAAAAA+SegoeUI-Bold
 /ItalicAngle 0
 /MissingWidth 645.5078
@@ -11546,7 +11606,7 @@ endobj
 /Type /FontDescriptor
 >>
 endobj
-100 0 obj
+106 0 obj
 <<
 /Filter [ /FlateDecode ]
 /Length1 32104
@@ -11619,7 +11679,7 @@ b–Ø∆k¯  î»¥,ßbˆ}µ´®˛,.-¢ñØ·G)ïuØ·2≠í-ÿbÂ,S%óW–5([TÇmLö±y»»t%ˇ∏é ûgë"ô˛Ÿc+§
 ÆŸ¿“9á7∫„ä7‡‡ùplÇ„é|p„!∏~É*Ë-p∏Ûé<áu®√vËsöáêÌ`CîÂH•«ìQO¿»Å™D‡Ó<A·ã7]¯ xæÀ8ˇ÷]~°‚¬Û~∏¿Î.Œºx◊≈.rÁŸﬁ§¥t„†tSö‡>á[\—f4fM…cJ¿îòdÙ%ôé‡‹àóà7ÍMfã^£’ÈïZœrºaF/∞Ó$[¬Nf?`πG—àÒ‚É[Â18Ã.Éï≥B^úY<∏xPqZqJqr±Ø8±ÿ[Ï.v[ãM≈öb°ò-F≈U·µV†äö—QêR1ut4¨8Ã˙™£π¡ä®¶jfÌAåÔâ@kîπÛ0F5QÓŒ√\¨•3f÷∆q§{£˜9ê8äV‘oº;&Dõ»<ZóâÊí¬}	TÕùıFØ¸¥”S˚≠•ïEó5D3ÀÍ«–À£ÁÀ¢À⁄¢c¢ ⁄†RΩê{É&¿W¡†£™}y?º¿€ÂS¨™ÌõˆÂpé∫£%¿ì´ën?®!¸©™]UW√Q53Í	@Â5®‰CEˆ‚ì+0a
 endstream
 endobj
-101 0 obj
+107 0 obj
 <<
 /Filter [ /FlateDecode ]
 /Length 674
@@ -11628,27 +11688,27 @@ stream
 xúu’Àj€PÖ·πüB√ñRÏ„}K¡ri É^h⁄p‰ì‘ê»Fvy˚ÓÂeíCiˆ˛Öt–7€”Àõ´õasË¶ﬂ«m[›˝fXèuø}˚⁄›’áÕ0)ÛnΩÈßª„ˇ¥⁄M¶y¯ˆe®O7√˝v≤Xt”˘p_∫wÁ«Î√m}ÿ÷_7/∂èÎ˜ìÈ∑q]«ÕøÁ∑œª›c}™√°õMñÀn]ÔÛ3_VªØ´ß⁄MˇqËÌïü/ª⁄Õè˜Ö÷~ªÆ˚›™Ø„jx®ì≈l∂ÏqΩú‘a˝◊≥2?„ôª˚˛˜j<Ω;Àkô]öû7-Mk”÷¥7Mü5˝©ÈÛ¶/öæl˙™ÈœM_øui¸•Òó∆_i¸•Òó∆_i¸•Òó∆_i¸•Òó∆_ˇú˛˘±ÈœëMél˙sd”ü#õ˛ŸÙÁ»¶?G6˝9≤ÈœëMél˙sd”ü#õ˛ŸÙÁ»¶?«d!Ù¸Bø¿/Ù¸Bø¿/Ù¸Bø¿/Ù¸Bø¿/Ù¸Bø¿/Ù¸Bø¿/Ù¸Bø¿/Ù¸Bø¿ØÙ+¸Jø¬ØÙ+¸Jø¬ØÙ+¸Jø¬ØÙ+¸Jø¬ØÙ+¸Jø¬ØÙ+¸Jø¬ØÙ+¸Jø¬ØÙ+¸Jø¬oÙ¸Fø¡oÙ¸Fø¡oÙ¸Fø¡oÙ¸Fø¡oÙ¸Fø¡oÙ¸Fø¡oÙ¸Fø¡oÙ¸Fø¡ÔÙ;¸Nø√ÔÙ;¸Nø√ÔÙ;¸Nø√ÔÙ;¸Nø√ÔÙ;¸Nø√ÔÙ;¸Nø√ÔÙ;¸Nø√ÔÙ;¸Nø√Ù¸A¿Ù¸A¿Ù¸A¿Ù¸A¿Ù¸A¿Ù¸A¿Ù¸A¿Ù¸AˇiCú6v∂›ÎÍü«1‘q%VŒf®Ø[s∑›·~ ûjü‡
 endstream
 endobj
-102 0 obj
+108 0 obj
 <<
 /BaseFont /AAAAAA+Georgia
 /FirstChar 0
-/FontDescriptor 103 0 R
+/FontDescriptor 109 0 R
 /LastChar 127
 /Name /F3+0
 /Subtype /TrueType
-/ToUnicode 105 0 R
+/ToUnicode 111 0 R
 /Type /Font
 /Widths [ 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 241.2109 331.0547 411.6211 643.0664 609.8633 817.3828 710.4492 215.332 375 375 472.168 643.0664 269.5312 374.0234 269.5312 468.75 613.7695 429.6875 558.5938 551.7578 564.9414 528.3203 565.918 502.4414 596.1914 565.918 312.5 312.5 643.0664 643.0664 643.0664 478.5156 928.7109 670.8984 653.8086 642.0898 749.0234 653.3203 599.1211 725.0977 814.9414 389.6484 517.5781 694.3359 603.5156 927.2461 767.0898 744.1406 609.8633 744.1406 701.6602 561.0352 618.6523 756.3477 666.5039 975.5859 710.4492 615.2344 601.5625 375 468.75 375 643.0664 643.0664 500 503.9062 560.0586 454.1016 574.2188 483.3984 325.1953 509.2773 582.0312 292.9688 291.9922 535.6445 286.1328 880.8594 590.8203 539.0625 571.2891 559.5703 409.668 432.1289 345.2148 575.1953 496.582 737.3047 504.8828 492.1875 443.8477 430.1758 375 430.1758 643.0664 1000 ]
 >>
 endobj
-103 0 obj
+109 0 obj
 <<
 /Ascent 756.3477
 /CapHeight 692.8711
 /Descent -216.7969
 /Flags 4
 /FontBBox [ -173.3398 -303.2227 1166.504 949.707 ]
-/FontFile2 104 0 R
+/FontFile2 110 0 R
 /FontName /AAAAAA+Georgia
 /ItalicAngle 0
 /MissingWidth 1000
@@ -11656,7 +11716,7 @@ endobj
 /Type /FontDescriptor
 >>
 endobj
-104 0 obj
+110 0 obj
 <<
 /Filter [ /FlateDecode ]
 /Length1 43696
@@ -11768,7 +11828,7 @@ Q:'Ø◊Èn”i^»vû[=Eà\{äp–¸-Œ#N y´Õç4õ!¨π^«pùP†°Uí"R@ìÉµTƒËPîäb„yXMÖÊúºßHk(
 åéí¸¿¯(yKÁC˘ß®ÜSp’Ü˘Nˇ-CË
 endstream
 endobj
-105 0 obj
+111 0 obj
 <<
 /Filter [ /FlateDecode ]
 /Length 667
@@ -11777,27 +11837,27 @@ stream
 xúm’Àn⁄PÖ·9O·a´»aﬂZ	!•ISe–ãöæ 1äT2dê∑Ô^,îúVµ˚∑ém}≥=ΩπøΩ∂ßn˙}‹˜ı‘≠∑√j¨«˝”ÿ◊Ó±n∂√§Ã∫’∂?]ÓŒˇ˝nyòLÛÂáÁ„©ÓÓáı~2üw”yx<çœ›õÎÛıÓs›èõÌÚÌd˙m\’q;l˛sÙt8¸Æª:ú∫´…b—≠Í:?˛ey¯∫‹’n˙˜ÛØß?üµõùÔq˝~Uèáe_«Â∞©ì˘’’¢õ«›bRá’?geˆûÔ<Æ˚_ÀÒÚÏU^ãÏ“Ù¨iiZõ∂¶ΩÈh˙}”öæn˙c”7Mﬂ6˝©Èª◊.çø4˛“¯K„/çø4˛“¯K„/çø4˛“¯K„/çø4˛“¯K„ü—?;7˝9≤ÈœëMél˙sd”ü#õ˛ŸÙÁ»¶?G6˝9≤ÈœëMél˙sd”ü#õ˛ŸÙÁòÃÖ~Å_Ë¯Ö~Å_Ë¯Ö~Å_Ë¯Ö~Å_Ë¯Ö~Å_Ë¯Ö~Å_Ë¯Ö~Å_Ë¯Ö~Å_Ë¯ï~Ö_ÈW¯ï~Ö_ÈW¯ï~Ö_ÈW¯ï~Ö_ÈW¯ï~Ö_ÈW¯ï~Ö_ÈW¯ï~Ö_ÈW¯ï~Ö_ÈW¯ç~ÉﬂË7¯ç~ÉﬂË7¯ç~ÉﬂË7¯ç~ÉﬂË7¯ç~ÉﬂË7¯ç~ÉﬂË7¯ç~ÉﬂË7¯ç~ÉﬂË7¯ù~áﬂÈw¯ù~áﬂÈw¯ù~áﬂÈw¯ù~áﬂÈw¯ù~áﬂÈw¯ù~áﬂÈw¯ù~áﬂÈw¯ù~áﬂÈw¯É˛Ä?Ë¯É˛Ä?Ë¯É˛Ä?Ë¯É˛Ä?Ë¯É˛Ä?Ë¯É˛Ä?Ë¯É˛Ä?Ë¯É˛Ä?ËølàÀ&¿Æ¿z{Y@˝”8Ên:Ô¿Û‚¡ ŸıeMˆºÖﬂ?©õ]
 endstream
 endobj
-106 0 obj
+112 0 obj
 <<
 /BaseFont /AAAAAA+SegoeUI
 /FirstChar 0
-/FontDescriptor 107 0 R
+/FontDescriptor 113 0 R
 /LastChar 127
 /Name /F4+0
 /Subtype /TrueType
-/ToUnicode 109 0 R
+/ToUnicode 115 0 R
 /Type /Font
 /Widths [ 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 645.5078 273.9258 284.1797 392.0898 590.8203 539.0625 818.3594 800.293 229.9805 301.7578 301.7578 416.9922 684.082 216.7969 399.9023 216.7969 389.6484 539.0625 539.0625 539.0625 539.0625 539.0625 539.0625 539.0625 539.0625 539.0625 539.0625 216.7969 216.7969 684.082 684.082 684.082 448.2422 955.0781 645.0195 573.2422 619.1406 701.1719 505.8594 488.2812 686.0352 709.9609 266.1133 356.9336 580.0781 470.7031 897.9492 748.0469 753.9062 560.0586 753.9062 598.1445 531.25 523.9258 687.0117 621.0938 934.082 589.8438 552.7344 570.3125 301.7578 378.9062 301.7578 684.082 415.0391 268.0664 508.7891 587.8906 461.9141 588.8672 522.9492 312.9883 588.8672 565.918 242.1875 242.1875 497.0703 242.1875 861.3281 565.918 585.9375 587.8906 588.8672 347.6562 424.3164 338.8672 565.918 479.0039 722.6562 458.9844 483.8867 452.1484 301.7578 239.2578 301.7578 684.082 645.5078 ]
 >>
 endobj
-107 0 obj
+113 0 obj
 <<
 /Ascent 728.0273
 /CapHeight 700.1953
 /Descent -210.4492
 /Flags 4
 /FontBBox [ -572.7539 -411.1328 1999.023 1298.34 ]
-/FontFile2 108 0 R
+/FontFile2 114 0 R
 /FontName /AAAAAA+SegoeUI
 /ItalicAngle 0
 /MissingWidth 645.5078
@@ -11805,7 +11865,7 @@ endobj
 /Type /FontDescriptor
 >>
 endobj
-108 0 obj
+114 0 obj
 <<
 /Filter [ /FlateDecode ]
 /Length1 36660
@@ -11870,7 +11930,7 @@ $f Ω$•å∆àïñ–Rb%&ZFÆÅ´Æﬂ¿%@I	îîêIpÒƒN¬{“>æ3kHê©	ﬁ◊Sº/Qº?áÍ°w§◊¿U◊≥p˝Æo‡í
 
 endstream
 endobj
-109 0 obj
+115 0 obj
 <<
 /Filter [ /FlateDecode ]
 /Length 667
@@ -11880,97 +11940,2714 @@ xúm’MkQ∆ÒΩübñ-]Ëıºµ Bö4êE_®Ì0zµBe4ã|˚û«Gí€“=ˇ·Œø›ﬂ>‹=Ùªs7˛6VãzÓ6ª~=‘”·iX
 ö÷
 endstream
 endobj
-110 0 obj
+116 0 obj
+<<
+/Contents 117 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Resources <<
+/Font 118 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 36 0 R
+>>
+endobj
+117 0 obj
+<<
+/Length 5401
+>>
+stream
+1 0 0 1 0 0 cm
+BT
+/F1 12 Tf
+14.4 TL
+ET
+0.972549 0.964706 0.937255 rg
+n
+0 0 595.2756 841.8898 re
+f*
+0.886275 0.921569 0.886275 rg
+n
+0 697.8898 595.2756 144 re
+f*
+0.121569 0.286275 0.239216 rg
+BT
+/F2 10 Tf
+12 TL
+ET
+BT
+1 0 0 1 42 803.8898 Tm
+(SAUDAMART \057 FIRST LIVE RELEASE) Tj
+T*
+ET
+0.12549 0.227451 0.203922 rg
+BT
+/F3 29 Tf
+34.8 TL
+ET
+BT
+1 0 0 1 42 763.8898 Tm
+(What must work on launch day) Tj
+T*
+ET
+q
+1 0 0 1 42 717.8898 cm
+q
+0.27451 0.388235 0.352941 rg
+BT
+1 0 0 1 0 19 Tm
+/F1 11 Tf
+15 TL
+(Open one service zone with real products\054 fulfillment and support\056 Use these gates before enabling real) Tj
+T*
+(orders\056) Tj
+T*
+ET
+Q
+Q
+0.733333 0.811765 0.764706 RG
+n
+42 42 m
+553.2756 42 l
+S
+BT
+/F2 9 Tf
+10.8 TL
+ET
+0.27451 0.388235 0.352941 rg
+BT
+1 0 0 1 42 26 Tm
+(SaudaMart  \057  Practical launch plan) Tj
+T*
+ET
+BT
+1 0 0 1 525.7536 26 Tm
+(24 \057 31) Tj
+T*
+ET
+q
+1 0 0 1 42 322.6898 cm
+q
+0.121569 0.286275 0.239216 rg
+n
+0 350.2 511.2756 -29 re
+f*
+0.886275 0.921569 0.886275 rg
+n
+0 321.2 511.2756 -69.6 re
+f*
+0.980392 0.972549 0.941176 rg
+n
+0 251.6 511.2756 -69.6 re
+f*
+0.886275 0.921569 0.886275 rg
+n
+0 182 511.2756 -56.2 re
+f*
+0.980392 0.972549 0.941176 rg
+n
+0 125.8 511.2756 -69.6 re
+f*
+0.886275 0.921569 0.886275 rg
+n
+0 56.2 511.2756 -56.2 re
+f*
+0 0 0 rg
+BT
+/F1 10 Tf
+12 TL
+ET
+q
+1 0 0 1 8 329.2 cm
+q
+0.972549 0.964706 0.937255 rg
+BT
+1 0 0 1 0 3 Tm
+/F2 10 Tf
+13 TL
+(Gate) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 112 329.2 cm
+q
+0.972549 0.964706 0.937255 rg
+BT
+1 0 0 1 0 3 Tm
+/F2 10 Tf
+13 TL
+(What ships) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 313 329.2 cm
+q
+0.972549 0.964706 0.937255 rg
+BT
+1 0 0 1 0 3 Tm
+/F2 10 Tf
+13 TL
+(What we verify) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 8 299.8 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 3.4 Tm
+/F2 10 Tf
+13.4 TL
+(L\05501 \057 Buyers) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 112 273 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 30.2 Tm
+/F1 10 Tf
+13.4 TL
+(Retail and public bulk checkout\056 Verified) Tj
+T*
+(trade buyers may see eligible trade offers) Tj
+T*
+(and draft an order\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 313 259.6 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 43.6 Tm
+/F1 10 Tf
+13.4 TL
+(Each of the three paths shows the correct) Tj
+T*
+(minimum\054 fee\054 delivered total and) Tj
+T*
+(availability\056 Test with three distinct) Tj
+T*
+(sessions\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 8 230.2 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 3.4 Tm
+/F2 10 Tf
+13.4 TL
+(L\05502 \057 Sellers) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 112 190 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 43.6 Tm
+/F1 10 Tf
+13.4 TL
+(Verified sellers can publish\054 pause and) Tj
+T*
+(replenish listings\056 One seller per) Tj
+T*
+(checkout\056 Start with pickup or seller) Tj
+T*
+(delivery\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 313 190 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 43.6 Tm
+/F1 10 Tf
+13.4 TL
+(Two orders competing for the final pack) Tj
+T*
+(result in one reservation\056 Released) Tj
+T*
+(reservations become available exactly) Tj
+T*
+(once\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 8 160.6 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 3.4 Tm
+/F2 10 Tf
+13.4 TL
+(L\05503 \057 Operations) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 112 133.8 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 30.2 Tm
+/F1 10 Tf
+13.4 TL
+(In\055app order status\054 a real settlement) Tj
+T*
+(path\054 and an order\055linked support queue) Tj
+T*
+(for returns and shortages\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 313 133.8 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 30.2 Tm
+/F1 10 Tf
+13.4 TL
+(Fulfill a controlled real order\056 Record the) Tj
+T*
+(payment outcome\054 reconcile it and trace a) Tj
+T*
+(discrepancy from receipt to resolution\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 8 104.4 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 3.4 Tm
+/F2 10 Tf
+13.4 TL
+(L\05504 \057 AI) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 112 77.6 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 30.2 Tm
+/F1 10 Tf
+13.4 TL
+(A restock agent compares current eligible) Tj
+T*
+(offers\054 cites approved terms and saves a) Tj
+T*
+(draft for human approval\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 313 64.2 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 43.6 Tm
+/F1 10 Tf
+13.4 TL
+(A test includes a stale promotion\054 wrong) Tj
+T*
+(pack and unauthorized document\056 The) Tj
+T*
+(manual purchase path still works during an) Tj
+T*
+(AI outage\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 8 34.8 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 3.4 Tm
+/F2 10 Tf
+13.4 TL
+(L\05505 \057 Release) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 112 8 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 30.2 Tm
+/F1 10 Tf
+13.4 TL
+(Private business workspaces\054 accessible) Tj
+T*
+(core flows\054 a public web URL and an) Tj
+T*
+(owner for operations\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 313 8 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 30.2 Tm
+/F1 10 Tf
+13.4 TL
+(Run tenant isolation checks and a restore) Tj
+T*
+(rehearsal\056 Verify a staffed support contact) Tj
+T*
+(and the ability to pause new orders\056) Tj
+T*
+ET
+Q
+Q
+q
+Q
+Q
+Q
+0.952941 0.909804 0.811765 rg
+n
+50 242.4898 m
+545.2756 242.4898 l
+549.698 242.4898 553.2756 246.0674 553.2756 250.4898 c
+553.2756 298.6898 l
+553.2756 303.1122 549.698 306.6898 545.2756 306.6898 c
+50 306.6898 l
+45.5776 306.6898 42 303.1122 42 298.6898 c
+42 250.4898 l
+42 246.0674 45.5776 242.4898 50 242.4898 c
+h
+f*
+q
+1 0 0 1 54 254.4898 cm
+q
+BT
+1 0 0 1 0 30.2 Tm
+13.4 TL
+/F2 10 Tf
+0.12549 0.227451 0.203922 rg
+(Release authority) Tj
+/F1 10 Tf
+T*
+(The launch owner signs off with engineering and seller operations\056 Pause new orders for a failed gate\056 Keep) Tj
+T*
+(existing order status and support reachable\056) Tj
+T*
+ET
+Q
+Q
+
+endstream
+endobj
+118 0 obj
+<<
+/F1 119 0 R
+/F2 120 0 R
+/F3 121 0 R
+>>
+endobj
+119 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+120 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+121 0 obj
+<<
+/BaseFont /Times-Roman
+/Encoding /WinAnsiEncoding
+/Name /F3
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+122 0 obj
+<<
+/Contents 123 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Resources <<
+/Font 118 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 36 0 R
+>>
+endobj
+123 0 obj
+<<
+/Length 4679
+>>
+stream
+1 0 0 1 0 0 cm
+BT
+/F1 12 Tf
+14.4 TL
+ET
+0.972549 0.964706 0.937255 rg
+n
+0 0 595.2756 841.8898 re
+f*
+0.886275 0.921569 0.886275 rg
+n
+0 697.8898 595.2756 144 re
+f*
+0.121569 0.286275 0.239216 rg
+BT
+/F2 10 Tf
+12 TL
+ET
+BT
+1 0 0 1 42 803.8898 Tm
+(SAUDAMART \057 SHOPKEEPER WORKFLOW) Tj
+T*
+ET
+0.12549 0.227451 0.203922 rg
+BT
+/F3 29 Tf
+34.8 TL
+ET
+BT
+1 0 0 1 42 763.8898 Tm
+(A receipt that explains the deal) Tj
+T*
+ET
+q
+1 0 0 1 42 732.8898 cm
+q
+0.27451 0.388235 0.352941 rg
+BT
+1 0 0 1 0 4 Tm
+/F1 11 Tf
+15 TL
+(Connect the terms the shopkeeper approved to what actually arrived and what the shop paid\056) Tj
+T*
+ET
+Q
+Q
+0.733333 0.811765 0.764706 RG
+n
+42 42 m
+553.2756 42 l
+S
+BT
+/F2 9 Tf
+10.8 TL
+ET
+0.27451 0.388235 0.352941 rg
+BT
+1 0 0 1 42 26 Tm
+(SaudaMart  \057  Practical launch plan) Tj
+T*
+ET
+BT
+1 0 0 1 525.7536 26 Tm
+(25 \057 31) Tj
+T*
+ET
+BT
+/F2 13 Tf
+15.6 TL
+ET
+0.121569 0.286275 0.239216 rg
+BT
+1 0 0 1 42 662.8898 Tm
+(Before approval) Tj
+T*
+ET
+q
+1 0 0 1 42 606.8898 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 34 Tm
+/F1 11 Tf
+15 TL
+(Show three separate measures for every usable offer\072 cash due today\054 quoted cost per pack\054 and packs) Tj
+T*
+(arriving by the required date\056 The buyer selects an objective\056 An offer with an unknown mandatory fee) Tj
+T*
+(appears as incomplete and stays out of the cheapest\055offer ranking\056) Tj
+T*
+ET
+Q
+Q
+BT
+/F2 13 Tf
+15.6 TL
+ET
+0.121569 0.286275 0.239216 rg
+BT
+1 0 0 1 42 584.8898 Tm
+(After delivery) Tj
+T*
+ET
+q
+1 0 0 1 42 528.8898 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 34 Tm
+/F1 11 Tf
+15 TL
+(Compare promised\054 dispatched and accepted quantities\056 Link discrepancies to the specific order line\056) Tj
+T*
+(Carry over the selected quote version\054 evidence\054 fees and bonus units\056 Compute settled cost per) Tj
+T*
+(accepted unit once adjustments and credits are recorded\056 Pending credits keep the result provisional\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 42 359.4898 cm
+q
+0.121569 0.286275 0.239216 rg
+n
+0 157.4 511.2756 -29 re
+f*
+0.886275 0.921569 0.886275 rg
+n
+0 128.4 511.2756 -29.4 re
+f*
+0.980392 0.972549 0.941176 rg
+n
+0 99 511.2756 -42.8 re
+f*
+0.886275 0.921569 0.886275 rg
+n
+0 56.2 511.2756 -56.2 re
+f*
+0 0 0 rg
+BT
+/F1 10 Tf
+12 TL
+ET
+q
+1 0 0 1 8 136.4 cm
+q
+0.972549 0.964706 0.937255 rg
+BT
+1 0 0 1 0 3 Tm
+/F2 10 Tf
+13 TL
+(Tea order example) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 137 136.4 cm
+q
+0.972549 0.964706 0.937255 rg
+BT
+1 0 0 1 0 3 Tm
+/F2 10 Tf
+13 TL
+(Calculation) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 318 136.4 cm
+q
+0.972549 0.964706 0.937255 rg
+BT
+1 0 0 1 0 3 Tm
+/F2 10 Tf
+13 TL
+(What the buyer sees) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 8 107 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 3.4 Tm
+/F2 10 Tf
+13.4 TL
+(Quoted terms) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 137 107 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 3.4 Tm
+/F1 10 Tf
+13.4 TL
+(110 packs for Rs 26\054100 delivered\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 318 107 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 3.4 Tm
+/F1 10 Tf
+13.4 TL
+(Rs 237\05627 per pack quoted\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 8 77.6 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 3.4 Tm
+/F2 10 Tf
+13.4 TL
+(Receipt) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 137 64.2 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 16.8 Tm
+/F1 10 Tf
+13.4 TL
+(108 packs accepted\056 Two shortage) Tj
+T*
+(units\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 318 64.2 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 16.8 Tm
+/F1 10 Tf
+13.4 TL
+(108 enter stock\056 The shortage opens a) Tj
+T*
+(case\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 8 34.8 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 3.4 Tm
+/F2 10 Tf
+13.4 TL
+(Settlement) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 137 8 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 30.2 Tm
+/F1 10 Tf
+13.4 TL
+(Rs 26\054100 less a confirmed Rs 400) Tj
+T*
+(credit\054 divided by 108 accepted) Tj
+T*
+(packs\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 318 21.4 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 16.8 Tm
+/F1 10 Tf
+13.4 TL
+(Rs 237\05696 per accepted pack\056 Rs 0\05669) Tj
+T*
+(above quote per pack\056) Tj
+T*
+ET
+Q
+Q
+q
+Q
+Q
+Q
+0.952941 0.909804 0.811765 rg
+n
+50 265.8898 m
+545.2756 265.8898 l
+549.698 265.8898 553.2756 269.4674 553.2756 273.8898 c
+553.2756 335.4898 l
+553.2756 339.9122 549.698 343.4898 545.2756 343.4898 c
+50 343.4898 l
+45.5776 343.4898 42 339.9122 42 335.4898 c
+42 273.8898 l
+42 269.4674 45.5776 265.8898 50 265.8898 c
+h
+f*
+q
+1 0 0 1 54 277.8898 cm
+q
+BT
+1 0 0 1 0 43.6 Tm
+13.4 TL
+/F2 10 Tf
+0.12549 0.227451 0.203922 rg
+(A fair comparison) Tj
+/F1 10 Tf
+T*
+(Show alternative supplier quotes as estimates with their dates\056 Only label a difference as observed savings) Tj
+T*
+-0.080275 Tw
+(when both costs come from comparable actual purchases\056 For zero accepted units\054 show the amount paid and) Tj
+T*
+0 Tw
+(the claim status without calculating a unit cost\056) Tj
+T*
+ET
+Q
+Q
+
+endstream
+endobj
+124 0 obj
+<<
+/Contents 125 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Resources <<
+/Font 118 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 36 0 R
+>>
+endobj
+125 0 obj
+<<
+/Length 6151
+>>
+stream
+1 0 0 1 0 0 cm
+BT
+/F1 12 Tf
+14.4 TL
+ET
+0.972549 0.964706 0.937255 rg
+n
+0 0 595.2756 841.8898 re
+f*
+0.886275 0.921569 0.886275 rg
+n
+0 697.8898 595.2756 144 re
+f*
+0.121569 0.286275 0.239216 rg
+BT
+/F2 10 Tf
+12 TL
+ET
+BT
+1 0 0 1 42 803.8898 Tm
+(SAUDAMART \057 PRIORITIZED FEATURE BACKLOG) Tj
+T*
+ET
+0.12549 0.227451 0.203922 rg
+BT
+/F3 29 Tf
+34.8 TL
+ET
+BT
+1 0 0 1 42 763.8898 Tm
+(Useful features after checkout) Tj
+T*
+ET
+q
+1 0 0 1 42 732.8898 cm
+q
+0.27451 0.388235 0.352941 rg
+BT
+1 0 0 1 0 4 Tm
+/F1 11 Tf
+15 TL
+(Add convenience once the launch gates pass\056 Each item has a clear test and a rollout condition\056) Tj
+T*
+ET
+Q
+Q
+0.733333 0.811765 0.764706 RG
+n
+42 42 m
+553.2756 42 l
+S
+BT
+/F2 9 Tf
+10.8 TL
+ET
+0.27451 0.388235 0.352941 rg
+BT
+1 0 0 1 42 26 Tm
+(SaudaMart  \057  Practical launch plan) Tj
+T*
+ET
+BT
+1 0 0 1 525.7536 26 Tm
+(26 \057 31) Tj
+T*
+ET
+q
+1 0 0 1 42 253.0898 cm
+q
+0.121569 0.286275 0.239216 rg
+n
+0 419.8 511.2756 -29 re
+f*
+0.886275 0.921569 0.886275 rg
+n
+0 390.8 511.2756 -69.6 re
+f*
+0.980392 0.972549 0.941176 rg
+n
+0 321.2 511.2756 -69.6 re
+f*
+0.886275 0.921569 0.886275 rg
+n
+0 251.6 511.2756 -69.6 re
+f*
+0.980392 0.972549 0.941176 rg
+n
+0 182 511.2756 -56.2 re
+f*
+0.886275 0.921569 0.886275 rg
+n
+0 125.8 511.2756 -69.6 re
+f*
+0.980392 0.972549 0.941176 rg
+n
+0 56.2 511.2756 -56.2 re
+f*
+0 0 0 rg
+BT
+/F1 10 Tf
+12 TL
+ET
+q
+1 0 0 1 8 398.8 cm
+q
+0.972549 0.964706 0.937255 rg
+BT
+1 0 0 1 0 3 Tm
+/F2 10 Tf
+13 TL
+(Feature \057 stage) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 120 398.8 cm
+q
+0.972549 0.964706 0.937255 rg
+BT
+1 0 0 1 0 3 Tm
+/F2 10 Tf
+13 TL
+(What it does) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 322 398.8 cm
+q
+0.972549 0.964706 0.937255 rg
+BT
+1 0 0 1 0 3 Tm
+/F2 10 Tf
+13 TL
+(What proves it works) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 8 356 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 16.8 Tm
+/F2 10 Tf
+13.4 TL
+(Catalog upload \057) Tj
+T*
+(pilot) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 120 342.6 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 30.2 Tm
+/F1 10 Tf
+13.4 TL
+(Seller uploads CSV with SKU\054 pack and) Tj
+T*
+(quantity\056 Preview changes and flag) Tj
+T*
+(duplicates before publishing\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 322 329.2 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 43.6 Tm
+/F1 10 Tf
+13.4 TL
+(Importing the same file twice creates) Tj
+T*
+(zero duplicate listings\056 Invalid lines show) Tj
+T*
+(row\055level messages and stay) Tj
+T*
+(unpublished\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 8 299.8 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 3.4 Tm
+/F2 10 Tf
+13.4 TL
+(Reorder list \057 pilot) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 120 259.6 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 43.6 Tm
+/F1 10 Tf
+13.4 TL
+(A customer saves frequent items or) Tj
+T*
+(opens a past order as a fresh cart\056) Tj
+T*
+(Suggest a comparable option for) Tj
+T*
+(unavailable items\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 322 259.6 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 43.6 Tm
+/F1 10 Tf
+13.4 TL
+(Price changes are visible\056 Switching) Tj
+T*
+(brand\054 size or seller takes explicit) Tj
+T*
+(confirmation\056 Nothing is ordered from a) Tj
+T*
+(reminder\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 8 216.8 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 16.8 Tm
+/F2 10 Tf
+13.4 TL
+(Scan to receive \057) Tj
+T*
+(pilot) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 120 203.4 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 30.2 Tm
+/F1 10 Tf
+13.4 TL
+(Use a barcode or search to find a SKU) Tj
+T*
+(while counting delivered packs\056 Keep) Tj
+T*
+(manual lookup available\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 322 190 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 43.6 Tm
+/F1 10 Tf
+13.4 TL
+(An unmatched barcode prompts review\056) Tj
+T*
+(Repeated scans increase the visible) Tj
+T*
+(count only\056 A confirmed receipt posts) Tj
+T*
+(stock once\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 8 147.2 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 16.8 Tm
+/F2 10 Tf
+13.4 TL
+(Price and stock) Tj
+T*
+(alerts \057 pilot) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 120 133.8 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 30.2 Tm
+/F1 10 Tf
+13.4 TL
+(Customers choose item and channel\056) Tj
+T*
+(Alert on a price cap or return to stock\054) Tj
+T*
+(with a quiet period\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 322 133.8 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 30.2 Tm
+/F1 10 Tf
+13.4 TL
+(An opt\055out stops queued sends\056 Old) Tj
+T*
+(offers cannot trigger alerts\056 A tap loads) Tj
+T*
+(the current listing\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 8 91 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 16.8 Tm
+/F2 10 Tf
+13.4 TL
+(Supplier quote) Tj
+T*
+(requests \057 growth) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 120 64.2 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 43.6 Tm
+/F1 10 Tf
+13.4 TL
+(A shop requests an exact SKU\054 units\054) Tj
+T*
+(deadline and zone from participating) Tj
+T*
+(sellers\056 Replies are private to the) Tj
+T*
+(requesting shop\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 322 64.2 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 43.6 Tm
+/F1 10 Tf
+13.4 TL
+(Competitors cannot read bids\056 Quote) Tj
+T*
+(expiry is enforced\056 The buyer can still) Tj
+T*
+(compare delivered totals against live) Tj
+T*
+(listings\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 8 21.4 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 16.8 Tm
+/F2 10 Tf
+13.4 TL
+(English and Urdu \057) Tj
+T*
+(pilot) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 120 8 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 30.2 Tm
+/F1 10 Tf
+13.4 TL
+(Test Urdu and Roman Urdu search) Tj
+T*
+(aliases on popular items\056 Add Urdu) Tj
+T*
+(interface labels after use testing\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 322 8 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 30.2 Tm
+/F1 10 Tf
+13.4 TL
+(Users still see the exact brand and pack) Tj
+T*
+(size\056 A translation or alias cannot merge) Tj
+T*
+(two variants\056) Tj
+T*
+ET
+Q
+Q
+q
+Q
+Q
+Q
+0.952941 0.909804 0.811765 rg
+n
+50 172.8898 m
+545.2756 172.8898 l
+549.698 172.8898 553.2756 176.4674 553.2756 180.8898 c
+553.2756 229.0898 l
+553.2756 233.5122 549.698 237.0898 545.2756 237.0898 c
+50 237.0898 l
+45.5776 237.0898 42 233.5122 42 229.0898 c
+42 180.8898 l
+42 176.4674 45.5776 172.8898 50 172.8898 c
+h
+f*
+q
+1 0 0 1 54 184.8898 cm
+q
+BT
+1 0 0 1 0 30.2 Tm
+13.4 TL
+/F2 10 Tf
+0.12549 0.227451 0.203922 rg
+(How to promote a feature) Tj
+/F1 10 Tf
+T*
+(Start with the customer or seller task it solves\056 Ship to a small group\054 measure completion and support load\054) Tj
+T*
+(then expand if it improves the workflow\056) Tj
+T*
+ET
+Q
+Q
+
+endstream
+endobj
+126 0 obj
+<<
+/Contents 127 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Resources <<
+/Font 118 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 36 0 R
+>>
+endobj
+127 0 obj
+<<
+/Length 4870
+>>
+stream
+1 0 0 1 0 0 cm
+BT
+/F1 12 Tf
+14.4 TL
+ET
+0.972549 0.964706 0.937255 rg
+n
+0 0 595.2756 841.8898 re
+f*
+0.886275 0.921569 0.886275 rg
+n
+0 697.8898 595.2756 144 re
+f*
+0.121569 0.286275 0.239216 rg
+BT
+/F2 10 Tf
+12 TL
+ET
+BT
+1 0 0 1 42 803.8898 Tm
+(SAUDAMART \057 PRO MEMBERSHIP PILOT) Tj
+T*
+ET
+0.12549 0.227451 0.203922 rg
+BT
+/F3 29 Tf
+34.8 TL
+ET
+BT
+1 0 0 1 42 763.8898 Tm
+(Would a shop pay for Pro\077) Tj
+T*
+ET
+q
+1 0 0 1 42 717.8898 cm
+q
+0.27451 0.388235 0.352941 rg
+BT
+1 0 0 1 0 19 Tm
+/F1 11 Tf
+15 TL
+(Test the subscription with shops already spending time every week coordinating purchases across) Tj
+T*
+(branches\056) Tj
+T*
+ET
+Q
+Q
+0.733333 0.811765 0.764706 RG
+n
+42 42 m
+553.2756 42 l
+S
+BT
+/F2 9 Tf
+10.8 TL
+ET
+0.27451 0.388235 0.352941 rg
+BT
+1 0 0 1 42 26 Tm
+(SaudaMart  \057  Practical launch plan) Tj
+T*
+ET
+BT
+1 0 0 1 525.7536 26 Tm
+(27 \057 31) Tj
+T*
+ET
+BT
+/F2 13 Tf
+15.6 TL
+ET
+0.121569 0.286275 0.239216 rg
+BT
+1 0 0 1 42 662.8898 Tm
+(Give the owner one review queue) Tj
+T*
+ET
+q
+1 0 0 1 42 606.8898 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 34 Tm
+/F1 11 Tf
+15 TL
+(Store per\055branch stock targets\054 a preferred supplier\054 a delivery window and an approval limit\056 Run weekly) Tj
+T*
+(or on demand\056 Combine shortages in the inbox while generating separate branch\055level quotes and) Tj
+T*
+(receipts\056 Show why each draft was created and let the owner skip\054 edit or approve it\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 42 397.2898 cm
+q
+0.121569 0.286275 0.239216 rg
+n
+0 197.6 511.2756 -29 re
+f*
+0.886275 0.921569 0.886275 rg
+n
+0 168.6 511.2756 -56.2 re
+f*
+0.980392 0.972549 0.941176 rg
+n
+0 112.4 511.2756 -56.2 re
+f*
+0.886275 0.921569 0.886275 rg
+n
+0 56.2 511.2756 -56.2 re
+f*
+0 0 0 rg
+BT
+/F1 10 Tf
+12 TL
+ET
+q
+1 0 0 1 8 176.6 cm
+q
+0.972549 0.964706 0.937255 rg
+BT
+1 0 0 1 0 3 Tm
+/F2 10 Tf
+13 TL
+(Measure) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 122 176.6 cm
+q
+0.972549 0.964706 0.937255 rg
+BT
+1 0 0 1 0 3 Tm
+/F2 10 Tf
+13 TL
+(How to collect it) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 317 176.6 cm
+q
+0.972549 0.964706 0.937255 rg
+BT
+1 0 0 1 0 3 Tm
+/F2 10 Tf
+13 TL
+(Decision rule) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 8 147.2 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 3.4 Tm
+/F2 10 Tf
+13.4 TL
+(Preparation time) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 122 133.8 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 16.8 Tm
+/F1 10 Tf
+13.4 TL
+(Record staff time for the same weekly) Tj
+T*
+(scope before and during Pro\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 317 120.4 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 30.2 Tm
+/F1 10 Tf
+13.4 TL
+(A shop should see a reliable time saving) Tj
+T*
+(across multiple runs\054 including review) Tj
+T*
+(time\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 8 91 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 3.4 Tm
+/F2 10 Tf
+13.4 TL
+(Stock\055outs and cost) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 122 64.2 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 30.2 Tm
+/F1 10 Tf
+13.4 TL
+(Track stock\055out days and delivered cost) Tj
+T*
+(per accepted unit for the same SKUs) Tj
+T*
+(and locations\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 317 64.2 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 30.2 Tm
+/F1 10 Tf
+13.4 TL
+(Review stock\055outs alongside overstock) Tj
+T*
+(and tied\055up cash\056 Account for changes in) Tj
+T*
+(pack size\054 quantity and delivery\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 8 21.4 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 16.8 Tm
+/F2 10 Tf
+13.4 TL
+(Repeat use and) Tj
+T*
+(payment) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 122 8 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 30.2 Tm
+/F1 10 Tf
+13.4 TL
+(Offer a time\055bounded pilot with clear) Tj
+T*
+(pricing and ask which teams would pay) Tj
+T*
+(to keep access\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 317 8 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 30.2 Tm
+/F1 10 Tf
+13.4 TL
+(Compare actual use and willingness to) Tj
+T*
+(pay with operating cost before enabling) Tj
+T*
+(billing\056) Tj
+T*
+ET
+Q
+Q
+q
+Q
+Q
+Q
+0.952941 0.909804 0.811765 rg
+n
+50 303.6898 m
+545.2756 303.6898 l
+549.698 303.6898 553.2756 307.2674 553.2756 311.6898 c
+553.2756 373.2898 l
+553.2756 377.7122 549.698 381.2898 545.2756 381.2898 c
+50 381.2898 l
+45.5776 381.2898 42 377.7122 42 373.2898 c
+42 311.6898 l
+42 307.2674 45.5776 303.6898 50 303.6898 c
+h
+f*
+q
+1 0 0 1 54 315.6898 cm
+q
+BT
+1 0 0 1 0 43.6 Tm
+13.4 TL
+/F2 10 Tf
+0.12549 0.227451 0.203922 rg
+(Illustrative break\055even) Tj
+/F1 10 Tf
+T*
+(At Rs 3\054000\057month and Rs 800 per hour of purchasing time\054 a shop needs 3 hours 45 minutes of monthly) Tj
+T*
+(savings to break even on time alone\056 Four one\055hour savings equal Rs 3\054200\056 Pricing and savings here are) Tj
+T*
+(examples for the pilot\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 42 246.6898 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 34 Tm
+/F1 11 Tf
+15 TL
+(Core ordering\054 basic inventory\054 receiving records and support stay available on the standard tier\056 On) Tj
+T*
+(downgrade\054 orders and stock history remain visible to permitted staff\056 Stop future scheduled drafts and) Tj
+T*
+(show what needs manual review\056) Tj
+T*
+ET
+Q
+Q
+
+endstream
+endobj
+128 0 obj
+<<
+/Contents 129 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Resources <<
+/Font 118 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 36 0 R
+>>
+endobj
+129 0 obj
+<<
+/Length 5349
+>>
+stream
+1 0 0 1 0 0 cm
+BT
+/F1 12 Tf
+14.4 TL
+ET
+0.972549 0.964706 0.937255 rg
+n
+0 0 595.2756 841.8898 re
+f*
+0.886275 0.921569 0.886275 rg
+n
+0 697.8898 595.2756 144 re
+f*
+0.121569 0.286275 0.239216 rg
+BT
+/F2 10 Tf
+12 TL
+ET
+BT
+1 0 0 1 42 803.8898 Tm
+(SAUDAMART \057 OPERATIONS AND RECOVERY) Tj
+T*
+ET
+0.12549 0.227451 0.203922 rg
+BT
+/F3 29 Tf
+34.8 TL
+ET
+BT
+1 0 0 1 42 763.8898 Tm
+(Keep real orders recoverable) Tj
+T*
+ET
+q
+1 0 0 1 42 717.8898 cm
+q
+0.27451 0.388235 0.352941 rg
+BT
+1 0 0 1 0 19 Tm
+/F1 11 Tf
+15 TL
+(Run these scenarios in staging before launch\056 Assign the responsible person and record evidence for) Tj
+T*
+(every failure response\056) Tj
+T*
+ET
+Q
+Q
+0.733333 0.811765 0.764706 RG
+n
+42 42 m
+553.2756 42 l
+S
+BT
+/F2 9 Tf
+10.8 TL
+ET
+0.27451 0.388235 0.352941 rg
+BT
+1 0 0 1 42 26 Tm
+(SaudaMart  \057  Practical launch plan) Tj
+T*
+ET
+BT
+1 0 0 1 525.7536 26 Tm
+(28 \057 31) Tj
+T*
+ET
+q
+1 0 0 1 42 309.2898 cm
+q
+0.121569 0.286275 0.239216 rg
+n
+0 363.6 511.2756 -29 re
+f*
+0.886275 0.921569 0.886275 rg
+n
+0 334.6 511.2756 -69.6 re
+f*
+0.980392 0.972549 0.941176 rg
+n
+0 265 511.2756 -69.6 re
+f*
+0.886275 0.921569 0.886275 rg
+n
+0 195.4 511.2756 -56.2 re
+f*
+0.980392 0.972549 0.941176 rg
+n
+0 139.2 511.2756 -69.6 re
+f*
+0.886275 0.921569 0.886275 rg
+n
+0 69.6 511.2756 -69.6 re
+f*
+0 0 0 rg
+BT
+/F1 10 Tf
+12 TL
+ET
+q
+1 0 0 1 8 342.6 cm
+q
+0.972549 0.964706 0.937255 rg
+BT
+1 0 0 1 0 3 Tm
+/F2 10 Tf
+13 TL
+(Scenario) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 123 342.6 cm
+q
+0.972549 0.964706 0.937255 rg
+BT
+1 0 0 1 0 3 Tm
+/F2 10 Tf
+13 TL
+(Immediate response) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 320 342.6 cm
+q
+0.972549 0.964706 0.937255 rg
+BT
+1 0 0 1 0 3 Tm
+/F2 10 Tf
+13 TL
+(How we confirm recovery) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 8 299.8 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 16.8 Tm
+/F2 10 Tf
+13.4 TL
+(Seller is) Tj
+T*
+(unreachable) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 123 286.4 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 30.2 Tm
+/F1 10 Tf
+13.4 TL
+(Hide offers or stop checkout for that) Tj
+T*
+(seller\056 Escalate orders awaiting) Tj
+T*
+(acceptance and notify affected buyers\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 320 273 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 43.6 Tm
+/F1 10 Tf
+13.4 TL
+(Buyer sees a decision deadline\056) Tj
+T*
+(Cancellation reverses the reservation) Tj
+T*
+(once\056 Support can trace the affected) Tj
+T*
+(orders\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 8 243.6 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 3.4 Tm
+/F2 10 Tf
+13.4 TL
+(Delivery blocked) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 123 203.4 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 43.6 Tm
+/F1 10 Tf
+13.4 TL
+(Stop accepting orders to the affected) Tj
+T*
+(area\056 Keep the active order status and) Tj
+T*
+(offer pickup or rescheduling where) Tj
+T*
+(available\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 320 216.8 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 30.2 Tm
+/F1 10 Tf
+13.4 TL
+(Tracking shows the failure reason and) Tj
+T*
+(the agreed next step\056 Each rescheduled) Tj
+T*
+(attempt has its own record\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 8 160.6 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 16.8 Tm
+/F2 10 Tf
+13.4 TL
+(Cash or refund) Tj
+T*
+(mismatch) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 123 147.2 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 30.2 Tm
+/F1 10 Tf
+13.4 TL
+(Keep settlement pending and attach) Tj
+T*
+(evidence to the affected order\056 Escalate) Tj
+T*
+(after the reconciliation deadline\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 320 147.2 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 30.2 Tm
+/F1 10 Tf
+13.4 TL
+(Authorized staff can match amounts and) Tj
+T*
+(references\056 A second attempt cannot) Tj
+T*
+(issue a second refund\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 8 104.4 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 16.8 Tm
+/F2 10 Tf
+13.4 TL
+(Import or pricing) Tj
+T*
+(error) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 123 77.6 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 43.6 Tm
+/F1 10 Tf
+13.4 TL
+(Pause affected listings and stop) Tj
+T*
+(checkout from expired quote versions\056) Tj
+T*
+(Review impacted orders before) Tj
+T*
+(republishing\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 320 91 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 30.2 Tm
+/F1 10 Tf
+13.4 TL
+(New orders see corrected prices\056) Tj
+T*
+(Existing orders retain the approved quote) Tj
+T*
+(and their review history\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 8 34.8 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 16.8 Tm
+/F2 10 Tf
+13.4 TL
+(Database or service) Tj
+T*
+(outage) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 123 8 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 43.6 Tm
+/F1 10 Tf
+13.4 TL
+(Disable ordering when reliable stock or) Tj
+T*
+(price cannot be confirmed\056 Keep status) Tj
+T*
+(and support communication available) Tj
+T*
+(when possible\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 320 8 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 43.6 Tm
+/F1 10 Tf
+13.4 TL
+(Restore a test snapshot and reconcile) Tj
+T*
+(orders\054 reservations\054 and stock through) Tj
+T*
+(the latest available event records before) Tj
+T*
+(reopening\056) Tj
+T*
+ET
+Q
+Q
+q
+Q
+Q
+Q
+BT
+/F2 13 Tf
+15.6 TL
+ET
+0.121569 0.286275 0.239216 rg
+BT
+1 0 0 1 42 283.2898 Tm
+(First\055week operations) Tj
+T*
+ET
+q
+1 0 0 1 42 227.2898 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 34 Tm
+/F1 11 Tf
+15 TL
+(Each day\054 review unaccepted orders\054 dispatch delays\054 inventory discrepancies\054 pending settlements and) Tj
+T*
+(customer cases\056 Track fill rate and cancellations by seller\056 Owner reviews repeat purchases\054 contribution) Tj
+T*
+(margin and support time weekly before expanding the delivery area\056) Tj
+T*
+ET
+Q
+Q
+
+endstream
+endobj
+130 0 obj
+<<
+/Contents 131 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Resources <<
+/Font 118 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 36 0 R
+>>
+endobj
+131 0 obj
+<<
+/Length 5516
+>>
+stream
+1 0 0 1 0 0 cm
+BT
+/F1 12 Tf
+14.4 TL
+ET
+0.972549 0.964706 0.937255 rg
+n
+0 0 595.2756 841.8898 re
+f*
+0.886275 0.921569 0.886275 rg
+n
+0 697.8898 595.2756 144 re
+f*
+0.121569 0.286275 0.239216 rg
+BT
+/F2 10 Tf
+12 TL
+ET
+BT
+1 0 0 1 42 803.8898 Tm
+(SAUDAMART \057 NEXT STEP \057 ERD REVIEW) Tj
+T*
+ET
+0.12549 0.227451 0.203922 rg
+BT
+/F3 29 Tf
+34.8 TL
+ET
+BT
+1 0 0 1 42 763.8898 Tm
+(Model the launch rules first) Tj
+T*
+ET
+q
+1 0 0 1 42 717.8898 cm
+q
+0.27451 0.388235 0.352941 rg
+BT
+1 0 0 1 0 19 Tm
+/F1 11 Tf
+15 TL
+(Use these decisions to review the ERD with the team\056 Confirm commercial parameters before real) Tj
+T*
+(orders\056) Tj
+T*
+ET
+Q
+Q
+0.733333 0.811765 0.764706 RG
+n
+42 42 m
+553.2756 42 l
+S
+BT
+/F2 9 Tf
+10.8 TL
+ET
+0.27451 0.388235 0.352941 rg
+BT
+1 0 0 1 42 26 Tm
+(SaudaMart  \057  Practical launch plan) Tj
+T*
+ET
+BT
+1 0 0 1 525.7536 26 Tm
+(29 \057 31) Tj
+T*
+ET
+q
+1 0 0 1 42 322.6898 cm
+q
+0.121569 0.286275 0.239216 rg
+n
+0 350.2 511.2756 -29 re
+f*
+0.886275 0.921569 0.886275 rg
+n
+0 321.2 511.2756 -69.6 re
+f*
+0.980392 0.972549 0.941176 rg
+n
+0 251.6 511.2756 -56.2 re
+f*
+0.886275 0.921569 0.886275 rg
+n
+0 195.4 511.2756 -69.6 re
+f*
+0.980392 0.972549 0.941176 rg
+n
+0 125.8 511.2756 -56.2 re
+f*
+0.886275 0.921569 0.886275 rg
+n
+0 69.6 511.2756 -69.6 re
+f*
+0 0 0 rg
+BT
+/F1 10 Tf
+12 TL
+ET
+q
+1 0 0 1 8 329.2 cm
+q
+0.972549 0.964706 0.937255 rg
+BT
+1 0 0 1 0 3 Tm
+/F2 10 Tf
+13 TL
+(Boundary) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 119 329.2 cm
+q
+0.972549 0.964706 0.937255 rg
+BT
+1 0 0 1 0 3 Tm
+/F2 10 Tf
+13 TL
+(Design decision) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 320 329.2 cm
+q
+0.972549 0.964706 0.937255 rg
+BT
+1 0 0 1 0 3 Tm
+/F2 10 Tf
+13 TL
+(Test the schema must support) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 8 299.8 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 3.4 Tm
+/F2 10 Tf
+13.4 TL
+(Account ownership) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 119 259.6 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 43.6 Tm
+/F1 10 Tf
+13.4 TL
+(Personal orders use a customer ID\056) Tj
+T*
+(Business orders use a purchasing) Tj
+T*
+(workspace ID with a separate actor and) Tj
+T*
+(role\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 320 273 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 30.2 Tm
+/F1 10 Tf
+13.4 TL
+(Membership alone cannot expose) Tj
+T*
+(another workspace\047s stock\054 orders\054) Tj
+T*
+(attachments or comparison evidence\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 8 230.2 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 3.4 Tm
+/F2 10 Tf
+13.4 TL
+(SKU and offer) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 119 203.4 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 30.2 Tm
+/F1 10 Tf
+13.4 TL
+(Separate canonical consumer pack\054) Tj
+T*
+(seller listing\054 carton conversion\054 price tier) Tj
+T*
+(and immutable offer version\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 320 203.4 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 30.2 Tm
+/F1 10 Tf
+13.4 TL
+(A stale cart retains its original quote and) Tj
+T*
+(must revalidate against the latest offer) Tj
+T*
+(before placement\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 8 174 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 3.4 Tm
+/F2 10 Tf
+13.4 TL
+-0.01 Tw
+(Order and shipment) Tj
+T*
+0 Tw
+ET
+Q
+Q
+q
+1 0 0 1 119 133.8 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 43.6 Tm
+/F1 10 Tf
+13.4 TL
+(One order references one seller and one) Tj
+T*
+(approved quote\056 Lines carry paid and) Tj
+T*
+(bonus units\056 Link fulfillment and) Tj
+T*
+(settlement separately\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 320 147.2 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 30.2 Tm
+/F1 10 Tf
+13.4 TL
+(A delivery is visible when completed\056 An) Tj
+T*
+(accepted receipt is required to add stock) Tj
+T*
+(and can record partial quantities\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 8 104.4 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 3.4 Tm
+/F2 10 Tf
+13.4 TL
+(Stock and receipt) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 119 77.6 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 30.2 Tm
+/F1 10 Tf
+13.4 TL
+(Track stock by business\054 location and) Tj
+T*
+(SKU\056 Receipts\054 releases\054 dispatches and) Tj
+T*
+(adjustments refer to a source event\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 320 77.6 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 30.2 Tm
+/F1 10 Tf
+13.4 TL
+(Unique operation keys and transactional) Tj
+T*
+-0.0336 Tw
+(checks prevent double stock movements\056) Tj
+T*
+0 Tw
+(A correction preserves both events\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 8 48.2 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 3.4 Tm
+/F2 10 Tf
+13.4 TL
+(Evidence and trust) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 119 8 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 43.6 Tm
+/F1 10 Tf
+13.4 TL
+(Link drafts to offer versions and) Tj
+T*
+(authorized document passages\056 Link) Tj
+T*
+(review entitlement to an eligible) Tj
+T*
+(completed order\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 320 8 cm
+q
+0.12549 0.227451 0.203922 rg
+BT
+1 0 0 1 0 43.6 Tm
+/F1 10 Tf
+13.4 TL
+(Replacing a sheet removes it from new) Tj
+T*
+(recommendations\056 Historical evidence) Tj
+T*
+(and dispute attachments follow their) Tj
+T*
+(access policy\056) Tj
+T*
+ET
+Q
+Q
+q
+Q
+Q
+Q
+0.952941 0.909804 0.811765 rg
+n
+50 229.0898 m
+545.2756 229.0898 l
+549.698 229.0898 553.2756 232.6674 553.2756 237.0898 c
+553.2756 298.6898 l
+553.2756 303.1122 549.698 306.6898 545.2756 306.6898 c
+50 306.6898 l
+45.5776 306.6898 42 303.1122 42 298.6898 c
+42 237.0898 l
+42 232.6674 45.5776 229.0898 50 229.0898 c
+h
+f*
+q
+1 0 0 1 54 241.0898 cm
+q
+BT
+1 0 0 1 0 43.6 Tm
+13.4 TL
+/F2 10 Tf
+0.12549 0.227451 0.203922 rg
+(Decisions still open) Tj
+/F1 10 Tf
+T*
+(Confirm service zone\054 seller onboarding evidence\054 payment and refund responsibilities\054 cutoffs\054 return) Tj
+T*
+(windows\054 retention and the pilot price for Pro\056 Carry these as parameters in the ERD review and choose them) Tj
+T*
+(before launch\056) Tj
+T*
+ET
+Q
+Q
+
+endstream
+endobj
+132 0 obj
 <<
 /Border [ 0 0 0 ]
 /Contents ()
-/Dest [ 31 0 R /Fit ]
+/Dest [ 37 0 R /Fit ]
 /Rect [ 42 386.6898 553.2756 400.6898 ]
 /Subtype /Link
 /Type /Annot
 >>
 endobj
-111 0 obj
+133 0 obj
 <<
 /Border [ 0 0 0 ]
 /Contents ()
-/Dest [ 47 0 R /Fit ]
+/Dest [ 53 0 R /Fit ]
 /Rect [ 42 368.6898 553.2756 382.6898 ]
 /Subtype /Link
 /Type /Annot
 >>
 endobj
-112 0 obj
+134 0 obj
 <<
 /Border [ 0 0 0 ]
 /Contents ()
-/Dest [ 49 0 R /Fit ]
+/Dest [ 55 0 R /Fit ]
 /Rect [ 42 350.6898 553.2756 364.6898 ]
 /Subtype /Link
 /Type /Annot
 >>
 endobj
-113 0 obj
+135 0 obj
 <<
 /Border [ 0 0 0 ]
 /Contents ()
-/Dest [ 51 0 R /Fit ]
+/Dest [ 57 0 R /Fit ]
 /Rect [ 42 332.6898 553.2756 346.6898 ]
 /Subtype /Link
 /Type /Annot
 >>
 endobj
-114 0 obj
+136 0 obj
 <<
 /Border [ 0 0 0 ]
 /Contents ()
-/Dest [ 57 0 R /Fit ]
+/Dest [ 63 0 R /Fit ]
 /Rect [ 42 314.6898 553.2756 328.6898 ]
 /Subtype /Link
 /Type /Annot
 >>
 endobj
-115 0 obj
+137 0 obj
 <<
 /Border [ 0 0 0 ]
 /Contents ()
-/Dest [ 59 0 R /Fit ]
+/Dest [ 65 0 R /Fit ]
 /Rect [ 42 296.6898 553.2756 310.6898 ]
 /Subtype /Link
 /Type /Annot
 >>
 endobj
-116 0 obj
+138 0 obj
 <<
 /Border [ 0 0 0 ]
 /Contents ()
-/Dest [ 65 0 R /Fit ]
+/Dest [ 71 0 R /Fit ]
 /Rect [ 42 278.6898 553.2756 292.6898 ]
 /Subtype /Link
 /Type /Annot
 >>
 endobj
-117 0 obj
+139 0 obj
 <<
 /Border [ 0 0 0 ]
 /Contents ()
-/Dest [ 71 0 R /Fit ]
+/Dest [ 77 0 R /Fit ]
 /Rect [ 42 260.6898 553.2756 274.6898 ]
 /Subtype /Link
 /Type /Annot
 >>
 endobj
-118 0 obj
+140 0 obj
 <<
 /Border [ 0 0 0 ]
 /Contents ()
-/Dest [ 77 0 R /Fit ]
+/Dest [ 83 0 R /Fit ]
 /Rect [ 42 242.6898 553.2756 256.6898 ]
 /Subtype /Link
 /Type /Annot
 >>
 endobj
-119 0 obj
+141 0 obj
 <<
 /Length 5532
 >>
@@ -12344,19 +15021,55 @@ BT
 1 0 0 1 528.7893 26 Tm
 /F2+0 9 Tf
 10.8 TL
-(1 \057 29) Tj
+(1 \057 31) Tj
 T*
 ET
 
 endstream
 endobj
-120 0 obj
+142 0 obj
 <<
-/D [ 94 0 R /Fit ]
+/D [ 100 0 R /Fit ]
 /S /GoTo
 >>
 endobj
-121 0 obj
+143 0 obj
+<<
+/D [ 116 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+144 0 obj
+<<
+/D [ 122 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+145 0 obj
+<<
+/D [ 124 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+146 0 obj
+<<
+/D [ 126 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+147 0 obj
+<<
+/D [ 128 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+148 0 obj
+<<
+/D [ 130 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+149 0 obj
 <<
 /Author (SaudaMart)
 /CreationDate (D\07220261202153715\05305\04700\047)
@@ -12369,38 +15082,38 @@ endobj
 /Trapped /False
 >>
 endobj
-122 0 obj
+150 0 obj
 <<
-/Contents 123 0 R
+/Contents 151 0 R
 /MediaBox [ 0 0 595.2756 841.8898 ]
 /Resources <<
-/Font 124 0 R
+/Font 152 0 R
 /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >>
 /Rotate 0
 /Trans <<
 >>
 /Type /Page
-/Parent 30 0 R
+/Parent 36 0 R
 >>
 endobj
-123 0 obj
+151 0 obj
 <<
 /Filter [ /ASCII85Decode /FlateDecode ]
-/Length 2099
+/Length 2211
 >>
 stream
-Gatm<a`?-*&A@ZcqP^nL"?VF7>`i<laCU.$Sb$MK,S=H@(,>I5kOf6A.3`8uBNY]I1Xk+EfA1Pi`g<HMb+.\oRXY4nOQ4c86]Q*\[(`<)otlS22t1=_im<bQ&AL@Z"B9:UKg$KpJ`T?e85%jFQHOME[A(pX"o]":NWZEtKXd\)mLP%lA9O$s*T%s!3rKZ"^V]Y_8]XE0RP$V/<n$H$`2_;@j1D\*4`g9WVi1H<YJ4@m\mF>8ICNS=YNbKKgC:9&mV]2rDgnDQ?aP9[%<[W#XrI1fKASS?\t_r[gmDZ!^9r>gC)"shrj`[oj^$?`^8rEU/1;0;+a90,_bB4e`V]e8pP@&`_Wo\@Q:oh^$bX97IA^/e)2%+j/5Jd]d4P`-\Vne!.Nh_gU["aV.f-slqm>1q`?M(W/sB&=bp@5<Cm/I6Y)8N5O\jM,<EZdHI;K\+4,';2dAhpBe>>WY<$<<g[+OYj##d.s3`1$0btS!:?WQ7X5D7m5U(Bd^#",GPJ,h.?s."\V1\&La7e]9'[Bgm#FS8N+"'<"+$+oC6nO_4^+n#!!(:$X\%.D)1AYPP@41c\U""O_kE4F!^EIf&N$_$7i<]C9M3,fc,?=6ti"cd($^&k$X.T\aaH$1g!X`-6;0,^ZEV5_eT*_s:tK<;>L4>##bc6WZ<'_j,6a<JRhs%(Wp?570iIh.t2]Zg@(+A93o`\A-cj370IKfkPb,H5oKK0BA/0Ant7E?+_#Ou-5s]<l=5b4Dk1]^kcRSlD7u%S((_Jbn#fJ:3q-B*,V[4;V]=ai3)$m3%PJG6dWU8\_j!pGSG0;Zd7g(V3MH82EtU<<q*<o[%01,^2jEQ5qsQ)nR4maiIt//J<bCX<luf!<*,_Aa)+$a?YOWD7S?DCq/EXP?Mdi5"YA(9,`1!7lT@bG`.9iB8&i,]Fc9mEl1;)mi'>LU>7\W;n6i=W\!I>a`^WB:Q%'uEY,u`Q^#9Di'8U<QEAN:RLFOpo>F"bV<u*n[GkZ8"iSJRd\]`sfu8qcR^=XF<<Sm:8dFZuLiS'FH^/1B"Xth-cfOWs0`Zro9+k+Ri+dG%E.3Rg3Hnr7W_=.P8XXbS[^#&&Y023_.TMO6-Wo67>e%/IX&M9+'l_]q(jG_:4.HN0)(f4a9*9+b>iq;\@gFZ;7bK+?\>p23EFsLFAM'aU&&Ao?&^^Y'(9LQ57&/mN)W,S1Jc"Cp"$`TPqA[sH4&!mg+k8$+3MHDk$p0;$%k'e0<?(U+"3pGob*^6&laF;9<FpPQ9e4p-m@#a->GKn1;r"a>?K&i;e6Fs%ckZDa7l@_soY"2Z=OSl^FL>kq)D9X$h[Y"O<h2chNMpoepq\eZYY(3M>F.U"@LP(]$D`3e&r,&_c@^"8OXZ6Q9C0]-R0"e9Bjj<Vk]k(2.VU,iLSBk8g=0]Z-WF9Wi&o"jR<9F6V\!G25]enPED(S*HP/nIoMu5>p[U1Gfp;2k&70UAdoTq6A;AlhKqZ:V)5^'^--;B5J"X"uT=@@h3q'm/T(p:c@U/sO;S+Odrlbt:S]4Rk^Te]ITVlR=f.c%%X@lYS:)RF@HK6BmpQG5m=_q_1@Y_abXq4kHn>AKY@T(@/iIukB_]2A8R,>JYmQb$gaPqZ'0$e_N-!ec;3"6T=f=-]83;aJnoItPK=9X4T:TZ"LFggr@;PtXSm['BL5l!@aJ7B<MQ'C&9b[DfCJD=[K9pj#uQ>E`Gkj.N:B<DPmqZ=.FLakp_4cQ>FRC2;eJ>j+$N"kWOAXfREJ7"[kWn"2"m?FOgi8(c)#6R2$dDWcCE+7BOBr45]loQaF,L\gjC/;%Ze)0gobgis9I]_8B0]nGf2%NTC!)oNY>!<Inq',>*:KPQD$u>&ln^k9-No7&^>':bYZPAG#HB2<)C[ois]\0[Sfq&@`@=[Ysp[$7C)Dr@5,jRERAIE;[U1gudkN_"i*pEoTEktP(7[\]D1`e9;N10Q./p7WHOV;%&+8>R/91I1,fGG/SV;"jdnZ\]CO*WQq9trI"9*ZK514045!8aMUe6h^IC%kT374,"*9SP0@Sc\QG"\<`q#hkqU!o!FU)N0&GWZ$Gcr\g>1ZVG!/=V"S=n/=(T-/`J,%kXLq4T~>
+Gatm<fll+.&:N/3bbLZfcib.:O%s2o4\8Eg7qqf,OcY6b,T)W-l[F9N!#-k4Om8Gtc9`]l@$WluAgf(GO)TS]-./2.?/5i#&M;T[Os$I[Hb*?TK#K95P6D,JBeg'opc$2Z8p3"iS8c&1K4pQGBqC,g5$uOU.U'TUi-C3&#Xfl-idh$A(S!*iIeOs<P%63qHBG-j,)UB]PXV.3&W+l6)>-U2<V5u1&^A57+2'5iioB^0\(AB$ha*9?Dm#G!mV_7Vk)Wke56!mk^M*GCQbU+k.9c5?E>$L1H1#JeO6>AgcI,n<[^3!-#@lL?[Amq`[5g5AbN)J`mN%OWp^\44Uk42C5*'1*(oPb*&\X05Lec1'\]>$u)-6-6\Q+W@\(8,gV5i7(3kVq+7I"gYPb:?d<OSaPjJnl.Xb(>(dklANW.<_t]2=l)T'KFHWhH;TO/+9s[90WAZ;F>8@)rTN"LFJF+d,19VGMR#+`[5i+q"5:];.9CI5patd)URMS7b8MGkP:kj+qC6UF<`Zr[MbX#U@#?=iXQ9efA)LC%^sPRemcH-k0d&4PcVCLQIS9W<`N:^t]KpdkG;88+SF%;C[@/pGL=h/EB=#GTrJLK4lo`51p':,rm,or_=%YY]Z2#/tg(fmW:P*.2Y+\m;l/FkN(jZ3D=$>n'oh<I1,d:WlGVD[m&bA<k/J"&OaZ4723Jk[6L,cdOf,-I<4u!==deH`p50SFXsLd;79KXrQ/:&>VQ[W`4@Io5.dO#LlK-[dKpoLl3[LM6YBRm/7>k;?1"i/kh5%GTB@49ni>U&8fRo!H\QmIb/Z*H%cXKZdMJgIqRb>&[N,7JhJ<StBa5A9qoPpna(2To^=H+tFf$c?"*K,D)Z>`.*!ANcHDg*S)+uJYFUckV]5Pc1MK?Qf"!.XC-*=lK[E_noDeS!sD:Ou5m2cu9_3&kWbt]#TTc-0gDfd950/IFPWg"G"^=/,<RGumqR42ocF^qH#-I.1+E'X$p7b1f"A6.62oV;#a)C'Gp[4Y."(0VoM_07Qnlo1IfEkn^.8uj67`N%-apjN[jQr5jm5JW+nC=sd?F,)mB;A1\n/XJ"rf&LWbM5'9$C20DC2baN2Y&Q(e`KA<.4ccZ\2>4MZGU1tM><q6kLTd4@4>K5jX\;b(2tSbU"hG0,GH5q$"fMKi]IdE#'mBmCG7=O[Er\b_4d_8k<0_P!iOo6Gd8?uEU%5NL$^:$QUbauW@jNp2e!fY&.<bi+^K^:<XNbA7$2YtXVPg)aecl:neNL3B8j$I,XdIh(MJ0l,6,A1%EOrHob+"#e7mNbJ#<lc&jiZqOe\GD4/KH&)UJ#HA#3?\";nH)p6).(i]"0LN/iN%'Z<qa":Q`-u01tD^YuiM\lB[Q3Qq[AU'*oO5W3[8q*>Go(d5:r1j)MEajr--W9!d7^(p6_Z#EVt/cI23GF3Q_\\JG4!nFk_G/jC=g5E=:8JfQh$=2(Rr$b5Y(jp]t0Hn4!0)Ml,b-gh>%HbJu(bU'/C*_.%j3AZ]7`gVjEiQ$/7i:>VhDS.&]E,rXSfp7Wg`qFRg7@3J$o,'nEd?@l]0lidQfo+O5>n+3*S\Vnf0JP;e_pZDArDRrGr1U2u5Jgi7e^HEK!U>4@k3A()iYnke"3gRubU!B<bq`5Sgq@jI]%R1tjo>b&Y^c%k%t:N^psCHkKSt,C%+>sch\15Z`\9U:RA?@KajdfY_cecddkD>))NAOM";Zn5`dog)=G_^gP>0')=m0Liic$IU7(U180q8_KFLt!_p+)Q[ErT06Ou*_)$lP@UYhC2_T#3iJ)HA9BgKs"#OM+YLT#`85#mQJ'6RaqaUc46Ma/"qT?@\3';)0Kg8\i`mB@&"bOJS,u+]#]pi*9MOF&OdbBWq1/(b'6[7:X^0&n%c.b((4*lo9&)&:>uoAsXce7d&PsF>i/^L3BH0>jG4>:'m[*:\=rXQ%e?'-A<urLe:J,!+@=7Jhsp;WR#[(@uU9rJ9$*$aT)#/Q.Vp5b),hO0-S`;%iWdDn!'hX;i1K=Yo,'&;D,um31dFNG]jXuk>mo0kX.np2`Jl*[]?16l`^$Lg/)(bi:rc,>*M,!8mS*.lVM"G<9E2samPN$1u\Q$#+t9IW&1eZLTFf>dSYYsZ4bO5M+O$B!lqt6VjMU8*mbgFhr/H>TH4Y'ZsL<:N1:jT[/(Bma[FSg?4HN[--lc_O+9jtd'l#AUT[9M:&Y<K&M'(~>
 endstream
 endobj
-124 0 obj
+152 0 obj
 <<
-/F1 125 0 R
-/F2 126 0 R
-/F3 127 0 R
+/F1 153 0 R
+/F2 154 0 R
+/F3 155 0 R
 >>
 endobj
-125 0 obj
+153 0 obj
 <<
 /BaseFont /Helvetica
 /Encoding /WinAnsiEncoding
@@ -12409,7 +15122,7 @@ endobj
 /Type /Font
 >>
 endobj
-126 0 obj
+154 0 obj
 <<
 /BaseFont /Helvetica-Bold
 /Encoding /WinAnsiEncoding
@@ -12418,7 +15131,7 @@ endobj
 /Type /Font
 >>
 endobj
-127 0 obj
+155 0 obj
 <<
 /BaseFont /Times-Roman
 /Encoding /WinAnsiEncoding
@@ -12427,223 +15140,97 @@ endobj
 /Type /Font
 >>
 endobj
-128 0 obj
+156 0 obj
 <<
-/Contents 129 0 R
+/D [ 150 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+157 0 obj
+<<
+/A 156 0 R
+/Title (30  Four features worth testing)
+/Prev 31 0 R
+/Parent 2 0 R
+/Count 0
+/Next 165 0 R
+>>
+endobj
+158 0 obj
+<<
+/Contents 159 0 R
 /MediaBox [ 0 0 595.2756 841.8898 ]
 /Resources <<
-/Font 124 0 R
+/Font 160 0 R
 /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >>
 /Rotate 0
 /Trans <<
 >>
 /Type /Page
-/Parent 30 0 R
+/Parent 36 0 R
 >>
 endobj
-129 0 obj
+159 0 obj
 <<
 /Filter [ /ASCII85Decode /FlateDecode ]
-/Length 1931
+/Length 1957
 >>
 stream
-Gatm;gN(e'&:L1Skf54h]U&$C[u_'2<BqiUZc08jehA;^@EAr2YMUSHp,IVkJgH(BCg$$el>rchB&r!-g##4moP.+8^LkCc>&T6d?:=+gFL>G#GoFUu:0sM[WLr*eLk1riO/p8QNq:m2dQ!pO@U>A^)>/Ti033<m0TH;;M\?pEhoCFBT"<VHH58ru;Dp-67MA&n,DfQ<@0XYt$SrVc@[)lLM#titd$\4lFEVluc^u$B/oIqSmf'r7H#n+NF*1+tY&E41IXD%P2d1^*oaAB1ju++\BbWB$p#.cqSV@j>`b?98flu8LahmEK[SdCaC!o)G8UTnT/fTL'6)EMi_XH[<dRY37,=RS&h?YFOZ62OT_DoU]2F:k/K9:.ffjcokZ,(X-ff"g<Zur?:?T[Fcf66mTFJ:/>Faa-UPb_O;)jJ"^"0\^0idEK)#Mt^5bI!En/k^*`r]P_C1c56J0OneuR&Q:lm9a6>Hc#fOi])$:j/o&fM+AR`k0G4LTcM$=O>qFZ;"AhCf*$EaVT00W_(2P\ckJQ.d$k3kKo%dF]eg4_a\WPd5`e4%Cm>dIOF#$%n>&#[&<eA!ki%fZ[LfnUq/Q6E5?ZEa8s'AT_sd2H[qk^\Xr!a+FM-d?:bB0qHD(UX8:2$J!tC-+.REHF/,DK/i+bdD!6);kIlO@P6`VA`U/dY@Aia8RT3GTg-T1;ObUQ(?+)1=S`R9[jKC#kKKNjMg(toB/0VCf;;(@s+G4Q$$&=Q**N<;FmWH[LZd+gSI^7cIJ\8Hk=/&]8.f*U<OLa(LdD;A1nRkq"-jq!@'6,T8t;X=PTK[MNErLPtBJGE0]^J&g@7>o'u`Hf?UYG@$E0s9OZHT&#[&H`Mk6!^ltU-,>OWfCl]hOS+^'V[BWINEa/V3XGnoN!mEAn'.T+&.;@Eu!?6hMFR:AO10?@Om^[`#Q(h99B*;\2ejof.q)86S!gu-/7Q%nrfh_$?9s^;\m?LD$C/]V1s2HH-g0:f%!)s#F6a]Ac]:n7D/OT-s_a#4+fe)9(UgWaV>"sl-YK(8u'AiX1@[g<N;b@-;%X@!QhC?6?pFF)!>54AE]Br9L<6/MPM+Gk,u7]a;.")#T71BGb$eV_)sM'TL03LbRHY9bk&fZ#a`es3K+V)==gh_DP;!X4s`>b1s6qLPMr;_JEc'6]L$io?)QI<H&#G2CV`N'M6G\SjJ.C40RZ-oQb4f&MJJ%+W5F][j$#\$BlpojKf\K9DZ04jXp$J)lIAmRBCFX[D@;!DU&D_Yfi+4Gml!8[/9@kRA'^S3:D]c#VLWn(nn/&6>_abM5,YP<T,e/u;4?M<J"G<M\e=LCfTQT]mq:F\`64/EhTs3W:KJo!n%LZE>HdkC6iM0dn4=Ce)],Yn,CA5^pT>L'5Z-8B'ZPM)LD!"F,01PXcU6'M9g'hoSE/l]h>)l^EC%1B:^Mh=,Ngpgg"/3Vp_<Q'+UBuKR5AfeBPGU='?,g[H(Ll01m7s0Dm3S\E]d3E@SbLDTFD7SCr,k/r/eZPW"I%L?oihq6@J<KLtiaA?LB'&7<:+jEn2`6&[p=,9D'cp`eJISX"]jWF*8ChgPm=A5#'I=0p7QF>-XO:_D$/$^06QY?Hs+Sa`nYVDUOJO*[qN;q5mh/6Cap2$)X/Ym+LQH>%j@m#uP9k-H)+1_kn2h-s!qp;YG\,3.d]C;,KMp&OXl&3YR^4_f/QhVMX,Lfi)=;9<#p1H'!_kfsVd2_WbsJ.HX22>usVeD4.k%3pLWdF7Wl,H_`rp24Xcj_!;16B>lg(_KdQ+WR?JPoh`YHPitg`Wjq:Fk5=o#p\`5o--^a3BD\65:g(Z<W?@IWMeWHMn-IgX2m0QbDWm!!mMGYHNSO00kZ`@4Au]on1$rhTk&iaBg:"YkfUTVOeuS0id*pUDjj8Y7RHZejWNnbib$F7HE'4q"Xo8F&'5HV~>
+Gatm;>>s99'RnB3302`&FY2K[5LQENFp<79l1A-28ts;0?-.h0J,OhZY6:$*%`!a"QHo.bh`50,ig8?EFAMOK9cku)0osm)@Y#3>qN=%GB25c%_B:!LM1UF#iP1G-OOSGSfY_,13o2'>-k;UXa%8rsd,s-mh]o5_JB,M4!kRR_@$E4rh8=LR"T;3K*Uu0&Se!!,3GQh2Lq2)1Y;6flXRdh/.!E:)oQj=)ebRPQq:59ucI)4;Vk7%_^TQhM\$,,`DjPt$qB&nUlQgkfnB"=^>X*2eB-f2TJ!BkH-ds)IA_QK>;,^auUW#X^n(I?/hZYC`irpD46:QtWa.<hAr6S(<f(m@@bkOYgbmJ6m@Z6a_M`WBUWSRs8F*0"u.d*cRHkr/qOkD[6?ff/W,r42=9p+sLQ3He1Q\DTe(9+7F01`!P-(KhF5OdtiI.Mu\0t)mGi1`sFobZ[!hV`<J@Hb1W_c'=24uG6MbT.o&,$uM1MqWRK-KA04eV&V'ZAWU9]s=4oc<;kEoKm1&qGAodB/o@dA,-Dcd##bi*!`"MWY[6,O$^iiJ):>S0>b6^a,eN"&K\QJVost:a3L7,a:O&ME\^7Wk[b[7Nb;A'2JR[-Z,>97_]"^TQt'u(O/mU;j$QE8(?9i"%raPo@R9d4g4!cN9T;)18+l\lqf_g:^iQ93l9ZIr*sC@ddjjq"1;^*1o:@@>OV8i%C,pZjY0rlB79VXk-hsCe49)J+Wmj-q).]&CY;4%?&Ykr+*ZG0/=d.F$M,\6>ZTb.kCt)"EF!Z8o;H_knbFCKp(cL3,oN%RnRs:BZWoaIE03)sb8T&5qkP.dk_2Y5dOO=V:C#ek9^PiiP\ofkRiCmpq/WT.WOXM"lq7eaNamA3VV=ja&@[7Ut:1l=a%.JZsW1Gu^ju9iD>Oc*aa=D]aF'1_0CK--L[]PKK9=`2U_6HLfY":(\$_'S&\R"Z7onT%lhg]LgNam&4<:+t_;&h>"@+s`gL&g7'-t-M,^Ct:OPY&ShHr#&ihJ4U!r*e6Y7?.G%5Ii=_:\]M=]>6!jqfr+,(N'/TQQND3-Z^@5Y=sB&441=[4m6)9l,HI5lJ[[O<Mi(nHo=KCQ[:EE1l4AjeW7noBqCPEN(5Qnf4B9__EnqV_c2Mq5_oORN13+?U&[ae2lDe$Yd]40kA(Tlo/rq1]G#B9mR0gfF><5N!,V*`?Lr&e8+t^eVIsg;oG?PX2s'rlgqQI(]?(Y''Bq00bf!*"]NMN<4W-`*hCu:EgqVai\eZOhk9AXfAH4%F5iu#PV+\$^MiTY\`QFlYc$*aP@R^Zq]f5%D>N6B:XeeL>W)'2Lc.r3G-m^EX1YZ;O#PFpV.4hZV*ep%B:m;haEG1Lb-#+aF*VSLh0VTRfK*5@tqDWXt]Y>-E;hoh/oD5(49YNAE1faLu`Pu71m5SoOkO*pFMlNcLYlWSQ%L2,5"Yi!Hd=fF8<?l1!P;`Qb7kF+?]sEZF#7M_K5gK,cKdMH^9cfWRrIH'72=5-j$EpN>g'1_&K"=qZhN9+!3(Kt-`[3HT01.n3CPPrfF&Ap8[Oj,fnR@F$KeVFRNfe*_Pm,mp[X3j%=W)kbA&\*]RVt*$Ik[)rfp8n8,mPf3mmg.4-F"Ku="lG-cOaR3?aOh1cU'FKRV@1Pb@b8I3iH>&>T9h[?@Y\:kBbUBTZc;1=S(?^Pgutr3Z!NB5_F/#i,>Id2@M+8Z#Y*3B0k`8+-$b&#!BRao=\4]KAL9>hEH'/pHf(fVNFD^],C#c,<S>0%,qRU+1F-96<Ia62tH00%&5#l^\"9q?8cXdO$mA34e2Xs;cU@2:A]XPV*32ZWkl?d!R2?]Jo=l_IP5iW"ghIo='JWchY,=]k"8fQ^g,!oXS[8Z6PppP8qDYsU]PIZDWYAK\f7HQSU%:J#gC]:e-#Z-g1jb[e9/s_ZkrD<`(DW/monXFS%B]tksh<\pTb<,9XFa!9s13H~>
 endstream
 endobj
-130 0 obj
+160 0 obj
 <<
-/Contents 131 0 R
-/MediaBox [ 0 0 595.2756 841.8898 ]
-/Resources <<
-/Font 124 0 R
-/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->>
-/Rotate 0
-/Trans <<
->>
-/Type /Page
-/Parent 30 0 R
+/F1 161 0 R
+/F2 162 0 R
+/F3 163 0 R
 >>
 endobj
-131 0 obj
+161 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ]
-/Length 2370
->>
-stream
-Gatm<?$"c/&q/B8fLOhX_haot+'$p,4_^D(QLCBTD_MJhW(DRf6)hu0mof-9Sk+i%MDM[H&_LCUflIpJBoX:er_@L.T@WZ&]h>LulOCCU'@?S7\m<XPGi=?B9MQQ2Mg9uj4pF?R[^3hG%cbq+(1BVS^ibsdGY+0rc'oS77i98LcOD*McolRdUNk2#4j8,&TV(Lm;nQuScc74A:UP(djNals?KWS'h(G;7UZL9LQX8isorrc?H1h("*qSUErS>Nk]Ck"[Dh"YY\#]2^r@RuT](tjMa'\g5lT]+^`^]='!INZI#[RA!_n%cDpW8?H\0!]Rn![TO'D%9mgb]mcUbGLhCD%R2.nXt?H.ItC=FHT3Qgh\3M'U+X:?RGJ>^ASW_[jF?E'&j1+ccXCZoN6qk(N*WeLF9BdD]E-8f!7/c+hIt;C7hVg!Nh;\5eEtG3Dt75T-!=:;Bk%1+=]ipP)(u@\D.P#.Jlo<#MM?B+i$nr&>(Vrup'u]85D2U.*?*01\,*_uH7Dcu1_#Vi2\nSD%7kkJOJ%:tSmeMqURW-5F:Raq-=&T.5s?Q&)N&ZckflEH\WUk_7;+oV6jYr-=&;+3TWKn)n1uN^K(/*k3ra$!k"Lpar016e1/9o5Eb[YnQddj!=ej`ki./YD8MejrBe7g85[tGkKtHFI,pa@0?gaa<CuY?UeaHI+RH7Au[LbpGGm.WE`nrQVO0mj"0q!NVRFN%0YbH)LL@B2dfQ'Z'DM-@Pm=qo?/$MhbG"&/#?G#7kOQ[Y01!"/%l0r_!jWkcc7VIH]a`17ZJ/IB[i$3j_MK1$shZp,;Qs/VTcD<l!86#W`5BEVtW:BSFc[Jk5\FVV;M.>+L;LKh7?J4c,5%qTZiE;5!3/(6^)0FahbNS7MJ=[0+QW*mZfnbpI2>u'`a_@19hj+9sGtrMQ-ABDD\Rs2G]a@GH0<0k1EbgojYFX:4.W]6q?7Kb=c+YfX(u_M]=%>1?c\C5rFftZA4(]?Y-'Jn=8Dh:PFha'ml(B'I*b_Wd":nbc16nD'o!4UKlBXkViTdo4<0E.D"GKH9CmI-ouO;k@N3NNWAEPl7,573<k`<5JtVOj"k+d@bXtK1pt^k*2j$Bf;=]aN@^#'j-k'Im#<W/_9rb.2UqS>V&D/T*@6f^@EYepRdJ[@2tT-a74"Oe8mS`?dq5mt;i&+`RJkhX4H6k/LAn0XaQi'm^u)1r_%VSF:g+/A^u4ET"fts-XhGthlr@8L7Qb1\r/5QnL9+[S8(jgj(Ud&35IBCG8Cd+18JGR/EtT]QAZcAfEtWMZUFnrL%uD^UB]rJ@eR"idC9WFm0#VMg;1XiW;'e9j2AVp/m+Y"_^(:-"3-X"0,:'iL/5`2uKCcaJb^V&?%oS_2bIK#>m_Q8ZDFtgTFrFb+4MP!0("<r5!#k9IL_(2bQ_pXGPfJ*\QR*:bfEdmr`"bsjFk\KlW19LgnY;Mt_!W`<Y_K,8R3cBAf4JPc'K<CM>OPMSEeD?!<.4mSD.0j-$KHah![WKOItZieh`mH8O+ZerA%3GrY'&PUNV/?j^Q@-9LD@FWh-uggks:OBb=\MPZ6a!J\fN$:)D(*K;%brD/#?#ILIKiA,6PqNWc.]<"M`(tI`R7@,`<B0n1bkD!km:>*C.EoOJrp")?aqV_Dj:Ve@$.1%)uW%<#(<W-a9Kk'Y>/kVksTj_Rl.()`_=u6s!RmD5$''G7m2=E4Oh9`Jm8WK**5lq%jNdD=c9lb1%X[;CPN34tOL`C4*7%%hZaR:mJmkAYmoh,QIstOBWS(o(Lkh!,]fnlhHnDfU^JF]4C[qi%0_&;NLSR4+YlqKC&1g8V._Xl3hBu/0OQkqC#ML85IJH^3m`A+bD87O;YM4El-p-UZ'3^CkX?R7c&T!IH^8t$K[]HF97<.`KluZS'&c$D9`d:McKSA4"4s:rOCHU[e?s@b6bp5BL^8=<U-m37+Ls0`&BD5@sCug7TLIjn6O8%bkfMVL*]@h6`DlS/f#BE!2.JD!o^M<f@H8T\89*bmUO5/"1*B/YNsE@=A7("p)]d_qXGt]AIb1&U/Er_I0Va(gWQA%^#<tj3DTUjE/DMGr`P%*(>Z)p4q!#Bd]ah:0S[:UT8'&uSdDGW6*pnE,Kk@V_)<7P4Ii50h,;--KHbNCS,M?<^M$sm4;^O#p2P?"Ap>J(/1*%>j\`c6J*u\M1HZ*fAbN+t\6ibTC9eAlCcC+]R@k`4YYHm_3rCT3qRhlsFqd8borC81#BJ,nMW'agHeDhK3+AjME#?<<ZYJ:\<d1L1p?M<,h]:3-_`7rbr_A`k]V%;%5T_hZ.Be:C;=fJK'2p50]PJqt9u?_U9'#YE,$>7FIR@ssFd70['^Q!1;f"4;G`=bQr=/_6hY7~>
-endstream
-endobj
-132 0 obj
-<<
-/Contents 133 0 R
-/MediaBox [ 0 0 595.2756 841.8898 ]
-/Resources <<
-/Font 124 0 R
-/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->>
-/Rotate 0
-/Trans <<
->>
-/Type /Page
-/Parent 30 0 R
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
 >>
 endobj
-133 0 obj
+162 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ]
-/Length 2095
->>
-stream
-Gatm;gN)%,&:N/3m%^&T(u?])Fe!fUou)uXkqb^o(2F7f!)SRLofW;nM]Bp"Vm\ao#\('JKAEj7q=kEcB>,[<Z_Z1p!X_7tXso1?R$N6MqrPbcB42G!ad]2Jk,7tr@3He>2\B(MR3u=.,q7*u^miU21Qn9ZY9s%9@N>MYOJFkopj<cLkF()\b6N%BM$?J4n9@><iK2QF=u/MQHu!>=1_Qk*d@WCoR3/u7QWq&2^&%HjlM>5r3P&@@U$MI)Dr*-b5CL8>S'QS5=oLn6^M3Md\f*P(__@"4!<7JG%=>2hKla"HMS7]<HF%^hpTM01$=]ehF[HU"d(5Nb,O=5W$GTBVd_RX\q%bWrUCGUe(.O*FP_AWf38,#;\I7OhR8$po,E`ne/s]aVdMkr]?)_(pN@o!4qbh@64c3>f3@bT8)D6nFglX4uSG8,f"78+`VnB/Y?8-5&2Qb1^9QA/8Z<!uHiF4+$a>[@L,H&98f?5B0K:E04QGWRDJS4Kb\VIB`gJX2&0(F1dkdF-dNH*nN1&e"?i.s(0q.=K[Y*mdmKHoD+f4E5WW`TX-WMu7%)*9l'#nnsbU9m!1b]#g,5M^.\(V*(`BkQCgE#k@6VVqN:O6)DV*7]DP-.RSLrO\6]l$LTXIL[^(T8m@N'P%H97.I$+\^`Pi>f5[Q-'FLqo6\nZhJoYMJ_ile24'IB5Z6'1-'r5Oi)T$7;Mq4*',*XB+P&BThO.K4gJWC*BS?UgFm&j))b2'dKnr6;lg:^*hnZ&;ljie?KagU&<qR!WDp!sd*Ck>o%M`n!^2e8V:+H=Q6F^cITIGb)NT<))k`nZI)q_XW*/HEG=%KdNZtG8:i*Z)mRU0ts8qac/RnMa0W<q-:T4!e1M"-\17&X_V3%O.l+mc&MJ=Rqk*;l]_/&,%=K628\Q_[s?8^:rqo/'G4f\F,G1'gb(+.%@YVqq0ITPqO4MIZ.[,S/k%&M/Ll/i;bGaXL[>@/EP<=hn?bVHV*fAg.6K?VK-#+@k%^KN6!4%0W2$)[4p<WI;hY;OMPWgZlGL#\jdh4g,3;nO&;=c!T6sGI*63dg;TUE.g.D/B'p?c2%K`Wd2F%1`@&L[U-QmAGW*=>mq5Sb(n.*#.L5.:#.R+[qMTe%-XbTYG]W?kX4=8K&n5gO5#'DRQ<W+McUmqi(d5t>G5;)*u*JGXPRdF2/1fG\nnT@[K>!e'RA6_k3M;]^YKlLhOPP/K,7/WXXX"n]%+68!pSu4`_GUEppl2B+2fHdo=\p!`W@XB_-(bo0)X4j$Zmi%O.8/+C:=8pq#i+TIs`2KM(S"8DXmW<2`V&]9=hKLm9>RE>1MV-Pm)IA>d?"XN79.,VJS[\;]Ce#o"8joEt!Fh\:ut2^]pn<LL6e;0qh6g(^KEs'P,)=RID<$lqaQ_n-6Ri>/a9`/i`9bMl-UJ9\+5Je6gdBK*QbXVCP':!%OGCWjQ?IH,Z0k9Ts%*m[</clJ<'[O9*VZ<mfc1@Mh=7^RFRND_0VlJ&(6d*!-jA"\(n$h1@p5K*u=l$C2&:JmL9o[IY'nnApU5Aa(Zh(FV`4!jm!gr9VU.8(Zpa;gWR-4<j3-]AWaR`7Q)UWF7a?8J3,C[=56pg>#?kX^C@]IH7.nV-,oa!L9m9o#\,%7?0K1j0d+S$tT4PB7\eo=O=22f#I-WRUALGAYT]hTQTGNmnkHGSiVcZqp\d(+4<5.MF0S\9L+.5/0lsq8WGG5,#7\M8"Q8#\nhnDl7?o<icA,-8t528%,p=7IL<[Pb/"'#S),Yi$UrI>n,';t[/_ffG-EgpI7*H0SI3;^h$nD\^j"JVVh4LA#M=G3Y1'fnXWc5VYm6;9YjH93Nm9+12$uAW#@$`.7j"g!_5C=T-c3V;Cg0h*htPL+LO7_Afl2!?#**oDJ$:MnVX!K\^#i+rnM!^.WVCs!dT^dd5Z,$7)OIftoQ!oBpl+1rE(P6&fXWVPW/PM$Am3&F@sAH?oT#3%,mUgsDm1\u->i^J*dno@4JjQI-Wu#M=ImL]lr^\FPu.iN>D>.P#F9$07r;._J]fl>bG-caBI%`VC2d`^(siXeahgb:Vh:.Qit9GEK)k$hP9NLf*laQorrRjo\!6~>
-endstream
-endobj
-134 0 obj
-<<
-/Contents 135 0 R
-/MediaBox [ 0 0 595.2756 841.8898 ]
-/Resources <<
-/Font 124 0 R
-/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->>
-/Rotate 0
-/Trans <<
->>
-/Type /Page
-/Parent 30 0 R
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
 >>
 endobj
-135 0 obj
+163 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ]
-/Length 2041
->>
-stream
-Gatm<gN)%,&:O:Sm%^%A=FiD&O&#$uR3lntX.AK"9L9M0h?&4.e?A<AGa0MQ<_&Ir(.g(NG4t9SN$e<RpG^3NhCe'EpPbJ8b8%;/$YfEnDO)*qI-O5\S@j+e:+%dq#IkA.HFPAnE&<V<Ii?9_$^irCc"EgTX^5;kH]7h5n6$H8KD)kkN9AZ%FYD(XYS1TMLu3+/#M:<1U<ZH)fYj3B[mo@0C]+QfRSABGlX`hXG?99!?[]Xl5`T`shCPgq+)epLdFFS!>26d&rUXXkf.XN/S!L7J\#aT#pSVH<n:(MaI]k^RIr5u+Tf:`,H5_iDs"6\CO*F-j8qk^gSs3#;nbZ"=FFLtADnt)2,WQojXVnrkjp-]0&GbpZ[H=\WK5>Gu\b%TmQcL(h\YolkCS:pr6kinJ;NiY&)u^t<#J(_P'(O7l>pO3HY-aK*:&oJ&W[tN1SQ*GpZ63JLc?tn?G`o$S&nJ"ASK!msIVif<AQGj\"6#6pr.^7k%I=V0^t:Ju6dl6=Mr0$kG`UaPU*s[TJZFat\s0hBZUl86(W?S_pi1og?Dm]W=,$\XqPndLA:i;fmSfD@@V"h=Mo^slBb\MA7fEf8q"$iZ$mp&2[SPgi,hjLK!10&s`YsWi!*q6-ScAa1bJeO-[Z^6M`@MI@)qnD<P!5VS?gbEnL+3X&P#:TA0@RuD"QY'sF=[(m:0bHDWasH??qA?IV<UFL8]G0ggF9%nWMZ7u!`r*?D%/X\oUq-<_>1Hdb]An=DMD=UW&O2nkL9=%gsAMe;ALd^nrBu`#F3V3$?L,NqdK1<d8fPXSh"aUc/kM;18.8(Slk7Z%%=8iETYT07tG*0;p5Lo^h(QU]4QEj_bmsJ=jeo;(pg:l=c;@GXGs&>YTu0@M:rj7d>\@(fT`dccSo)I0Q"Rd-]+c1\(k]nZm^o=D2CVU@RNi_obM#_3HI.,r\QUVaj:[EIOF#VFej_AV3Hj*C'gV1"]$pW%+K_$c5N4h1&G'UU=Trjqh.dAmQnV!`+"eqlDc>M[0]>n!S7[f^@QGKliM=^A"_"*E)KlAH[ESO/McSEe9t@EO+S>InMCPI`7'iFhcTq:fsdN]`J5o:7th'8*kCOO4\)DrC-cF#\#HchcO`L&;lXC!=B?9?a9o/?esTOG=UQO1SY+9%D(5DgaBXFjWKri@s._G?YKKXmRpf"Km;10SkT#%J!p*77*sV_%$C(c!)#P;-ar$7BL=R?>NBsgeMKVZR"tCBa:'B)Zb'M,$\dA86*]]BVSTC!rO+N=E;oJ&sJTcRk_O+$XU+htiMU]Z%;@VX(#?rhX&agM>)itM&2T0lPKPG9D]ciN+D"up9]%@ChZherIRrt^k5;3o(YZa&MENpj^QZZ_[b6*#U$,B]')&Mgoq(<]u2\6-#pM6VV258L#C/T?l8X&X3Q8jJlO1F:E@&[$Z))i&!e1b\,7FH:(,,1.&eQ6)C&LK94/Shnq\lRIQ27,bOjs5CT;ITOu\jR(9D#s\TaSg,[e;4XV]]'%EFF+E6V5pWbTlLU-a$DRqk<dZ7R+5AmG)5*IWQ'(M#;L8Xk!p)CiBV%cCsG_eWY@q!f);:]&2QG7Q62XoC[=ltm4hGJe)cuOFj1B1k?>AM#0e(c%#q%%8auLSFda=@0QetTm5n&#g;[[&)E_JI,::MWNR!_?nniXR,2GL6d^CkgI;gRX\sk_&4Kf,4mMnOc/[&OI1fpMskM,#.4.H*T@C'jN`S_^"JlcW@VE\*c7NEepU$MAr^;<lSIYa1jX0R1Vmkda3f@[WX(WUXP"I`r4VohW=LV5#-c$d1t/4&kk_)h:hI6ho7e]dg@4U[^"YWXeWQV*`+)^1='8uTb)6RQP8H1qI?U?W6_^&i;,6cumA]CN"\Adn#$k;B)6=0?nG,3)n_OG+,aMUXg^5Y)`BV8._dUCL"A\()`]nrohG-E&o2)`RW?8nJqiHS2N?9LdJfd^#_;oPhDk7)oq+=Xq88_eXt4O1*13&u4N9]eaNg>Wp0jm7[b7,BH./eCh9W`<0`7NTCp)Bf?7.3V-DQl/H'+mmf2~>
-endstream
-endobj
-136 0 obj
-<<
-/Contents 137 0 R
-/MediaBox [ 0 0 595.2756 841.8898 ]
-/Resources <<
-/Font 124 0 R
-/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->>
-/Rotate 0
-/Trans <<
->>
-/Type /Page
-/Parent 30 0 R
+/BaseFont /Times-Roman
+/Encoding /WinAnsiEncoding
+/Name /F3
+/Subtype /Type1
+/Type /Font
 >>
 endobj
-137 0 obj
+164 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ]
-/Length 2191
->>
-stream
-Gatm<>Bf,9&Ur?8R('Xe%O9i,7rQsqF.-r([^PQR6p_YuOPl:p<Ti!.)h8aH[FB>Zf6_<G!\h*%^6rD#9DjJ2G>Ss#f[(.Y#q:gHZ_K2\'&*7W\!ogjcD*4!;m=Q1I$rr3N.mMMLILS?Vs?0qnhd+A&dGDeH:=s3h006ScEN<2;4(t*@!E_&B'\7@T$E*_1*-m[,LLI!']Y@8O#f-C$C=N4BM]>BiF#Fod:sQrX#Cc!h;<VUGk:1^%d3$t\,Y=3rT<f052Y4FUq>B2rcJ%@5L\aRg3i(B%DAl@PUC1$^Inim-Fkj"CR,ne_<P%BH$1J/P:<=T]9f<^?Pe'(HS%>5WOB-'1;>H%0*hfd'G\=f"uYDj.Z32>3/uK\32dKc!=[R2cUBL/DFn!AX"U#Sl1eQ,6?UH#*E`I\5:LksHEdtjb3n)<Q(eWL7oMdkM@*9^Z7V<fe;..)d`T"nXkXeIW0K]1(0m99`)jd;7DIh0aCG4)W/"fQ6200PkO,O04q,F1MUF?TTuW@oq_>V+a5M(0nMduZ=%&I;\EHTU8[OcpB):;?_Q!Z\$rL]FW/m0+\g!-^+A_$6]El@Q!>.O4X#PugCl[%kbVIu6F;[K2L7pR$HeeQoBbEqpagl4.AE1f)MW%-JL*l9QnRRl=fK,Wu1L0QH1.,S_nqUa"I1WeN,1FYY<TMSRHq_BGAa7Sb=i"6VaRe@M:Ko3W'Dp:I(aX@)o>1'A.GEr$TUo_KaLQMYp/-"uTq8R^XO&q1^7Wc3m&\D-Y1Uoi:t=U:l^Po$p8eHKUr,6\&V$B'O2Q)g3E<j2Q`HUMJ=eE]6Oa7QX6-.gUQdM'(<K,fA.pbjMZ+$8V?SJop7`TZ.B%b-$tt]NqDe#ueVCk;[HtKRX\I[gH\$)VVMti05'Do6,`[4T(">fe:Q#m?2(aZrS@5mrbEo;U)XAf4hr\XMR+La(,ce'A0aV]38VO*Y@nHZt0qFhV&m3o+rlLBhFTe$FO4T$WfCN$Y7Bs%,D:p^M04:c2;[N,nP]^u^35EW"qE?UEs8*UU/=G<h[[//Ej>68cdebc+E2BO>Kdfi-Hc?S$pGfdbP?MHnX3Lc"f/V,\p^+R)i)4+`2)VK;DQK99\71Y$<V9C/[IhJdYlFa=juoiZ62ZG&:1k-D'ae6"E\UW+MDOI3D]%A%aECO72FD.X3p]*#.6Fn'QAOcM<`_XmJ]_4g7araFK_ZR(4,9<oQba=%dXeQM@;%_.EItCrU\lEfs!j8M3.<(_?=9O8OH;*0i&1:`P6VT;id`#(meS>+S#/&=ZLkjAk[u4j%T3*3kc++u)I$/7@'(>5F#tIXfB]!URLMF5fh#te$c'\bqY;nt_BaVH*acc&)J0/35EkBr$,r!gJ(Vrud>LI)=pB(Ic[I8LfjGD0/#6o2+)Bui?F<m&X"2?@e(7/h+^b$F*6t[g<=Zp@[L29n5CMl)oTmU''C.bpZ!&caKC0P4/'m*TqC[#<K800K]7m]>ZlR<D2/,tp$[+PH"NWHn40Kk%Zr0QE8UN!&$A:k:d%0M>j_r4h?PXWK>o]e!W0\-niF6sdU>FAK0=CZ1,IJHCHHRAkZW!3,/*`-"")\00I@(UU[/\>V0W]Nc^roJa.S\5koNnS[Hd9LdKI;:WJ-t7WU2[E%m1\9]78<H@?URu$HFJcV4&k.Se@rPRY'8n\a"CpRG1KBV-T12n9R=<@"o00a>+210SC<:s'+]+kWOYgqo;^jS*S?2lKg%l!![0&BcA<f/R9mnd],?#E\Se+F1X,SkEp7(eE1*M-CFZ@GiQ)or=_#$NPebkbTdtX@\:#25V\?Mu4R9P6*q``!UU>(d]P:6`&7'$\ZmoBjm9ffo^@nmSY[1e%9;_6LVm&UIh>uZUP%WK`OX@tmR;#B*%6Z[79hWq<+2o(O1XtQ^Q/(gW(A$7+j[WoGYJk0V_@SmQ09;Hfh_]%$XV@ksoV<;UOQQAd"s1t.qtQ/d.'HbBe#8E&:P6[I-*pH=IOH!/"btAA4)%#Y&e88(JmQF<LlOJUcN9*h^[^t*)FU]qYC)>!dH2W8^7/P;iHFa8oE<cUO'q7T&T,WL*-$Y?;EU"?T%UVtJ%>iYe5g9bnBd3h(7FI/h=g5@>n<qfc,$T)pA)kh]!t4D$kL'd7I*F8>8,AEY5e!0S4%T!g.9cCl_Yhp>ohc@j'PY`00;K"WobU`C%5OAF]7T~>
-endstream
-endobj
-138 0 obj
-<<
-/D [ 122 0 R /Fit ]
+/D [ 158 0 R /Fit ]
 /S /GoTo
 >>
 endobj
-139 0 obj
+165 0 obj
 <<
-/A 138 0 R
-/Title (24  What must work on launch day)
-/Prev 25 0 R
-/Parent 2 0 R
-/Count 0
-/Next 141 0 R
->>
-endobj
-140 0 obj
-<<
-/D [ 128 0 R /Fit ]
-/S /GoTo
->>
-endobj
-141 0 obj
-<<
-/A 140 0 R
-/Title (25  A receipt that explains the deal)
-/Prev 139 0 R
-/Parent 2 0 R
-/Count 0
-/Next 143 0 R
->>
-endobj
-142 0 obj
-<<
-/D [ 130 0 R /Fit ]
-/S /GoTo
->>
-endobj
-143 0 obj
-<<
-/A 142 0 R
-/Title (26  Useful features after checkout)
-/Prev 141 0 R
-/Parent 2 0 R
-/Count 0
-/Next 145 0 R
->>
-endobj
-144 0 obj
-<<
-/D [ 132 0 R /Fit ]
-/S /GoTo
->>
-endobj
-145 0 obj
-<<
-/A 144 0 R
-/Title (27  Would a shop pay for Pro\077)
-/Prev 143 0 R
-/Parent 2 0 R
-/Count 0
-/Next 147 0 R
->>
-endobj
-146 0 obj
-<<
-/D [ 134 0 R /Fit ]
-/S /GoTo
->>
-endobj
-147 0 obj
-<<
-/A 146 0 R
-/Title (28  Keep real orders recoverable)
-/Prev 145 0 R
-/Parent 2 0 R
-/Count 0
-/Next 149 0 R
->>
-endobj
-148 0 obj
-<<
-/D [ 136 0 R /Fit ]
-/S /GoTo
->>
-endobj
-149 0 obj
-<<
-/A 148 0 R
-/Title (29  Model the launch rules first)
-/Prev 147 0 R
+/A 164 0 R
+/Title (31  Which document to use)
+/Prev 157 0 R
 /Parent 2 0 R
 /Count 0
 >>
 endobj
 xref
-0 150
+0 166
 0000000000 65535 f 
 0000000015 00000 n 
 0000000100 00000 n 
@@ -12670,137 +15257,153 @@ xref
 0000002584 00000 n 
 0000002703 00000 n 
 0000002829 00000 n 
-0000002953 00000 n 
-0000003248 00000 n 
-0000003391 00000 n 
-0000003594 00000 n 
-0000010136 00000 n 
-0000010400 00000 n 
-0000010603 00000 n 
-0000017445 00000 n 
-0000017517 00000 n 
-0000017625 00000 n 
-0000018950 00000 n 
-0000019213 00000 n 
-0000035533 00000 n 
-0000036284 00000 n 
-0000037429 00000 n 
-0000037677 00000 n 
-0000067019 00000 n 
-0000067763 00000 n 
-0000069073 00000 n 
-0000069325 00000 n 
-0000087966 00000 n 
-0000088710 00000 n 
-0000088913 00000 n 
-0000095108 00000 n 
-0000095311 00000 n 
-0000102176 00000 n 
-0000102379 00000 n 
-0000109406 00000 n 
-0000109609 00000 n 
-0000118722 00000 n 
-0000118925 00000 n 
-0000128448 00000 n 
-0000128651 00000 n 
-0000138571 00000 n 
-0000138774 00000 n 
-0000144975 00000 n 
-0000145178 00000 n 
-0000151858 00000 n 
-0000152061 00000 n 
-0000158222 00000 n 
-0000158425 00000 n 
-0000166329 00000 n 
-0000166532 00000 n 
-0000174692 00000 n 
-0000174895 00000 n 
-0000181674 00000 n 
-0000181877 00000 n 
-0000189828 00000 n 
-0000190031 00000 n 
-0000197580 00000 n 
-0000197783 00000 n 
-0000204044 00000 n 
-0000204247 00000 n 
-0000210949 00000 n 
-0000211185 00000 n 
-0000211415 00000 n 
-0000211668 00000 n 
-0000211882 00000 n 
-0000217219 00000 n 
-0000217422 00000 n 
-0000223946 00000 n 
-0000224203 00000 n 
-0000224452 00000 n 
-0000224693 00000 n 
-0000224918 00000 n 
-0000225156 00000 n 
-0000225412 00000 n 
-0000225612 00000 n 
-0000231871 00000 n 
-0000232074 00000 n 
-0000236272 00000 n 
-0000236346 00000 n 
-0000236454 00000 n 
-0000237780 00000 n 
-0000238044 00000 n 
-0000254365 00000 n 
-0000255117 00000 n 
-0000256265 00000 n 
-0000256515 00000 n 
-0000285858 00000 n 
-0000286603 00000 n 
-0000287916 00000 n 
-0000288170 00000 n 
-0000306812 00000 n 
-0000307557 00000 n 
-0000307701 00000 n 
-0000307845 00000 n 
-0000307989 00000 n 
-0000308133 00000 n 
-0000308277 00000 n 
-0000308421 00000 n 
-0000308565 00000 n 
-0000308709 00000 n 
-0000308853 00000 n 
-0000314439 00000 n 
-0000314490 00000 n 
-0000314849 00000 n 
-0000315055 00000 n 
-0000317248 00000 n 
-0000317307 00000 n 
-0000317416 00000 n 
-0000317530 00000 n 
-0000317641 00000 n 
-0000317847 00000 n 
-0000319872 00000 n 
-0000320078 00000 n 
-0000322542 00000 n 
-0000322748 00000 n 
-0000324937 00000 n 
-0000325143 00000 n 
-0000327278 00000 n 
-0000327484 00000 n 
-0000329769 00000 n 
-0000329821 00000 n 
-0000329947 00000 n 
-0000329999 00000 n 
-0000330130 00000 n 
-0000330182 00000 n 
-0000330311 00000 n 
-0000330363 00000 n 
-0000330490 00000 n 
-0000330542 00000 n 
-0000330669 00000 n 
-0000330721 00000 n 
+0000002952 00000 n 
+0000003076 00000 n 
+0000003204 00000 n 
+0000003330 00000 n 
+0000003454 00000 n 
+0000003578 00000 n 
+0000003703 00000 n 
+0000003998 00000 n 
+0000004141 00000 n 
+0000004344 00000 n 
+0000010886 00000 n 
+0000011167 00000 n 
+0000011370 00000 n 
+0000018212 00000 n 
+0000018284 00000 n 
+0000018392 00000 n 
+0000019717 00000 n 
+0000019980 00000 n 
+0000036300 00000 n 
+0000037051 00000 n 
+0000038196 00000 n 
+0000038444 00000 n 
+0000067786 00000 n 
+0000068530 00000 n 
+0000069840 00000 n 
+0000070092 00000 n 
+0000088733 00000 n 
+0000089477 00000 n 
+0000089680 00000 n 
+0000095875 00000 n 
+0000096078 00000 n 
+0000102943 00000 n 
+0000103146 00000 n 
+0000110173 00000 n 
+0000110376 00000 n 
+0000119489 00000 n 
+0000119692 00000 n 
+0000129215 00000 n 
+0000129418 00000 n 
+0000139338 00000 n 
+0000139541 00000 n 
+0000145750 00000 n 
+0000145953 00000 n 
+0000152633 00000 n 
+0000152836 00000 n 
+0000158997 00000 n 
+0000159200 00000 n 
+0000167104 00000 n 
+0000167307 00000 n 
+0000175467 00000 n 
+0000175670 00000 n 
+0000182450 00000 n 
+0000182653 00000 n 
+0000190604 00000 n 
+0000190807 00000 n 
+0000198356 00000 n 
+0000198559 00000 n 
+0000204820 00000 n 
+0000205023 00000 n 
+0000211725 00000 n 
+0000211961 00000 n 
+0000212191 00000 n 
+0000212444 00000 n 
+0000212658 00000 n 
+0000217995 00000 n 
+0000218198 00000 n 
+0000224722 00000 n 
+0000224979 00000 n 
+0000225228 00000 n 
+0000225469 00000 n 
+0000225694 00000 n 
+0000225932 00000 n 
+0000226188 00000 n 
+0000226388 00000 n 
+0000232602 00000 n 
+0000232808 00000 n 
+0000237007 00000 n 
+0000237084 00000 n 
+0000237193 00000 n 
+0000238521 00000 n 
+0000238786 00000 n 
+0000255107 00000 n 
+0000255859 00000 n 
+0000257007 00000 n 
+0000257257 00000 n 
+0000286600 00000 n 
+0000287345 00000 n 
+0000288658 00000 n 
+0000288912 00000 n 
+0000307554 00000 n 
+0000308299 00000 n 
+0000308505 00000 n 
+0000313960 00000 n 
+0000314019 00000 n 
+0000314128 00000 n 
+0000314242 00000 n 
+0000314353 00000 n 
+0000314559 00000 n 
+0000319292 00000 n 
+0000319498 00000 n 
+0000325703 00000 n 
+0000325909 00000 n 
+0000330833 00000 n 
+0000331039 00000 n 
+0000336442 00000 n 
+0000336648 00000 n 
+0000342218 00000 n 
+0000342362 00000 n 
+0000342506 00000 n 
+0000342650 00000 n 
+0000342794 00000 n 
+0000342938 00000 n 
+0000343082 00000 n 
+0000343226 00000 n 
+0000343370 00000 n 
+0000343514 00000 n 
+0000349100 00000 n 
+0000349152 00000 n 
+0000349204 00000 n 
+0000349256 00000 n 
+0000349308 00000 n 
+0000349360 00000 n 
+0000349412 00000 n 
+0000349464 00000 n 
+0000349823 00000 n 
+0000350029 00000 n 
+0000352334 00000 n 
+0000352393 00000 n 
+0000352502 00000 n 
+0000352616 00000 n 
+0000352727 00000 n 
+0000352779 00000 n 
+0000352904 00000 n 
+0000353110 00000 n 
+0000355161 00000 n 
+0000355220 00000 n 
+0000355329 00000 n 
+0000355443 00000 n 
+0000355554 00000 n 
+0000355606 00000 n 
 trailer
 <<
-/Size 150
+/Size 166
 /Root 1 0 R
-/Info 121 0 R
+/Info 149 0 R
 /ID [ <ba7631b2131ba0d54b78fbabe3614329> <ba7631b2131ba0d54b78fbabe3614329> ]
 >>
 startxref
-330834
+355712
 %%EOF

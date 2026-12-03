@@ -856,7 +856,7 @@ endobj
 endobj
 25 0 obj
 <<
-/Length 3661
+/Length 3651
 >>
 stream
 1 0 0 1 0 0 cm
@@ -1061,7 +1061,7 @@ BT
 1 0 0 1 0 4 Tm
 /F2+0 12 Tf
 16 TL
-(Release verification) Tj
+(Foundation test evidence) Tj
 T*
 ET
 Q
@@ -1074,11 +1074,11 @@ BT
 1 0 0 1 0 34.3 Tm
 /F4+0 10.7 Tf
 15 TL
-(Hosted Supabase\054 live Groq and the desktop and phone\055width web flows passed\056 CI exercised signup) Tj
+(The QA report records hosted Supabase\054 live Groq and web smoke checks\056 CI exercised signup) Tj
 T*
-(and password recovery with Mailpit\056 Android and iOS bundles exported\056 Public deployment\054 hosted) Tj
+(and password recovery with Mailpit\056 Android and iOS bundles exported\056 Hosted production) Tj
 T*
-(email delivery and native device tests are pending\056) Tj
+(email delivery and native device tests are still pending\056) Tj
 T*
 ET
 Q
@@ -1657,7 +1657,7 @@ endobj
 endobj
 34 0 obj
 <<
-/Length 5012
+/Length 5026
 >>
 stream
 1 0 0 1 0 0 cm
@@ -1985,7 +1985,7 @@ BT
 1 0 0 1 0 4 Tm
 /F2+0 12 Tf
 16 TL
-(If document uploads are added) Tj
+(Marketplace supplier uploads \050planned\051) Tj
 T*
 ET
 Q
@@ -2000,9 +2000,9 @@ BT
 15 TL
 (Use private Supabase Storage for original PDFs and Postgres with pgvector for chunks and) Tj
 T*
-(embeddings\056 Extract and embed on the server\054 and enforce the same account or scheme access on) Tj
+(embeddings\056 Extract and embed on the server\054 with business access checks for search results) Tj
 T*
-(source files and search results\056 The current corpus is the versioned guide\056) Tj
+(and source PDF downloads\056 The foundation corpus remains the versioned guide\056) Tj
 T*
 ET
 Q
@@ -2038,7 +2038,7 @@ endobj
 /CreationDate (D\07220261202143943\05305\04700\047)
 /Creator (anonymous)
 /Keywords ()
-/ModDate (D\07220261202143943\05305\04700\047)
+/ModDate (D\07220261203)
 /Producer (ReportLab PDF Library \055 \050opensource\051)
 /Subject (Committee workflow\054 SaaS\054 Agentic AI\054 and RAG)
 /Title (SaudaMart Foundation \055 Workflow)
@@ -2073,16 +2073,16 @@ xref
 0000078135 00000 n 
 0000078420 00000 n 
 0000078668 00000 n 
-0000082382 00000 n 
-0000082609 00000 n 
-0000082868 00000 n 
-0000083137 00000 n 
-0000089895 00000 n 
-0000090129 00000 n 
-0000090397 00000 n 
-0000090652 00000 n 
-0000090871 00000 n 
-0000095936 00000 n 
+0000082372 00000 n 
+0000082599 00000 n 
+0000082858 00000 n 
+0000083127 00000 n 
+0000089885 00000 n 
+0000090119 00000 n 
+0000090387 00000 n 
+0000090642 00000 n 
+0000090861 00000 n 
+0000095940 00000 n 
 trailer
 <<
 /Size 36
@@ -2091,5 +2091,5 @@ trailer
 /ID [ <0d786dfa88be38169142b9c82c3326c5> <0d786dfa88be38169142b9c82c3326c5> ]
 >>
 startxref
-96295
+96277
 %%EOF

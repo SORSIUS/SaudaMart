@@ -38,7 +38,9 @@ flowchart LR
     Mailer -.-> SMTP["SMTP provider"]
 ```
 
-See the [foundation architecture and ERD PDF](docs/architecture/SaudaMart-Foundation-Architecture.pdf) or edit the [ERD source](docs/architecture/erd.dot). The marketplace ERD follows the launch blueprint.
+See the [foundation architecture and ERD PDF](docs/architecture/SaudaMart-Foundation-Architecture.pdf) or edit the [ERD source](docs/architecture/erd.dot).
+
+For the marketplace rebuild, review the [ERD reference](docs/architecture/SaudaMart-ERD.pdf), [wired ERD](docs/architecture/SaudaMart-Wired-ERD.pdf), and [DFD and RDBMS diagrams](docs/architecture/SaudaMart-DFD-and-RDBMS.pdf). Edit the [wired ERD source](docs/architecture/SaudaMart-Wired-ERD.drawio) and [DFD and RDBMS source](docs/architecture/SaudaMart-DFD-and-RDBMS.drawio) in Draw.io.
 
 ## Run locally
 
