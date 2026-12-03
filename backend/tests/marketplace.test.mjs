@@ -1,0 +1,150 @@
+import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+import test from 'node:test';
+import { createDatabase } from './createDatabase.mjs';
+
+const owner = '20000000-0000-0000-0000-000000000001';
+const staff = '20000000-0000-0000-0000-000000000002';
+const outsider = '20000000-0000-0000-0000-000000000003';
+const reviewer = '20000000-0000-0000-0000-000000000004';
+const unverified = '20000000-0000-0000-0000-000000000005';
+
+async function setup(t) {
+  const db = await createDatabase();
+  t.after(() => db.close());
+  for (const [user, name, verified] of [
+    [owner, 'Owner', true],
+    [staff, 'Staff', true],
+    [outsider, 'Outsider', true],
+    [reviewer, 'Reviewer', true],
+    [unverified, 'Unverified', false],
+  ]) {
+    await db.query(
+      'insert into auth.users(id,email,email_confirmed_at,raw_user_meta_data) values ($1,$2,$3,$4)',
+      [user, name.toLowerCase() + '@example.test', verified ? new Date().toISOString() : null,
+        JSON.stringify({ display_name: name, role: 'owner' })],
+    );
+  }
+  return db;
+}
+
+async function as(db, user) {
+  await db.exec('set role authenticated');
+  await db.query("select set_config('request.jwt.claim.sub', $1, false)", [user]);
+}
+
+async function call(db, name, ...params) {
+  const placeholders = params.map((_, i) => '$' + (i + 1)).join(',');
+  const { rows } = await db.query('select public.marketplace_' + name + '(' + placeholders + ') as result', params);
+  return rows[0].result;
+}
+
+test('marketplace profiles require verified email and create an isolated owner workspace', async t => {
+  const db = await setup(t);
+  await as(db, unverified);
+  await assert.rejects(call(db, 'me'), /verified account/);
+  await as(db, owner);
+  const key = randomUUID();
+  const business = await call(db, 'create_business', key, 'Shop Legal', 'Shop');
+  assert.equal(await call(db, 'create_business', key, 'Shop Legal', 'Shop'), business);
+  await assert.rejects(call(db, 'create_business', key, 'Changed', 'Shop'), /already used/);
+  const me = await call(db, 'me');
+  assert.equal(me.display_name, 'Owner');
+  assert.deepEqual(me.businesses.map(b => [b.id, b.roles]), [[business, ['owner']]]);
+
+  await as(db, outsider);
+  assert.deepEqual((await call(db, 'me')).businesses, []);
+  assert.deepEqual((await db.query('select id from marketplace.businesses')).rows, []);
+  assert.deepEqual((await db.query('select user_id from marketplace.profiles')).rows, [{ user_id: outsider }]);
+  await assert.rejects(call(db, 'create_location', business, 'Warehouse', 'Zone'), /unavailable/);
+  await assert.rejects(db.query("insert into marketplace.memberships(business_id,user_id) values ($1,$2)", [business, outsider]), /permission denied/);
+  await db.exec('set role anon');
+  await assert.rejects(call(db, 'me'), /permission denied/);
+});
+
+test('staff invitations are email-bound, single-use and scoped to owner-granted branches', async t => {
+  const db = await setup(t);
+  await as(db, owner);
+  const business = await call(db, 'create_business', randomUUID(), 'Shop Legal', 'Shop');
+  const branch = await call(db, 'create_location', business, 'North', 'Pickup');
+  assert.equal(await call(db, 'create_location', business, 'north', 'Pickup'), branch);
+  const otherBranch = await call(db, 'create_location', business, 'South', 'Pickup');
+  assert.deepEqual((await call(db, 'me')).businesses[0].locations.map(l => l.id), [branch, otherBranch]);
+  await assert.rejects(call(db, 'invite_staff', business, 'staff@example.test', 'owner'), /invalid/);
+  const invite = await call(db, 'invite_staff', business, 'Staff@example.test', 'stock_clerk');
+  const pending = await call(db, 'invite_staff', business, 'staff@example.test', 'approver');
+
+  await as(db, outsider);
+  await assert.rejects(call(db, 'accept_invite', invite.code), /unavailable/);
+  const otherBusiness = await call(db, 'create_business', randomUUID(), 'Other Legal', 'Other');
+  const otherLocation = await call(db, 'create_location', otherBusiness, 'Other', 'Pickup');
+
+  await as(db, staff);
+  const member = await call(db, 'accept_invite', invite.code);
+  assert.equal(await call(db, 'accept_invite', invite.code), member);
+  await assert.rejects(call(db, 'accept_invite', pending.code), /active membership/);
+  assert.deepEqual((await call(db, 'me')).businesses[0].roles, ['stock_clerk']);
+  assert.deepEqual((await db.query('select id from marketplace.business_locations')).rows, []);
+  await assert.rejects(call(db, 'grant_location', business, member, branch), /unavailable/);
+
+  await as(db, owner);
+  await assert.rejects(call(db, 'grant_location', business, member, otherLocation), /unavailable/);
+  await call(db, 'grant_location', business, member, branch);
+  await call(db, 'grant_location', business, member, branch);
+
+  await as(db, staff);
+  assert.deepEqual((await call(db, 'me')).businesses[0].locations.map(l => l.id), [branch]);
+  assert.deepEqual((await db.query('select id from marketplace.business_locations')).rows, [{ id: branch }]);
+  await assert.rejects(db.query('select token_digest from marketplace.business_invites'), /permission denied/);
+
+  await as(db, owner);
+  await call(db, 'revoke_member', business, member);
+  await as(db, staff);
+  assert.deepEqual((await call(db, 'me')).businesses, []);
+  await assert.rejects(call(db, 'accept_invite', pending.code), /unavailable/);
+  await assert.rejects(call(db, 'accept_invite', invite.code), /unavailable/);
+
+  await as(db, owner);
+  const revoked = await call(db, 'invite_staff', business, 'staff@example.test', 'purchaser');
+  await call(db, 'revoke_invite', business, revoked.id);
+  const fresh = await call(db, 'invite_staff', business, 'staff@example.test', 'purchaser');
+  await as(db, staff);
+  await assert.rejects(call(db, 'accept_invite', revoked.code), /unavailable/);
+  await call(db, 'accept_invite', fresh.code);
+  assert.deepEqual((await call(db, 'me')).businesses[0].roles, ['purchaser']);
+  assert.deepEqual((await call(db, 'me')).businesses[0].locations, []);
+  await db.exec('reset role');
+  assert.equal((await db.query("select count(*)::integer as n from marketplace.audit_events where action = 'location.granted'")).rows[0].n, 1);
+});
+
+test('only an assigned reviewer can decide a capability and the reason stays private', async t => {
+  const db = await setup(t);
+  await as(db, owner);
+  const business = await call(db, 'create_business', randomUUID(), 'Shop Legal', 'Shop');
+  const sale = await call(db, 'submit_verification', business, 'sell');
+  const buy = await call(db, 'submit_verification', business, 'buy_trade');
+  assert.equal(await call(db, 'submit_verification', business, 'sell'), sale);
+  await assert.rejects(call(db, 'decide_verification', sale, 'approved', 'Owner'), /Reviewer access/);
+  await as(db, reviewer);
+  await call(db, 'me');
+  await assert.rejects(call(db, 'assigned_verifications'), /Reviewer access/);
+  await db.exec('reset role');
+  await db.query("insert into marketplace.platform_roles(user_id, role) values ($1, 'reviewer')", [reviewer]);
+  await as(db, reviewer);
+  assert.deepEqual(await call(db, 'assigned_verifications'), []);
+  await assert.rejects(call(db, 'decide_verification', sale, 'approved', 'Unassigned'), /unavailable/);
+  await db.exec('reset role');
+  await db.query('update marketplace.verification_cases set assigned_to = $1 where id in ($2,$3)', [reviewer, sale, buy]);
+  await as(db, reviewer);
+  assert.equal((await call(db, 'assigned_verifications')).length, 2);
+  await call(db, 'decide_verification', sale, 'approved', 'Seller evidence verified');
+  await call(db, 'decide_verification', sale, 'approved', 'Seller evidence verified');
+  await assert.rejects(call(db, 'decide_verification', sale, 'rejected', 'Different'), /already decided/);
+  await call(db, 'decide_verification', buy, 'rejected', 'Needs new evidence');
+  await as(db, owner);
+  assert.deepEqual((await call(db, 'me')).businesses[0].capabilities, { sell: 'approved', buy_trade: 'rejected' });
+  await assert.rejects(db.query('select private_reason from marketplace.verification_cases'), /permission denied/);
+  await assert.rejects(call(db, 'submit_verification', business, 'sell'), /already approved/);
+  assert.notEqual(await call(db, 'submit_verification', business, 'buy_trade'), buy);
+  assert.equal((await call(db, 'me')).businesses[0].capabilities.buy_trade, 'pending');
+});

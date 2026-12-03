@@ -1,6 +1,10 @@
+# Runtime dependencies for FastAPI, the Supabase HTTP adapter, and the foundation assistant.
+# Install from backend with: python -m pip install -r requirements.txt
 fastapi==0.165.0
 httpx==0.29.0
 uvicorn==0.55.0
+
+# Foundation assistant guide search and signed Supabase Auth email hook.
 fastembed==0.7.4
 sqlite-vec==0.1.9
 standardwebhooks==1.1.0

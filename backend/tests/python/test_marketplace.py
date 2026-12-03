@@ -1,0 +1,99 @@
+import json
+
+import httpx
+import pytest
+from fastapi.testclient import TestClient
+
+from saudamart.create_app import create_app
+from saudamart.Settings import Settings
+
+
+ID = "aaaaaaaa-0000-4000-8000-000000000001"
+TODAY = "2026-12-03T12:00:00Z"
+HEADERS = {"Authorization": "Bearer caller-jwt"}
+SETTINGS = Settings(supabase_url="https://supabase.example", supabase_key="publishable")
+PREFIX = "/v1/marketplace"
+BUSINESS = f"/businesses/{ID}"
+
+
+@pytest.mark.parametrize(("method", "path", "body", "command", "arguments", "rpc_response", "status"), [
+    ("GET", "/me", None, "me", {}, {"user_id": ID, "display_name": "Owner", "businesses": []}, 200),
+    ("POST", "/businesses", {"creation_key": ID, "legal_name": " Tea Shop ", "public_name": "Tea"},
+     "create_business", {"p_creation_key": ID, "p_legal_name": "Tea Shop", "p_public_name": "Tea"}, ID, 201),
+    ("POST", BUSINESS + "/locations", {"label": "North", "dispatch_area": "Pickup"},
+     "create_location", {"p_business": ID, "p_label": "North", "p_dispatch_area": "Pickup"}, ID, 201),
+    ("POST", BUSINESS + "/invites", {"email": "staff@example.test", "role": "stock_clerk"},
+     "invite_staff", {"p_business": ID, "p_email": "staff@example.test", "p_role": "stock_clerk"},
+     {"id": ID, "code": ID, "expires_at": TODAY}, 201),
+    ("POST", "/invites/accept", {"code": ID}, "accept_invite", {"p_code": ID}, ID, 200),
+    ("DELETE", BUSINESS + f"/invites/{ID}", None, "revoke_invite", {"p_business": ID, "p_invite": ID}, None, 204),
+    ("PUT", BUSINESS + f"/members/{ID}/locations/{ID}", None, "grant_location",
+     {"p_business": ID, "p_member": ID, "p_location": ID}, None, 204),
+    ("DELETE", BUSINESS + f"/members/{ID}", None, "revoke_member", {"p_business": ID, "p_member": ID}, None, 204),
+    ("POST", BUSINESS + "/verifications", {"capability": "sell"}, "submit_verification",
+     {"p_business": ID, "p_capability": "sell"}, ID, 201),
+    ("GET", "/review/verifications", None, "assigned_verifications", {}, [], 200),
+    ("PUT", f"/review/verifications/{ID}", {"decision": "approved", "reason": "Evidence reviewed"},
+     "decide_verification", {"p_case": ID, "p_decision": "approved", "p_reason": "Evidence reviewed"}, None, 204),
+])
+def test_marketplace_routes_forward_only_validated_inputs(method, path, body, command, arguments, rpc_response, status):
+    def supabase(request):
+        assert request.url == f"https://supabase.example/rest/v1/rpc/marketplace_{command}"
+        assert request.headers["authorization"] == "Bearer caller-jwt"
+        assert request.headers["apikey"] == "publishable"
+        assert json.loads(request.content) == arguments
+        return httpx.Response(200, json=rpc_response)
+
+    app = create_app(SETTINGS, transport=httpx.MockTransport(supabase))
+    with TestClient(app) as client:
+        response = client.request(method, PREFIX + path, json=body, headers=HEADERS)
+
+    assert response.status_code == status, response.text
+    if status == 204:
+        assert response.content == b""
+    elif command == "invite_staff":
+        assert response.headers["cache-control"] == "no-store"
+        assert response.json()["code"] == ID
+
+
+@pytest.mark.parametrize(("upstream", "code", "status"), [
+    (401, "PGRST301", 401), (403, "42501", 403), (409, "23505", 409),
+    (400, "22023", 422), (404, "PGRST202", 503), (429, "rate_limit", 429),
+    (500, "40P01", 503), (500, "unexpected", 502),
+])
+def test_marketplace_errors_do_not_leak_database_details(upstream, code, status):
+    transport = httpx.MockTransport(lambda _: httpx.Response(
+        upstream, json={"code": code, "message": "internal database diagnostic"}
+    ))
+    with TestClient(create_app(SETTINGS, transport=transport)) as client:
+        response = client.get(PREFIX + "/me", headers=HEADERS)
+    assert response.status_code == status
+    assert "internal database diagnostic" not in response.text
+
+
+def test_marketplace_auth_validation_and_cors():
+    def unexpected(_):
+        pytest.fail("Invalid or unconfigured request reached Supabase")
+
+    with TestClient(create_app(SETTINGS, transport=httpx.MockTransport(unexpected))) as client:
+        assert client.get(PREFIX + "/me").status_code == 401
+        assert client.post(PREFIX + BUSINESS + "/invites", headers=HEADERS,
+                           json={"email": "owner@example.test", "role": "owner"}).status_code == 422
+        preflight = client.options(PREFIX + "/me", headers={
+            "Origin": "http://localhost:5173", "Access-Control-Request-Method": "GET",
+            "Access-Control-Request-Headers": "authorization",
+        })
+        assert preflight.status_code == 200
+        assert preflight.headers["access-control-allow-origin"] == "http://localhost:5173"
+
+    settings = Settings(supabase_url="", supabase_key="")
+    with TestClient(create_app(settings, transport=httpx.MockTransport(unexpected))) as client:
+        assert client.get(PREFIX + "/me", headers=HEADERS).status_code == 503
+
+
+def test_marketplace_handles_network_failure():
+    def unavailable(request):
+        raise httpx.ConnectError("private network failure", request=request)
+
+    with TestClient(create_app(SETTINGS, transport=httpx.MockTransport(unavailable))) as client:
+        assert client.get(PREFIX + "/me", headers=HEADERS).status_code == 502

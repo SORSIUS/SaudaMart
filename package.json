@@ -14,7 +14,8 @@
     "typecheck": "npm run typecheck --workspaces --if-present",
     "build": "npm run build -w @saudamart/web",
     "test:db": "node --test backend/tests/*.test.mjs",
-    "test:supabase": "node --test backend/tests/supabase/*.test.mjs"
+    "test:supabase": "node --test backend/tests/supabase/*.test.mjs",
+    "test:marketplace:supabase": "node --test backend/tests/integration/marketplace.test.mjs"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.3.15",

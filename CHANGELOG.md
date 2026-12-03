@@ -1,0 +1,19 @@
+# Changelog
+
+## 2026-12-03
+
+### Marketplace backend milestone 1
+
+- Added a backend implementation sheet to the DFD/RDBMS PDF and Draw.io workbook.
+- Added Marketplace PostgreSQL migrations for verified profiles, businesses, memberships, roles, branch grants, invitations, capability reviews and audit events.
+- Kept marketplace data in its own schema. Public RPCs use the caller's verified Supabase identity, while row-level security limits direct reads.
+- Added FastAPI routes under /v1/marketplace for workspace onboarding, invitations, branch access and verification review. Added OpenAPI response schemas and enabled the required browser request methods.
+- Made business creation safe to retry with a client creation key. Serialized access changes per workspace and stored invitation digests in place of raw codes.
+- Added database and API tests, plus a disposable Supabase integration test in CI. Updated the README and wrote a dedicated marketplace test report.
+- Kept runtime packages pinned in backend/requirements.txt and documented which features use them. The identity routes run over HTTP without a FastMCP service.
+
+### Earlier design baseline
+
+- Defined the working launch, marketplace roles and quote-to-receipt workflow in the architecture proposal.
+- Documented table keys, relationships and ownership in the ERD and wired ERD.
+- Created balanced DFD Levels 0, 1 and 2 and relational diagrams. Versioned the PDFs and their editable sources alongside the foundation references.

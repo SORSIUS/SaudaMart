@@ -2,7 +2,37 @@
 
 SaudaMart is a planned retail and wholesale marketplace for small shops, suppliers and household customers. Shopkeepers will manage inventory and compare replenishment orders with delivery included. Sellers will publish products and fulfill orders. Customers will shop at retail or qualify for bulk prices.
 
-The [product and launch blueprint](docs/development/SaudaMart-Architecture-and-Proposal.pdf) defines the marketplace workflows, architecture, and first working release. The current checkout contains the reusable account, stock, and ledger foundation on React web and Expo mobile. The catalog, checkout, fulfillment, and Pro workflows are part of the marketplace rebuild.
+The [product and launch blueprint](docs/development/SaudaMart-Architecture-and-Proposal.pdf) defines the working release. The marketplace backend starts with verified profiles, business workspaces, branch-scoped roles, staff invitations and capability reviews. The existing web and Expo apps use the reusable accounts, stock and ledger foundation. Follow implementation changes in the [changelog](CHANGELOG.md).
+
+## Marketplace backend
+
+From the repository root, start a disposable local Supabase stack. The migration command also applies pending migrations to a running local stack.
+
+```sh
+supabase start
+supabase migration up --local
+supabase status
+cd backend
+python -m venv .venv
+```
+
+Activate the virtual environment before installing or running. On Windows PowerShell, use `. .\.venv\Scripts\Activate.ps1`. Set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` in the shell that launches FastAPI, using the local CLI output. Marketplace routes work with these two variables. The guide index, Groq and SMTP settings support the separate foundation features below.
+
+```sh
+python -m pip install -r requirements.txt
+python -m uvicorn saudamart.main:app --host 127.0.0.1 --port 8100 --reload
+```
+
+Sign in with an email-confirmed Supabase user and send the user's access token as `Authorization: Bearer <access_token>`. Open [FastAPI docs on localhost](http://127.0.0.1:8100/docs), use **Authorize**, and try `GET /v1/marketplace/me` to provision the profile. Use `POST /v1/marketplace/businesses` with a client-generated UUID as `creation_key`. Reuse that key when retrying the same creation.
+
+| Workflow | Marketplace API |
+| --- | --- |
+| Personal profile and visible workspaces | `GET /me` |
+| Create a business and a branch | `POST /businesses`, `POST /businesses/{business_id}/locations` |
+| Invite or remove staff; grant branch access | Business routes under `/businesses/{business_id}` and `POST /invites/accept` |
+| Request and review buy or sell capabilities | `POST /businesses/{business_id}/verifications`, `GET /review/verifications`, `PUT /review/verifications/{case_id}` |
+
+Owners share invitation codes privately. Staff accept using the invited, verified email address and start with assigned-branch scope. An operator grants the private `reviewer` role and assigns a pending case in PostgreSQL. The [marketplace test report](docs/qa/marketplace-backend-test-report.md) gives the operator steps and the verification commands for this milestone.
 
 ## Existing foundation
 

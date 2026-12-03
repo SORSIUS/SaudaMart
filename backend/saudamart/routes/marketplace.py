@@ -1,0 +1,211 @@
+from collections.abc import AsyncIterator
+from datetime import datetime
+from typing import Annotated, Literal
+from uuid import UUID
+
+import httpx
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from pydantic import BaseModel, ConfigDict, Field
+
+
+router = APIRouter(prefix="/v1/marketplace", tags=["marketplace"])
+bearer = HTTPBearer()
+StaffRole = Literal["purchaser", "approver", "stock_clerk", "catalog_manager", "fulfillment_clerk"]
+Capability = Literal["buy_trade", "sell"]
+
+
+class Input(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+
+class BusinessInput(Input):
+    creation_key: UUID
+    legal_name: str = Field(min_length=1, max_length=150)
+    public_name: str = Field(min_length=1, max_length=100)
+
+
+class LocationInput(Input):
+    label: str = Field(min_length=1, max_length=100)
+    dispatch_area: str = Field(min_length=1, max_length=120)
+
+
+class StaffInviteInput(Input):
+    email: str = Field(max_length=254, pattern=r"^[^\s@]+@[^\s@]+\.[^\s@]+$")
+    role: StaffRole
+
+
+class InviteCodeInput(Input):
+    code: UUID
+
+
+class CapabilityInput(Input):
+    capability: Capability
+
+
+class DecisionInput(Input):
+    decision: Literal["approved", "rejected"]
+    reason: str = Field(min_length=1, max_length=1000)
+
+
+class ResourceId(BaseModel):
+    id: UUID
+
+
+class AcceptedInvite(BaseModel):
+    membership_id: UUID
+
+
+class InviteResult(ResourceId):
+    code: UUID
+    expires_at: datetime
+
+
+class Location(BaseModel):
+    id: UUID
+    label: str
+    dispatch_area: str
+
+
+class Workspace(BaseModel):
+    id: UUID
+    public_name: str
+    membership_id: UUID
+    roles: list[StaffRole | Literal["owner"]]
+    locations: list[Location]
+    capabilities: dict[Capability, Literal["pending", "approved", "rejected", "suspended"]]
+
+
+class AccountSession(BaseModel):
+    user_id: UUID
+    display_name: str
+    businesses: list[Workspace]
+
+
+class VerificationCase(ResourceId):
+    business_id: UUID
+    legal_name: str
+    public_name: str
+    capability: Capability
+    submitted_at: datetime
+
+
+class MarketplaceSession:
+    """Use the caller's Supabase session for every marketplace RPC."""
+
+    def __init__(self, http: httpx.AsyncClient, base_url: str, key: str, token: str):
+        self.http = http
+        self.endpoint = f"{base_url.rstrip('/')}/rest/v1/rpc"
+        self.headers = {"apikey": key, "Authorization": f"Bearer {token}"}
+
+    async def call(self, command: str, **arguments):
+        try:
+            response = await self.http.post(
+                f"{self.endpoint}/marketplace_{command}", headers=self.headers, json=arguments
+            )
+        except httpx.RequestError as error:
+            raise HTTPException(502, "Marketplace data is temporarily unavailable.") from error
+
+        if response.status_code == 401:
+            raise HTTPException(401, "Sign in again.", headers={"WWW-Authenticate": "Bearer"})
+        if response.status_code == 403:
+            raise HTTPException(403, "This action requires a verified account and the matching role.")
+        if response.status_code == 409:
+            raise HTTPException(409, "This request conflicts with the current marketplace state.")
+        if response.status_code == 429:
+            raise HTTPException(429, "The marketplace is busy. Try again shortly.")
+        try:
+            data = response.json() if response.content else None
+        except ValueError as error:
+            raise HTTPException(502, "Marketplace data is temporarily unavailable.") from error
+        if response.is_success:
+            return data
+        code = data.get("code") if isinstance(data, dict) else None
+        if code == "22023":
+            raise HTTPException(422, "Marketplace input is invalid.")
+        if code == "PGRST202":
+            raise HTTPException(503, "Marketplace database commands are unavailable.")
+        if code in ("40P01", "40001"):
+            raise HTTPException(503, "Marketplace data changed. Retry the request.")
+        raise HTTPException(502, "Marketplace data is temporarily unavailable.")
+
+
+async def marketplace_session(
+    request: Request,
+    credentials: Annotated[HTTPAuthorizationCredentials, Depends(bearer)],
+) -> AsyncIterator[MarketplaceSession]:
+    settings = request.app.state.settings
+    if not (settings.supabase_url and settings.supabase_key):
+        raise HTTPException(503, "The marketplace database is not configured.")
+    async with httpx.AsyncClient(timeout=15, transport=request.app.state.transport) as http:
+        yield MarketplaceSession(http, settings.supabase_url, settings.supabase_key, credentials.credentials)
+
+
+Session = Annotated[MarketplaceSession, Depends(marketplace_session)]
+
+
+@router.get("/me", response_model=AccountSession)
+async def me(session: Session):
+    return await session.call("me")
+
+
+@router.post("/businesses", status_code=201, response_model=ResourceId)
+async def create_business(body: BusinessInput, session: Session):
+    return {"id": await session.call(
+        "create_business", p_creation_key=str(body.creation_key),
+        p_legal_name=body.legal_name, p_public_name=body.public_name,
+    )}
+
+
+@router.post("/businesses/{business_id}/locations", status_code=201, response_model=ResourceId)
+async def create_location(business_id: UUID, body: LocationInput, session: Session):
+    return {"id": await session.call(
+        "create_location", p_business=str(business_id), p_label=body.label, p_dispatch_area=body.dispatch_area,
+    )}
+
+
+@router.post("/businesses/{business_id}/invites", status_code=201, response_model=InviteResult)
+async def invite_staff(business_id: UUID, body: StaffInviteInput, response: Response, session: Session):
+    response.headers["Cache-Control"] = "no-store"
+    return await session.call("invite_staff", p_business=str(business_id), p_email=body.email, p_role=body.role)
+
+
+@router.post("/invites/accept", response_model=AcceptedInvite)
+async def accept_invite(body: InviteCodeInput, session: Session):
+    return {"membership_id": await session.call("accept_invite", p_code=str(body.code))}
+
+
+@router.delete("/businesses/{business_id}/invites/{invite_id}", status_code=204)
+async def revoke_invite(business_id: UUID, invite_id: UUID, session: Session):
+    await session.call("revoke_invite", p_business=str(business_id), p_invite=str(invite_id))
+
+
+@router.put("/businesses/{business_id}/members/{member_id}/locations/{location_id}", status_code=204)
+async def grant_location(business_id: UUID, member_id: UUID, location_id: UUID, session: Session):
+    await session.call(
+        "grant_location", p_business=str(business_id), p_member=str(member_id), p_location=str(location_id),
+    )
+
+
+@router.delete("/businesses/{business_id}/members/{member_id}", status_code=204)
+async def revoke_member(business_id: UUID, member_id: UUID, session: Session):
+    await session.call("revoke_member", p_business=str(business_id), p_member=str(member_id))
+
+
+@router.post("/businesses/{business_id}/verifications", status_code=201, response_model=ResourceId)
+async def submit_verification(business_id: UUID, body: CapabilityInput, session: Session):
+    return {"id": await session.call(
+        "submit_verification", p_business=str(business_id), p_capability=body.capability,
+    )}
+
+
+@router.get("/review/verifications", response_model=list[VerificationCase])
+async def assigned_verifications(session: Session):
+    return await session.call("assigned_verifications")
+
+
+@router.put("/review/verifications/{case_id}", status_code=204)
+async def decide_verification(case_id: UUID, body: DecisionInput, session: Session):
+    await session.call(
+        "decide_verification", p_case=str(case_id), p_decision=body.decision, p_reason=body.reason,
+    )
