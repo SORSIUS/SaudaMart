@@ -5,11 +5,29 @@ from uuid import UUID
 
 import httpx
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
+from fastapi.exceptions import ResponseValidationError
+from fastapi.routing import APIRoute
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, ConfigDict, Field
 
 
-router = APIRouter(prefix="/v1/marketplace", tags=["marketplace"])
+class MarketplaceRoute(APIRoute):
+    def get_route_handler(self):
+        handle = super().get_route_handler()
+
+        async def route(request: Request) -> Response:
+            try:
+                response = await handle(request)
+            except ResponseValidationError as error:
+                raise HTTPException(502, "Marketplace data is temporarily unavailable.") from error
+            if request.method == "GET":
+                response.headers["Cache-Control"] = "no-store"
+            return response
+
+        return route
+
+
+router = APIRouter(prefix="/v1/marketplace", tags=["marketplace"], route_class=MarketplaceRoute)
 bearer = HTTPBearer()
 StaffRole = Literal["purchaser", "approver", "stock_clerk", "catalog_manager", "fulfillment_clerk"]
 Capability = Literal["buy_trade", "sell"]

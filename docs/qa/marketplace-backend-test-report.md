@@ -54,3 +54,10 @@ Catalog and delivery rules build on verified seller capability and branch scope.
 The current suite retains 3 marketplace database tests, 28 FastAPI and signed-email tests, and 6 shared client tests. These passed locally, with TypeScript checks and the web build. The previous milestone counts above refer to its historical test run.
 
 The disposable CI browser step uses `backend/tests/browser/auth_smoke.py` for signup, independent sessions, recovery, and desktop and 390px accessibility checks. The marketplace FastAPI integration test remains part of the same disposable-stack job.
+
+## Retest on 4 December 2026
+
+- Passed 3 PostgreSQL tests, 29 Python tests, 6 shared client tests, TypeScript checks, the Vite production build, Android and iOS exports, and `pip check`.
+- Verified that an invalid Supabase success response returns HTTP 502 and that private account and verification reads send `Cache-Control: no-store`.
+- Confirmed the prior cleanup commit's [full CI run](https://github.com/SORSIUS/SaudaMart/actions/runs/47097928153) passed the disposable Supabase and Chromium checks.
+- The production npm audit reported 3 high and 3 moderate entries in the Expo dependency chain, including inherited parent-package entries. The installed Expo 55 patch and its CLI are the newest published for that range. The fixes for the nested [Zod](https://github.com/advisories/GHSA-mrhx-c7xc-m3w5), [glob](https://github.com/advisories/GHSA-qxr8-q827-836c) and [minimatch](https://github.com/advisories/GHSA-c859-jr93-m5j4) advisories require versions outside the installed parents' ranges. The audit's forced Expo downgrade was left unapplied.

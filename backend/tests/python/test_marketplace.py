@@ -49,6 +49,8 @@ def test_marketplace_routes_forward_only_validated_inputs(method, path, body, co
         response = client.request(method, PREFIX + path, json=body, headers=HEADERS)
 
     assert response.status_code == status, response.text
+    if method == "GET":
+        assert response.headers["cache-control"] == "no-store"
     if status == 204:
         assert response.content == b""
     elif command == "invite_staff":
@@ -97,3 +99,14 @@ def test_marketplace_handles_network_failure():
 
     with TestClient(create_app(SETTINGS, transport=httpx.MockTransport(unavailable))) as client:
         assert client.get(PREFIX + "/me", headers=HEADERS).status_code == 502
+
+
+def test_marketplace_handles_invalid_success_response():
+    transport = httpx.MockTransport(lambda _: httpx.Response(
+        200, json={"unexpected": "internal database diagnostic"}
+    ))
+    with TestClient(create_app(SETTINGS, transport=transport)) as client:
+        response = client.get(PREFIX + "/me", headers=HEADERS)
+
+    assert response.status_code == 502
+    assert response.json() == {"detail": "Marketplace data is temporarily unavailable."}

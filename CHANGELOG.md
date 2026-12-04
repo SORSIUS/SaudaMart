@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-04
+
+- Return HTTP 502 when Supabase sends a response that fails the marketplace API contract.
+- Prevent caching of marketplace account and verification reads.
+- Reran the backend, client and build checks. Recorded the remaining Expo dependency advisories in the marketplace test report.
+
 ## 2026-12-03
 
 ### Retire the savings-project backend
