@@ -98,6 +98,24 @@ class AccountSession(BaseModel):
     user_id: UUID
     display_name: str
     businesses: list[Workspace]
+    can_review: bool = False
+
+
+class TeamMember(ResourceId):
+    display_name: str
+    roles: list[StaffRole | Literal["owner"]]
+    location_ids: list[UUID]
+
+
+class PendingInvite(ResourceId):
+    email: str
+    role: StaffRole
+    expires_at: datetime
+
+
+class Team(BaseModel):
+    members: list[TeamMember]
+    invites: list[PendingInvite]
 
 
 class VerificationCase(ResourceId):
@@ -180,6 +198,11 @@ async def create_location(business_id: UUID, body: LocationInput, session: Sessi
     return {"id": await session.call(
         "create_location", p_business=str(business_id), p_label=body.label, p_dispatch_area=body.dispatch_area,
     )}
+
+
+@router.get("/businesses/{business_id}/team", response_model=Team)
+async def team(business_id: UUID, session: Session):
+    return await session.call("team", p_business=str(business_id))
 
 
 @router.post("/businesses/{business_id}/invites", status_code=201, response_model=InviteResult)

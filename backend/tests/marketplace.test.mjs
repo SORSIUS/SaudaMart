@@ -72,6 +72,10 @@ test('staff invitations are email-bound, single-use and scoped to owner-granted 
   assert.deepEqual((await call(db, 'me')).businesses[0].locations.map(l => l.id), [branch, otherBranch]);
   await assert.rejects(call(db, 'invite_staff', business, 'staff@example.test', 'owner'), /invalid/);
   const invite = await call(db, 'invite_staff', business, 'Staff@example.test', 'stock_clerk');
+  const team = await call(db, 'team', business);
+  assert.deepEqual(team.members.map(m => m.display_name), ['Owner']);
+  assert.deepEqual(team.invites.map(i => Object.keys(i).sort()), [['email', 'expires_at', 'id', 'role']]);
+  assert.equal((await call(db, 'me')).can_review, false);
   const pending = await call(db, 'invite_staff', business, 'staff@example.test', 'approver');
 
   await as(db, outsider);
@@ -80,6 +84,7 @@ test('staff invitations are email-bound, single-use and scoped to owner-granted 
   const otherLocation = await call(db, 'create_location', otherBusiness, 'Other', 'Pickup');
 
   await as(db, staff);
+  await assert.rejects(call(db, 'team', business), /unavailable/);
   const member = await call(db, 'accept_invite', invite.code);
   assert.equal(await call(db, 'accept_invite', invite.code), member);
   await assert.rejects(call(db, 'accept_invite', pending.code), /active membership/);
@@ -98,6 +103,8 @@ test('staff invitations are email-bound, single-use and scoped to owner-granted 
   await assert.rejects(db.query('select token_digest from marketplace.business_invites'), /permission denied/);
 
   await as(db, owner);
+  const roster = await call(db, 'team', business);
+  assert.deepEqual(roster.members.find(m => m.id === member).location_ids, [branch]);
   await call(db, 'revoke_member', business, member);
   await as(db, staff);
   assert.deepEqual((await call(db, 'me')).businesses, []);
