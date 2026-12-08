@@ -1,0 +1,46 @@
+/* The shop desk uses the type hierarchy and fine rules of a printed register. */
+:root {
+  --background: #f4f1e8;
+  --surface: #faf8f1;
+  --paper: #efece1;
+  --ink: #253a30;
+  --muted: #546357;
+  --line: #c7cbbd;
+  --accent: #285745;
+  --accent-dark: #183f31;
+  --tint: #e5ebdf;
+  --rust: #96492e;
+}
+.topbar { border-top: 4px solid var(--accent); }
+.wordmark { font: bold 1.65rem/1 Georgia, serif; letter-spacing: -.065em; }
+.brand-mark { width: 31px; height: 30px; padding: 7px 5px 5px; border-radius: 1px; border-bottom: 3px double var(--surface); }
+.brand-mark i { height: 100%; border-radius: 0; }
+.brand-mark i:nth-child(2) { height: 72%; }
+.skip-link { position: fixed; top: -6em; left: .5rem; z-index: 5; padding: .7rem; background: var(--surface); color: var(--ink); }
+.skip-link:focus { top: .5rem; }
+.auth-layout { width: min(calc(100% - 3rem), 70rem); grid-template-columns: minmax(0, 1.2fr) minmax(17rem, .8fr); gap: clamp(2rem, 7vw, 7rem); align-items: center; }
+.auth-intro { position: relative; background: transparent; border: 0; border-radius: 0; }
+.auth-copy { padding: 0 0 1.4rem; }
+.auth-intro h1 { font-size: clamp(2.6rem, 6vw, 5.3rem); line-height: .99; }
+.auth-intro p { max-width: 41ch; margin-top: .9rem; }
+.auth-image { border-block: 1px solid var(--line); aspect-ratio: 1.95; }
+.panel, .scheme-header, .stock-card, .round-card { border-radius: 5px; }
+.auth-panel { border: 0; border-top: 3px solid var(--accent); border-radius: 0; background: transparent; box-shadow: none; padding: 1.4rem 0; }
+.auth-panel h2 { font: 500 2.1rem/1.15 Georgia, serif; margin-bottom: .7rem; }
+button, input, select, textarea { border-radius: 4px; }
+select, textarea { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid #819286; padding: .56rem .8rem; width: 100%; min-height: 44px; }
+button { transition: background-color 120ms ease, border-color 120ms ease; }
+.workspace-views { border-radius: 0; gap: .25rem; background: transparent; padding: 0; }
+.workspace-views button { border-radius: 0; border: 0; border-bottom: 3px solid transparent; }
+.workspace-views button[aria-pressed=true] { color: var(--accent-dark); border-bottom-color: var(--rust); background: transparent; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+@media (max-width: 760px) {
+  .auth-layout { grid-template-columns: minmax(0, 1fr); width: min(calc(100% - 2rem), 32rem); gap: .75rem; }
+  .auth-copy { padding-bottom: .7rem; }
+  .auth-panel { padding-top: 1.1rem; }
+  .workspace-views { min-width: 0; }
+  .workspace-views button { padding-inline: .45rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  button { transition: none; }
+}

@@ -1,0 +1,20 @@
+# SaudaMart web delivery
+
+## Roadmap
+
+1. Refresh the account entry and preserve recovery, inventory and ledger access.
+2. Connect business registration, branch access, invitations and verification to FastAPI.
+3. Exercise owner and staff journeys against disposable services, including narrow screens and access changes.
+4. Build sellable catalog and delivery terms before exposing shopping, reservation or checkout controls.
+
+## Design decisions
+
+The desktop sign-in pairs a quiet shop desk photograph with a compact form. On narrow screens the photograph yields to the fields. Business work uses an index of workspaces, ruled lists and short action forms. The paper, dark green and terracotta palette works without remote fonts or image services.
+
+- Faire gives retailers and sellers distinct tasks and uses serif display type above a practical navigation bar. Reviewed the live site at desktop width. [Faire](https://www.faire.com/)
+- Mobbin separates account creation and onboarding flows. The retail ordering case study on Behance prioritizes operational information. Both informed the decision to keep business setup separate from personal stock. [Mobbin](https://mobbin.com/explore/web) · [Wholesale ordering case study](https://www.behance.net/gallery/239701655/B2B-Wholesale-Ordering-App-for-Retailer-Shop-%28MVP%29)
+- Reviewed wholesale and typography gallery indexes on Dribbble and SiteInspire and indexed food examples on Land-book. Awwwards and Godly pages could not be inspected reliably. Motion decisions are original. [Dribbble](https://dribbble.com/tags/wholesale) · [SiteInspire](https://www.siteinspire.com/) · [Land-book](https://land-book.com/design/website/food-and-drinks)
+
+## Verification
+
+December 8, 2026. Web typecheck and production build passed. Chrome and Edge exercised sign-in, registration and recovery form navigation at 320, 768 and 1440 CSS pixels, including keyboard entry and horizontal overflow checks. Desktop and phone screenshots were inspected. Email delivery was outside this layout check.
