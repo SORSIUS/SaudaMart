@@ -2,7 +2,7 @@ import json
 import secrets
 import smtplib
 from base64 import b64encode
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from urllib.parse import parse_qs, urlsplit
 from unittest.mock import Mock
 
@@ -38,7 +38,7 @@ def hook(settings, monkeypatch):
     return TestClient(create_app(settings)), send
 
 
-def signed_email(action):
+def signed_email(action, *, sent_at=None):
     body = json.dumps({
         "user": {"email": "member@example.com"},
         "email_data": {
@@ -49,7 +49,7 @@ def signed_email(action):
             "redirect_to": "https://untrusted.example.com",
         },
     })
-    now = datetime.now(timezone.utc)
+    now = sent_at or datetime.now(timezone.utc)
     return body, {
         "webhook-id": "test-account-email",
         "webhook-timestamp": str(int(now.timestamp())),
@@ -96,6 +96,13 @@ def test_unsigned_tampered_and_malformed_requests_do_not_send(hook):
     assert client.post(PATH, content=body + " ", headers=headers).status_code == 401
     malformed = {**headers, "webhook-signature": "invalid"}
     assert client.post(PATH, content=body, headers=malformed).status_code == 401
+    send.assert_not_called()
+
+
+def test_expired_email_signature_does_not_send(hook):
+    client, send = hook
+    body, headers = signed_email("recovery", sent_at=datetime.now(timezone.utc) - timedelta(minutes=10))
+    assert client.post(PATH, content=body, headers=headers).status_code == 401
     send.assert_not_called()
 
 

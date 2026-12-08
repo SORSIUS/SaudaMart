@@ -24,6 +24,8 @@ EMAIL = f"auth-{STAMP}@example.com"
 
 def new_context(browser, **options):
     context = browser.new_context(**options)
+    if AXE:
+        context.add_init_script(path=AXE)
     if WEB_DIST:
         output = Path(WEB_DIST).resolve()
 
@@ -108,7 +110,6 @@ with sync_playwright() as playwright:
         sign_in(page, EMAIL)
         assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
         if AXE:
-            page.add_script_tag(path=AXE)
             violations = page.evaluate("async () => (await axe.run()).violations.map(v => [v.id, v.impact])")
             assert not violations, f"Accessibility violations at {page.viewport_size}: {violations}"
 
@@ -122,7 +123,6 @@ with sync_playwright() as playwright:
     business_journey(desktop, employee, employee_email)
     staff_context.close()
     if AXE:
-        desktop.add_script_tag(path=AXE)
         violations = desktop.evaluate("async () => (await axe.run()).violations.map(v => [v.id, v.impact])")
         assert not violations, f"Accessibility violations in the populated Business desk: {violations}"
     personal_stock(desktop)
@@ -131,6 +131,10 @@ with sync_playwright() as playwright:
         desktop.screenshot(path=SCREENSHOT, full_page=True)
     keyboard = new_context(browser).new_page()
     keyboard.goto(WEB)
+    if WEB_DIST:
+        csp = keyboard.locator('meta[http-equiv="Content-Security-Policy"]').get_attribute("content")
+        assert "script-src 'self'" in csp and "object-src 'none'" in csp
+        assert keyboard.locator('meta[name="referrer"]').get_attribute("content") == "no-referrer"
     expect(keyboard.get_by_label("Email", exact=True)).to_be_visible()
     keyboard.keyboard.press("Tab")
     expect(keyboard.get_by_label("Email", exact=True)).to_be_focused()

@@ -6,11 +6,13 @@ The [product and launch blueprint](docs/development/SaudaMart-Architecture-and-P
 
 ## Web business desk
 
-Run FastAPI on port 8100 and the Vite web app on port 5173 against the same Supabase project. Apply the numbered migrations through `20261208000400_marketplace_branch_stock.sql` for team, catalog and stock workflows. Sign in with a confirmed account, then register a business or enter an invitation code. A staff member initially sees only branches granted by the owner. Owners and assigned catalog managers can open **Catalog drafts** for their branch and register an exact product code issued by catalog operations. Draft listings stay private. In **Branch stock**, owners and assigned stock clerks can add or deduct saleable packs. Search by product name or merchant code and open stock activity to see the last ten movements. Assigned catalog managers can see branch balances and activity.
+Run FastAPI on port 8100 and the Vite web app on port 5173 against the same Supabase project. Apply the numbered migrations through `20261208000500_marketplace_auth_account_state.sql` for team, catalog, stock and current account checks. Sign in with a confirmed account, then register a business or enter an invitation code. A staff member initially sees only branches granted by the owner. Owners and assigned catalog managers can open **Catalog drafts** for their branch and register an exact product code issued by catalog operations. Draft listings stay private. In **Branch stock**, owners and assigned stock clerks can add or deduct saleable packs. Search by product name or merchant code and open stock activity to see the last ten movements. Assigned catalog managers can see branch balances and activity.
 
 In a draft, open **Bulk terms** to save carton pricing and promotions. A delivered estimate uses the branch's counted packs by default, with a manual carton count available for planning. Delivery charges and budget are entered for each estimate. Estimates do not reserve stock or place orders.
 
 Vite proxies `/v1/marketplace` to FastAPI locally. In production, route that path to FastAPI on the same origin, or set `VITE_MARKETPLACE_API_URL` to its HTTPS origin at build time and add the web origin to FastAPI's `WEB_ORIGINS`. Use the Supabase publishable key in the web build. See [web verification and progress](docs/qa/web-progress.md).
+
+For a production web build, set the Supabase and marketplace API origins before building so the content security policy can authorize those connections. Use a Supabase publishable key or a legacy anon key in either client. See the [security review](docs/qa/security-audit.md) for hosted HTTPS, Auth rate limits and migration checks.
 
 ## Marketplace backend
 

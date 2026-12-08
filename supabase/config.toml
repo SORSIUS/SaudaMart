@@ -3,6 +3,7 @@ project_id = "saudamart"
 [auth]
 site_url = "http://localhost:5173"
 enable_signup = true
+minimum_password_length = 8
 
 [auth.email]
 enable_signup = true

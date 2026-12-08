@@ -62,6 +62,28 @@ test('marketplace profiles require verified email and create an isolated owner w
   await assert.rejects(call(db, 'me'), /permission denied/);
 });
 
+test('marketplace checks current Auth restrictions before granting access to a signed-in account', async t => {
+  const db = await setup(t);
+  await as(db, owner);
+  const business = await call(db, 'create_business', randomUUID(), 'Account state', 'Account state');
+  await call(db, 'create_location', business, 'Branch', 'Area');
+  await db.exec('reset role');
+  await db.query("update auth.users set banned_until = now() + interval '1 hour' where id = $1", [owner]);
+  await as(db, owner);
+  assert.deepEqual((await db.query('select id from marketplace.businesses')).rows, []);
+  assert.deepEqual((await db.query('select user_id from marketplace.profiles')).rows, []);
+  await assert.rejects(call(db, 'me'), /verified account/);
+  await assert.rejects(call(db, 'create_location', business, 'Second', 'Area'), /unavailable/);
+  await db.exec('reset role');
+  await db.query("update auth.users set banned_until = now() - interval '1 hour' where id = $1", [owner]);
+  await as(db, owner);
+  assert.equal((await call(db, 'me')).businesses[0].id, business);
+  await db.exec('reset role');
+  await db.query("update auth.users set deleted_at = now() where id = $1", [owner]);
+  await as(db, owner);
+  await assert.rejects(call(db, 'me'), /verified account/);
+});
+
 test('staff invitations are email-bound, single-use and scoped to owner-granted branches', async t => {
   const db = await setup(t);
   await as(db, owner);

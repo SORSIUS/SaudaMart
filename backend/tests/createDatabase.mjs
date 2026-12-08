@@ -11,6 +11,8 @@ export async function createDatabase() {
       id uuid primary key,
       email text,
       email_confirmed_at timestamptz,
+      banned_until timestamptz,
+      deleted_at timestamptz,
       raw_user_meta_data jsonb
     );
     create function auth.uid() returns uuid language sql stable as

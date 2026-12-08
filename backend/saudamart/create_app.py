@@ -1,9 +1,12 @@
 from contextlib import asynccontextmanager
 
 import httpx
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 
+from .request_security import RequestSecurityMiddleware
 from .routes.health import health
 from .routes.marketplace import router as marketplace_router
 from .routes.send_auth_email import send_auth_email
@@ -22,12 +25,18 @@ def create_app(
 
     app = FastAPI(title="SaudaMart", lifespan=lifespan)
     app.state.settings = settings or Settings()
+    app.add_middleware(RequestSecurityMiddleware)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=[origin.strip() for origin in app.state.settings.origins.split(",") if origin.strip()],
         allow_methods=["GET", "POST", "PUT", "DELETE"],
         allow_headers=["Authorization", "Content-Type"],
     )
+    @app.exception_handler(RequestValidationError)
+    async def invalid_request(_request: Request, _error: RequestValidationError):
+        # Pydantic's stock error response includes submitted values.
+        return JSONResponse({"detail": "Request fields are invalid."}, status_code=422)
+
     app.get("/health")(health)
 
     app.post("/v1/auth/email-hook")(send_auth_email)

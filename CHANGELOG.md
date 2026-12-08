@@ -2,6 +2,14 @@
 
 ## 2026-12-08
 
+### Security
+
+- Added a 32 KiB marketplace request limit and generic validation responses so large bodies are rejected before parsing and submitted values stay out of API errors.
+- Added privacy and security headers for marketplace and Auth API responses. Restricted the production web content policy to bundled assets and configured API origins.
+- Added web and Expo configuration guards for publishable or legacy anonymous Supabase keys. Invalid settings stop the build without printing the configured value.
+- Added a Supabase migration that checks current marketplace account bans and deletions when authorizing protected database operations. Aligned the local Auth minimum password length with both clients.
+- Added regressions for streamed and declared request size, CORS, validation redaction, public client configuration, and restricted Auth accounts.
+
 - Removed the sign-in photograph request on narrow screens and improved keyboard scroll clearance under desktop navigation.
 - Redesigned web sign-in and connected the Business desk to FastAPI for business registration, team invitations, named branch grants, staff removal and trade verification.
 - Added an owner-only team directory and a reviewer flag scoped to the signed-in account. The roster never returns invitation codes.
