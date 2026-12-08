@@ -124,6 +124,31 @@ test('staff invitations are email-bound, single-use and scoped to owner-granted 
   assert.equal((await db.query("select count(*)::integer as n from marketplace.audit_events where action = 'location.granted'")).rows[0].n, 1);
 });
 
+test('catalog drafts identify the exact product and stay within a branch and role', async t => {
+  const db = await setup(t);
+  await db.query("insert into marketplace.products(canonical_code,name,pack_amount) values ('TEA100','Loose leaf tea','100 g')");
+  await as(db, owner);
+  const business = await call(db, 'create_business', randomUUID(), 'Catalog Legal', 'Catalog');
+  const branch = await call(db, 'create_location', business, 'North', 'Pickup');
+  const other = await call(db, 'create_location', business, 'South', 'Pickup');
+  const invite = await call(db, 'invite_staff', business, 'staff@example.test', 'catalog_manager');
+  await assert.rejects(call(db, 'create_catalog_draft', business, branch, 'UNKNOWN', 'LOCAL'), /unavailable/);
+  const id = await call(db, 'create_catalog_draft', business, branch, 'TEA100', 'LOCAL');
+  assert.equal(await call(db, 'create_catalog_draft', business, branch, 'TEA100', 'LOCAL'), id);
+  await assert.rejects(call(db, 'create_catalog_draft', business, branch, 'TEA100', 'DIFFERENT'), /different merchant/);
+  await as(db, staff);
+  const member = await call(db, 'accept_invite', invite.code);
+  await assert.rejects(call(db, 'catalog_drafts', business, branch), /location is unavailable/);
+  await as(db, owner);
+  await call(db, 'grant_location', business, member, branch);
+  await as(db, staff);
+  assert.deepEqual(await call(db, 'catalog_drafts', business, branch), [
+    {id, canonical_code: 'TEA100', merchant_code: 'LOCAL', name: 'Loose leaf tea', pack_amount: '100 g'},
+  ]);
+  await assert.rejects(call(db, 'catalog_drafts', business, other), /location is unavailable/);
+  await assert.rejects(db.query('select id from marketplace.listings'), /permission denied/);
+});
+
 test('only an assigned reviewer can decide a capability and the reason stays private', async t => {
   const db = await setup(t);
   await as(db, owner);

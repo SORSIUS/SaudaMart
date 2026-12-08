@@ -118,6 +118,18 @@ class Team(BaseModel):
     invites: list[PendingInvite]
 
 
+class CatalogDraftInput(Input):
+    canonical_code: str = Field(min_length=1, max_length=80)
+    merchant_code: str = Field(min_length=1, max_length=80)
+
+
+class CatalogDraft(ResourceId):
+    canonical_code: str
+    merchant_code: str
+    name: str
+    pack_amount: str
+
+
 class VerificationCase(ResourceId):
     business_id: UUID
     legal_name: str
@@ -197,6 +209,19 @@ async def create_business(body: BusinessInput, session: Session):
 async def create_location(business_id: UUID, body: LocationInput, session: Session):
     return {"id": await session.call(
         "create_location", p_business=str(business_id), p_label=body.label, p_dispatch_area=body.dispatch_area,
+    )}
+
+
+@router.get("/businesses/{business_id}/locations/{location_id}/catalog", response_model=list[CatalogDraft])
+async def catalog_drafts(business_id: UUID, location_id: UUID, session: Session):
+    return await session.call("catalog_drafts", p_business=str(business_id), p_location=str(location_id))
+
+
+@router.post("/businesses/{business_id}/locations/{location_id}/catalog", status_code=201, response_model=ResourceId)
+async def create_catalog_draft(business_id: UUID, location_id: UUID, body: CatalogDraftInput, session: Session):
+    return {"id": await session.call(
+        "create_catalog_draft", p_business=str(business_id), p_location=str(location_id),
+        p_canonical_code=body.canonical_code, p_merchant_code=body.merchant_code,
     )}
 
 

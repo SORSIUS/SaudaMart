@@ -18,6 +18,11 @@ BUSINESS = f"/businesses/{ID}"
 
 @pytest.mark.parametrize(("method", "path", "body", "command", "arguments", "rpc_response", "status"), [
     ("GET", "/me", None, "me", {}, {"user_id": ID, "display_name": "Owner", "businesses": []}, 200),
+    ("GET", BUSINESS + f"/locations/{ID}/catalog", None, "catalog_drafts",
+     {"p_business": ID, "p_location": ID}, [], 200),
+    ("POST", BUSINESS + f"/locations/{ID}/catalog", {"canonical_code": "TEA100", "merchant_code": "LOCAL"},
+     "create_catalog_draft", {"p_business": ID, "p_location": ID, "p_canonical_code": "TEA100",
+                              "p_merchant_code": "LOCAL"}, ID, 201),
     ("GET", BUSINESS + "/team", None, "team", {"p_business": ID}, {"members": [], "invites": []}, 200),
     ("POST", "/businesses", {"creation_key": ID, "legal_name": " Tea Shop ", "public_name": "Tea"},
      "create_business", {"p_creation_key": ID, "p_legal_name": "Tea Shop", "p_public_name": "Tea"}, ID, 201),
