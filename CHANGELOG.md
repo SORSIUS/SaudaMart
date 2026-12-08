@@ -2,6 +2,7 @@
 
 ## 2026-12-08
 
+- Removed the sign-in photograph request on narrow screens and improved keyboard scroll clearance under desktop navigation.
 - Redesigned web sign-in and connected the Business desk to FastAPI for business registration, team invitations, named branch grants, staff removal and trade verification.
 - Added an owner-only team directory and a reviewer flag scoped to the signed-in account. The roster never returns invitation codes.
 - Added private branch catalog drafts tied to canonical products. Owners and assigned catalog managers can create and review drafts in the Business desk.

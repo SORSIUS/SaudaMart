@@ -41,7 +41,7 @@ export function App() {
   useEffect(() => {
     const changed = () => {
       setView(currentView());
-      if (window.location.hash.slice(1) in views) window.scrollTo(0, 0);
+      if (Object.hasOwn(views, window.location.hash.slice(1))) window.scrollTo(0, 0);
     };
     window.addEventListener('hashchange', changed);
     return () => window.removeEventListener('hashchange', changed);
@@ -82,7 +82,10 @@ export function App() {
           <h1>Your shop desk</h1>
           <p>Sign in to manage stock, check your ledger and work with your team.</p>
         </div>
-        <img className="auth-image" src={welcomeImage} alt="" width="1220" height="813" />
+        <picture className="auth-picture">
+          <source media="(min-width: 761px)" srcSet={welcomeImage} />
+          <img className="auth-image" alt="" width="1220" height="813" />
+        </picture>
       </div>}
       {session && <h1 className="visually-hidden">SaudaMart workspace</h1>}
       {!configured ? <section className="panel"><h2>Connect your workspace</h2><p>Configure the Supabase URL and publishable key to connect.</p></section>

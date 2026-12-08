@@ -24,6 +24,7 @@
 .auth-copy { padding: 0 0 1.4rem; }
 .auth-intro h1 { font-size: clamp(2.6rem, 6vw, 5.3rem); line-height: .99; }
 .auth-intro p { max-width: 41ch; margin-top: .9rem; }
+.auth-picture { display: block; }
 .auth-image { border-block: 1px solid var(--line); aspect-ratio: 1.95; }
 .panel, .scheme-header, .stock-card, .round-card { border-radius: 5px; }
 .auth-panel { border: 0; border-top: 3px solid var(--accent); border-radius: 0; background: transparent; box-shadow: none; padding: 1.4rem 0; }
@@ -42,10 +43,14 @@ button { transition: background-color 120ms ease, border-color 120ms ease; }
   .auth-layout { grid-template-columns: minmax(0, 1fr); width: min(calc(100% - 2rem), 32rem); gap: .75rem; }
   .auth-copy { padding-bottom: .7rem; }
   .topbar-workspace { position: static; }
+  .auth-picture { display: none; }
   .auth-panel { padding-top: 1.1rem; }
   .workspace-views { min-width: 0; }
   .workspace-views a { flex: 1; padding-inline: .25rem; font-size: .9rem; text-align: center; }
   .workspace-views button { padding-inline: .45rem; }
+}
+@media (min-width: 761px) {
+  html { scroll-padding-top: 6rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   button { transition: none; }
