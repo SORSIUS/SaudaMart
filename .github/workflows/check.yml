@@ -97,4 +97,11 @@ jobs:
           api_pid=$!
           trap 'kill "$api_pid" 2>/dev/null || true' EXIT
           curl -fsS --retry 20 --retry-connrefused --retry-delay 1 "$SAUDAMART_MARKETPLACE_API_URL/health"
-          SAUDAMART_AXE_SCRIPT="$RUNNER_TEMP/saudamart-browser-tools/node_modules/axe-core/axe.min.js" python backend/tests/browser/auth_smoke.py
+          if ! SAUDAMART_AXE_SCRIPT="$RUNNER_TEMP/saudamart-browser-tools/node_modules/axe-core/axe.min.js" \
+            python backend/tests/browser/auth_smoke.py 2>&1 | tee "$RUNNER_TEMP/saudamart-browser.log"; then
+            diagnostic=$(tail -n 35 "$RUNNER_TEMP/saudamart-browser.log")
+            diagnostic=${diagnostic//'%'/'%25'}
+            diagnostic=${diagnostic//$'\n'/'%0A'}
+            echo "::error title=Browser smoke failure::$diagnostic"
+            exit 1
+          fi

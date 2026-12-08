@@ -122,6 +122,7 @@ with sync_playwright() as playwright:
     business_journey(desktop, employee, employee_email)
     staff_context.close()
     if AXE:
+        desktop.add_script_tag(path=AXE)
         violations = desktop.evaluate("async () => (await axe.run()).violations.map(v => [v.id, v.impact])")
         assert not violations, f"Accessibility violations in the populated Business desk: {violations}"
     personal_stock(desktop)
