@@ -157,6 +157,45 @@ test('catalog drafts identify the exact product and stay within a branch and rol
   await assert.rejects(db.query('select id from marketplace.listings'), /permission denied/);
 });
 
+test('branch stock records atomic adjustments and enforces branch and role boundaries', async t => {
+  const db = await setup(t);
+  await db.query("insert into marketplace.products(canonical_code,name,pack_amount) values ('STOCK-TEA','Tea','100 g')");
+  await as(db, owner);
+  const business = await call(db, 'create_business', randomUUID(), 'Stock Shop', 'Stock');
+  const branch = await call(db, 'create_location', business, 'North', 'Pickup');
+  const other = await call(db, 'create_location', business, 'South', 'Pickup');
+  const item = await call(db, 'create_catalog_draft', business, branch, 'STOCK-TEA', 'LOCAL');
+  await call(db, 'save_offer_terms', business, branch, item, 0, 10, 260000, 1, 10, 1);
+  assert.equal((await call(db, 'stock_estimate_context', business, branch, item)).available_packs, null);
+  const clerkInvite = await call(db, 'invite_staff', business, 'staff@example.test', 'stock_clerk');
+  const catalogInvite = await call(db, 'invite_staff', business, 'outsider@example.test', 'catalog_manager');
+  await assert.rejects(call(db, 'stock_history', business, other, item), /unavailable/);
+  await as(db, staff);
+  const clerk = await call(db, 'accept_invite', clerkInvite.code);
+  await assert.rejects(call(db, 'branch_stock', business, branch), /unavailable/);
+  await as(db, outsider);
+  const catalog = await call(db, 'accept_invite', catalogInvite.code);
+  await as(db, owner);
+  await call(db, 'grant_location', business, clerk, branch);
+  await call(db, 'grant_location', business, catalog, branch);
+  await as(db, staff);
+  const operation = randomUUID();
+  const initial = await call(db, 'adjust_branch_stock', business, branch, item, operation, 115, 'Received delivery');
+  assert.equal(initial.available_packs, 115);
+  assert.equal(initial.movements.length, 1);
+  assert.deepEqual(await call(db, 'adjust_branch_stock', business, branch, item, operation, 115, 'Received delivery'), initial);
+  await assert.rejects(call(db, 'adjust_branch_stock', business, branch, item, operation, 150, 'Received delivery'), /already used/);
+  await assert.rejects(call(db, 'adjust_branch_stock', business, branch, item, randomUUID(), -116, 'Damaged'), /exceeds/);
+  const updated = await call(db, 'adjust_branch_stock', business, branch, item, randomUUID(), -5, 'Damaged');
+  assert.equal(updated.available_packs, 110);
+  assert.deepEqual(updated.movements.map(m => m.balance_after), [110, 115]);
+  await as(db, outsider);
+  assert.equal((await call(db, 'branch_stock', business, branch))[0].available_packs, 110);
+  assert.equal((await call(db, 'stock_estimate_context', business, branch, item)).terms.version_no, 1);
+  await assert.rejects(call(db, 'adjust_branch_stock', business, branch, item, randomUUID(), 1, 'Denied'), /unavailable/);
+  await assert.rejects(db.query('select listing_id from marketplace.stock_balances'), /permission denied/);
+});
+
 test('only an assigned reviewer can decide a capability and the reason stays private', async t => {
   const db = await setup(t);
   await as(db, owner);

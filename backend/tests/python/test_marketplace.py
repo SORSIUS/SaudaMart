@@ -113,7 +113,47 @@ def test_bulk_estimate_uses_the_saved_offer_and_includes_delivery():
         assert response.json()["total_minor"] == 2610000
         assert response.json()["order"]["packs_received"] == 110
         response = client.post(path, json={**data, "available_cartons": 10}, headers=HEADERS)
-        assert response.json() == {"order": None, "total_minor": None}
+        assert response.json() == {"order": None, "total_minor": None, "offer_version": 1,
+                                   "available_cartons": 10, "stock_source": "manual"}
+
+
+def test_branch_estimate_uses_whole_cartons_and_rejects_stale_terms():
+    terms = {"version_no": 2, "packs_per_carton": 10, "carton_price_minor": 260000,
+             "minimum_paid_cartons": 1, "buy_cartons": 10, "free_cartons": 1}
+
+    def supabase(request):
+        assert request.url.path.endswith("/marketplace_stock_estimate_context")
+        return httpx.Response(200, json={"terms": terms, "available_packs": 119})
+
+    path = PREFIX + BUSINESS + f"/locations/{ID}/catalog/{ID}/bulk-terms/estimate"
+    data = {"requested_packs": 100, "delivery_minor": 10000, "budget_minor": 3000000}
+    with TestClient(create_app(SETTINGS, transport=httpx.MockTransport(supabase))) as client:
+        assert client.post(path, json={**data, "expected_version": 1}, headers=HEADERS).status_code == 409
+        result = client.post(path, json={**data, "expected_version": 2}, headers=HEADERS).json()
+        assert result["available_cartons"] == 11
+        assert result["stock_source"] == "branch"
+        assert result["offer_version"] == 2
+        assert result["total_minor"] == 2610000
+
+
+def test_branch_adjustment_validates_input_and_keeps_pooled_requests_separate():
+    identities = iter(["Bearer caller-jwt", "Bearer separate-user"])
+
+    def supabase(request):
+        assert request.headers["authorization"] == next(identities)
+        assert "cookie" not in request.headers
+        assert request.url.path.endswith("/marketplace_adjust_branch_stock")
+        assert json.loads(request.content)["p_delta_packs"] == -2
+        return httpx.Response(200, json={"available_packs": 5, "movements": []},
+                              headers={"Set-Cookie": "disposable=fixture; Path=/"})
+
+    path = PREFIX + BUSINESS + f"/locations/{ID}/stock/{ID}"
+    data = {"operation_id": ID, "delta_packs": -2, "reason": "Damaged"}
+    with TestClient(create_app(SETTINGS, transport=httpx.MockTransport(supabase))) as client:
+        for invalid in (0, "-2", True):
+            assert client.post(path, json={**data, "delta_packs": invalid}, headers=HEADERS).status_code == 422
+        assert client.post(path, json=data, headers=HEADERS).json()["available_packs"] == 5
+        assert client.post(path, json=data, headers={"Authorization": "Bearer separate-user"}).status_code == 200
 
 
 def test_marketplace_handles_network_failure():

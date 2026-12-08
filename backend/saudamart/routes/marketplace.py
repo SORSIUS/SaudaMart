@@ -1,36 +1,19 @@
-from collections.abc import AsyncIterator
 from datetime import datetime
-from typing import Annotated, Literal
+from typing import Literal
 from uuid import UUID
 
-import httpx
-from fastapi import APIRouter, Depends, HTTPException, Request, Response
-from fastapi.exceptions import ResponseValidationError
-from fastapi.routing import APIRoute
-from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from fastapi import APIRouter, HTTPException, Response
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from ..clients.marketplace_rpc import Session
 from ..pricing import DeliveredOffer, OfferTerms, quote_offer
-
-
-class MarketplaceRoute(APIRoute):
-    def get_route_handler(self):
-        handle = super().get_route_handler()
-
-        async def route(request: Request) -> Response:
-            try:
-                response = await handle(request)
-            except ResponseValidationError as error:
-                raise HTTPException(502, "Marketplace data is temporarily unavailable.") from error
-            if request.method == "GET":
-                response.headers["Cache-Control"] = "no-store"
-            return response
-
-        return route
+from .branch_stock import router as branch_stock_router
+from .private_route import MarketplaceRoute
 
 
 router = APIRouter(prefix="/v1/marketplace", tags=["marketplace"], route_class=MarketplaceRoute)
-bearer = HTTPBearer()
+
+router.include_router(branch_stock_router)
 StaffRole = Literal["purchaser", "approver", "stock_clerk", "catalog_manager", "fulfillment_clerk"]
 Capability = Literal["buy_trade", "sell"]
 
@@ -156,7 +139,8 @@ class SavedBulkTerms(BulkTerms):
 
 class BulkEstimate(Input):
     requested_packs: int = Field(ge=1, le=1000000000)
-    available_cartons: int = Field(ge=0, le=1000000000)
+    available_cartons: int | None = Field(default=None, ge=0, le=1000000000)
+    expected_version: int | None = Field(default=None, ge=1, le=2147483647)
     delivery_minor: int = Field(ge=0, le=999999999999)
     budget_minor: int = Field(ge=0, le=999999999999)
 
@@ -164,6 +148,9 @@ class BulkEstimate(Input):
 class EstimateResult(BaseModel):
     order: DeliveredOffer | None
     total_minor: int | None
+    offer_version: int
+    available_cartons: int | None
+    stock_source: Literal["branch", "manual"]
 
 
 class VerificationCase(ResourceId):
@@ -172,60 +159,6 @@ class VerificationCase(ResourceId):
     public_name: str
     capability: Capability
     submitted_at: datetime
-
-
-class MarketplaceSession:
-    """Use the caller's Supabase session for every marketplace RPC."""
-
-    def __init__(self, http: httpx.AsyncClient, base_url: str, key: str, token: str):
-        self.http = http
-        self.endpoint = f"{base_url.rstrip('/')}/rest/v1/rpc"
-        self.headers = {"apikey": key, "Authorization": f"Bearer {token}"}
-
-    async def call(self, command: str, **arguments):
-        try:
-            response = await self.http.post(
-                f"{self.endpoint}/marketplace_{command}", headers=self.headers, json=arguments
-            )
-        except httpx.RequestError as error:
-            raise HTTPException(502, "Marketplace data is temporarily unavailable.") from error
-
-        if response.status_code == 401:
-            raise HTTPException(401, "Sign in again.", headers={"WWW-Authenticate": "Bearer"})
-        if response.status_code == 403:
-            raise HTTPException(403, "This action requires a verified account and the matching role.")
-        if response.status_code == 409:
-            raise HTTPException(409, "This request conflicts with the current marketplace state.")
-        if response.status_code == 429:
-            raise HTTPException(429, "The marketplace is busy. Try again shortly.")
-        try:
-            data = response.json() if response.content else None
-        except ValueError as error:
-            raise HTTPException(502, "Marketplace data is temporarily unavailable.") from error
-        if response.is_success:
-            return data
-        code = data.get("code") if isinstance(data, dict) else None
-        if code == "22023":
-            raise HTTPException(422, "Marketplace input is invalid.")
-        if code == "PGRST202":
-            raise HTTPException(503, "Marketplace database commands are unavailable.")
-        if code in ("40P01", "40001"):
-            raise HTTPException(503, "Marketplace data changed. Retry the request.")
-        raise HTTPException(502, "Marketplace data is temporarily unavailable.")
-
-
-async def marketplace_session(
-    request: Request,
-    credentials: Annotated[HTTPAuthorizationCredentials, Depends(bearer)],
-) -> AsyncIterator[MarketplaceSession]:
-    settings = request.app.state.settings
-    if not (settings.supabase_url and settings.supabase_key):
-        raise HTTPException(503, "The marketplace database is not configured.")
-    async with httpx.AsyncClient(timeout=15, transport=request.app.state.transport) as http:
-        yield MarketplaceSession(http, settings.supabase_url, settings.supabase_key, credentials.credentials)
-
-
-Session = Annotated[MarketplaceSession, Depends(marketplace_session)]
 
 
 @router.get("/me", response_model=AccountSession)
@@ -281,16 +214,36 @@ async def save_offer_terms(business_id: UUID, location_id: UUID, listing_id: UUI
 
 @router.post(OFFER + "/estimate", response_model=EstimateResult)
 async def offer_estimate(business_id: UUID, location_id: UUID, listing_id: UUID, body: BulkEstimate, session: Session):
-    data = await offer_terms(business_id, location_id, listing_id, session)
+    available = body.available_cartons
+    source = "branch" if available is None else "manual"
+    if source == "branch":
+        context = await session.call("stock_estimate_context", p_business=str(business_id),
+                                     p_location=str(location_id), p_listing=str(listing_id))
+        if not isinstance(context, dict) or "terms" not in context or "available_packs" not in context:
+            raise HTTPException(502, "Marketplace data is temporarily unavailable.")
+        data = context["terms"]
+        packs = context["available_packs"]
+        if packs is not None and (type(packs) is not int or not 0 <= packs <= 1000000000):
+            raise HTTPException(502, "Marketplace data is temporarily unavailable.")
+    else:
+        data = await offer_terms(business_id, location_id, listing_id, session)
     if data is None:
         raise HTTPException(409, "Save bulk terms before calculating an estimate.")
     try:
         saved = SavedBulkTerms.model_validate(data)
     except ValueError as error:
         raise HTTPException(502, "Marketplace data is temporarily unavailable.") from error
+    if body.expected_version is not None and body.expected_version != saved.version_no:
+        raise HTTPException(409, "Bulk terms changed. Reload the saved terms before estimating.")
     terms = OfferTerms(**saved.model_dump(exclude={"version_no"}))
-    order = quote_offer(terms, **body.model_dump())
-    return EstimateResult(order=order, total_minor=order.total_minor if order else None)
+    if source == "branch":
+        available = packs // terms.packs_per_carton if packs is not None else None
+    order = None if available is None else quote_offer(
+        terms, requested_packs=body.requested_packs, available_cartons=available,
+        delivery_minor=body.delivery_minor, budget_minor=body.budget_minor,
+    )
+    return EstimateResult(order=order, total_minor=order.total_minor if order else None,
+                          offer_version=saved.version_no, available_cartons=available, stock_source=source)
 
 
 @router.get("/businesses/{business_id}/team", response_model=Team)
