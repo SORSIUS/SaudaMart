@@ -2,10 +2,12 @@ import './business.css';
 import { useRef, useState } from 'react';
 import { capabilities, roleName, type Business, type Capability, type MarketplaceApi, type Profile } from './api';
 import { ActionForm, field, LoadState, useResource } from './controls';
+import { CatalogPanel } from './CatalogPanel';
 import { TeamPanel, ReviewPanel } from './TeamPanel';
 
 function BusinessRecord({ api, business, reload }: { api: MarketplaceApi; business: Business; reload: () => Promise<void> }) {
   const owner = business.roles.includes('owner');
+  const [catalogOpen, setCatalogOpen] = useState(false);
   const [teamOpen, setTeamOpen] = useState(false);
   const path = '/businesses/' + business.id;
   return <article className="register">
@@ -27,6 +29,11 @@ function BusinessRecord({ api, business, reload }: { api: MarketplaceApi; busine
           }} />}</dd></div>;
       })}</dl>
     </section>
+    {(owner || business.roles.includes('catalog_manager')) && <section><h3>Catalog drafts</h3>
+      <details onToggle={event => setCatalogOpen(event.currentTarget.open)}>
+        <summary>Manage location drafts</summary>{catalogOpen && <CatalogPanel api={api} business={business} />}
+      </details>
+    </section>}
     {owner && <section><h3>Staff and invitations</h3><details open={teamOpen} onToggle={event => setTeamOpen(event.currentTarget.open)}>
       <summary>Manage team access</summary>{teamOpen && <TeamPanel api={api} business={business} />}
     </details></section>}

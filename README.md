@@ -6,7 +6,7 @@ The [product and launch blueprint](docs/development/SaudaMart-Architecture-and-P
 
 ## Web business desk
 
-Run FastAPI on port 8100 and the Vite web app on port 5173 against the same Supabase project. Apply the numbered migrations through `20261208000100_marketplace_workspace_views.sql` for the directory and team views. Sign in with a confirmed account, then register a business or enter an invitation code. A staff member initially sees only branches granted by the owner.
+Run FastAPI on port 8100 and the Vite web app on port 5173 against the same Supabase project. Apply the numbered migrations through `20261208000200_marketplace_catalog_drafts.sql` for team and catalog views. Sign in with a confirmed account, then register a business or enter an invitation code. A staff member initially sees only branches granted by the owner. Owners and assigned catalog managers can open **Catalog drafts** for their branch and register an exact product code issued by catalog operations. Draft listings stay private.
 
 Vite proxies `/v1/marketplace` to FastAPI locally. In production, route that path to FastAPI on the same origin, or set `VITE_MARKETPLACE_API_URL` to its HTTPS origin at build time and add the web origin to FastAPI's `WEB_ORIGINS`. Use the Supabase publishable key in the web build. See [web verification and progress](docs/qa/web-progress.md).
 
