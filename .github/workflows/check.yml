@@ -80,7 +80,17 @@ jobs:
       - run: python -m pip install playwright
       - run: python -m playwright install --with-deps chromium
       - run: npm install --prefix "$RUNNER_TEMP/saudamart-browser-tools" --no-save --no-package-lock --no-audit --no-fund axe-core
-      - name: Exercise real signup, sign-in and recovery in Chromium
+      - name: Exercise business, stock and account flows in Chromium
         env:
           SAUDAMART_WEB_DIST: frontend/web/dist
-        run: SAUDAMART_AXE_SCRIPT="$RUNNER_TEMP/saudamart-browser-tools/node_modules/axe-core/axe.min.js" python backend/tests/browser/auth_smoke.py
+          SAUDAMART_MARKETPLACE_API_URL: http://127.0.0.1:8100
+        run: |
+          (
+            cd backend
+            SUPABASE_URL="$SAUDAMART_SUPABASE_URL" SUPABASE_PUBLISHABLE_KEY="$SAUDAMART_SUPABASE_PUBLISHABLE_KEY" \
+              exec python -m uvicorn saudamart.main:app --host 127.0.0.1 --port 8100
+          ) &
+          api_pid=$!
+          trap 'kill "$api_pid" 2>/dev/null || true' EXIT
+          curl -fsS --retry 20 --retry-connrefused --retry-delay 1 "$SAUDAMART_MARKETPLACE_API_URL/health"
+          SAUDAMART_AXE_SCRIPT="$RUNNER_TEMP/saudamart-browser-tools/node_modules/axe-core/axe.min.js" python backend/tests/browser/auth_smoke.py

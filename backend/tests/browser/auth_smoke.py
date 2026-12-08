@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 from urllib.request import urlopen
 
+from business_flows import business_journey, personal_stock
 from playwright.sync_api import expect, sync_playwright
 
 WEB = os.getenv("SAUDAMART_WEB_URL", "http://127.0.0.1:5173")
@@ -36,6 +37,14 @@ def new_context(browser, **options):
 
         context.route(f"{WEB}/**", serve_build)
         context.route("http://localhost:5173/**", serve_build)
+        marketplace = os.environ["SAUDAMART_MARKETPLACE_API_URL"]
+        assert urlparse(marketplace).hostname in ("localhost", "127.0.0.1", "::1")
+
+        def forward_marketplace(route):
+            path = urlparse(route.request.url).path
+            route.fulfill(response=route.fetch(url=marketplace + path, max_redirects=0))
+
+        context.route("**/v1/marketplace/**", forward_marketplace)
         api = os.environ["SAUDAMART_SUPABASE_URL"]
         assert urlparse(api).hostname in ("localhost", "127.0.0.1", "::1")
 
@@ -83,7 +92,7 @@ def sign_in(page, address, password=PASSWORD):
     page.get_by_label("Email", exact=True).fill(address)
     page.get_by_label("Password", exact=True).fill(password)
     page.get_by_role("button", name="Sign in", exact=True).click()
-    expect(page.get_by_role("heading", name="Your schemes")).to_be_visible()
+    expect(page.get_by_role("heading", name="Your businesses")).to_be_visible()
 
 
 
@@ -103,6 +112,17 @@ with sync_playwright() as playwright:
             violations = page.evaluate("async () => (await axe.run()).violations.map(v => [v.id, v.impact])")
             assert not violations, f"Accessibility violations at {page.viewport_size}: {violations}"
 
+    employee_email = f"staff-{STAMP}@example.com"
+    staff_signup = new_context(browser)
+    register(staff_signup.new_page(), employee_email)
+    staff_signup.close()
+    staff_context = new_context(browser, viewport={"width": 390, "height": 844})
+    employee = staff_context.new_page()
+    sign_in(employee, employee_email)
+    business_journey(desktop, employee, employee_email)
+    staff_context.close()
+    personal_stock(desktop)
+    desktop.get_by_role("link", name="Business desk").click()
     if SCREENSHOT:
         desktop.screenshot(path=SCREENSHOT, full_page=True)
     keyboard = new_context(browser).new_page()
@@ -126,5 +146,5 @@ with sync_playwright() as playwright:
     mobile.get_by_role("button", name="Set password").click()
     expect(mobile.get_by_text("Password updated", exact=False)).to_be_visible()
     sign_in(mobile, EMAIL, new_password)
-    print("Browser auth smoke passed: signup, independent sessions, password recovery, and desktop and mobile layouts.")
+    print("Browser checks passed for signup, recovery, owner and staff workflows, stock movements and navigation.")
     browser.close()

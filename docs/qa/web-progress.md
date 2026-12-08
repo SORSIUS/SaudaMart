@@ -18,3 +18,5 @@ The desktop sign-in pairs a quiet shop desk photograph with a compact form. On n
 ## Verification
 
 December 8, 2026. Web typecheck and production build passed. Chrome and Edge exercised sign-in, registration and recovery form navigation at 320, 768 and 1440 CSS pixels, including keyboard entry and horizontal overflow checks. Desktop and phone screenshots were inspected. Email delivery was outside this layout check.
+
+The Business desk uses the signed-in account's FastAPI session. The owner-only roster includes pending invitation metadata and assigned branches. Review decisions remain limited to assigned platform reviewers. Local verification includes 30 Python and three database tests. GitHub Actions runs the owner and employee browser journey against disposable Supabase and Mailpit. The marketplace catalog, delivery terms, checkout and post-order flows remain pending.

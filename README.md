@@ -2,7 +2,13 @@
 
 SaudaMart is a planned retail and wholesale marketplace for small shops, suppliers and household customers. Shopkeepers will manage inventory and compare replenishment orders with delivery included. Sellers will publish products and fulfill orders. Customers will shop at retail or qualify for bulk prices.
 
-The [product and launch blueprint](docs/development/SaudaMart-Architecture-and-Proposal.pdf) defines the working release. The marketplace backend starts with verified profiles, business workspaces, branch-scoped roles, staff invitations and capability reviews. The existing web and Expo apps use the reusable accounts, stock and ledger foundation. Follow implementation changes in the [changelog](CHANGELOG.md).
+The [product and launch blueprint](docs/development/SaudaMart-Architecture-and-Proposal.pdf) defines the working release. The marketplace backend starts with verified profiles, business workspaces, branch-scoped roles, staff invitations and capability reviews. The React web app opens on the Business desk. Owners manage branches, teams and trade applications there. Assigned reviewers record decisions. Personal inventory and the savings ledger remain available on web and Expo. Follow implementation changes in the [changelog](CHANGELOG.md).
+
+## Web business desk
+
+Run FastAPI on port 8100 and the Vite web app on port 5173 against the same Supabase project. Apply the numbered migrations through `20261208000100_marketplace_workspace_views.sql` for the directory and team views. Sign in with a confirmed account, then register a business or enter an invitation code. A staff member initially sees only branches granted by the owner.
+
+Vite proxies `/v1/marketplace` to FastAPI locally. In production, route that path to FastAPI on the same origin, or set `VITE_MARKETPLACE_API_URL` to its HTTPS origin at build time and add the web origin to FastAPI's `WEB_ORIGINS`. Use the Supabase publishable key in the web build. See [web verification and progress](docs/qa/web-progress.md).
 
 ## Marketplace backend
 

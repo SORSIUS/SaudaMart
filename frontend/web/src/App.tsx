@@ -1,6 +1,6 @@
 import { LedgerRepository } from '@saudamart/core/ledger/LedgerRepository';
 import { MembershipRepository } from '@saudamart/core/schemes/MembershipRepository';
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { AccountService } from '@saudamart/core/auth/AccountService';
 import { errorMessage } from '@saudamart/core/auth/errorMessage';
@@ -14,6 +14,16 @@ import { InventoryRepository } from '@saudamart/core/inventory/InventoryReposito
 
 import welcomeImage from './assets/ledger-welcome.webp';
 
+import { MarketplaceApi } from './business/api';
+
+const BusinessDesk = lazy(() => import('./business/BusinessDesk').then(m => ({ default: m.BusinessDesk })));
+const views = { business: 'Business desk', inventory: 'Inventory', ledger: 'Savings ledger' } as const;
+type View = keyof typeof views;
+function currentView(): View {
+  const hash = window.location.hash.slice(1);
+  if (hash === 'ledger-rounds' || hash === 'scheme-members') return 'ledger';
+  return hash === 'inventory' || hash === 'ledger' ? hash : 'business';
+}
 const InventoryPanel = lazy(() => import('./inventory/InventoryPanel').then(m => ({ default: m.InventoryPanel })));
 const SchemeDashboard = lazy(() => import('./schemes/SchemeDashboard').then(m => ({ default: m.SchemeDashboard })));
 
@@ -27,35 +37,40 @@ export function App() {
   const [session, setSession] = useState<Session | null>();
   const [reset, setReset] = useState(false);
   const [message, setMessage] = useState('');
-  const [inventoryUser, setInventoryUser] = useState<string>();
+  const [view, setView] = useState<View>(currentView);
+  useEffect(() => {
+    const changed = () => {
+      setView(currentView());
+      if (window.location.hash.slice(1) in views) window.scrollTo(0, 0);
+    };
+    window.addEventListener('hashchange', changed);
+    return () => window.removeEventListener('hashchange', changed);
+  }, []);
+  const userId = session?.user.id;
+  const api = useMemo(() => client && userId ? new MarketplaceApi(client, userId) : undefined, [userId]);
   const [activeScheme, setActiveScheme] = useState<{ userId: string; id: string }>();
   useEffect(() => client && subscribeSession(client, setSession), []);
 
   const configured = account && schemes && membership && ledger && inventory;
   const name = session?.user.user_metadata.display_name;
-  const showInventory = !!session && inventoryUser === session.user.id;
-  function openWorkspace(next: 'ledger' | 'inventory') {
-    if (showInventory === (next === 'inventory')) return;
-    setInventoryUser(next === 'inventory' ? session?.user.id : undefined);
-    window.scrollTo(0, 0);
-  }
+
   return <>
-    {session && <a className="skip-link" href="#workspace">Skip to workspace</a>}
+    {session && <a className="skip-link" href="#workspace" onClick={event => { event.preventDefault(); document.getElementById('workspace')?.focus(); }}>Skip to workspace</a>}
     <header className={session ? 'topbar topbar-workspace' : 'topbar'}>
       <div className="topbar-inner">
         <div className="wordmark"><span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>
           <span>SaudaMart</span>
         </div>
         {session && <nav className="workspace-views" aria-label="Workspace">
-          <button type="button" aria-pressed={!showInventory}
-            onClick={() => openWorkspace('ledger')}>Savings ledger</button>
-          <button type="button" aria-pressed={showInventory}
-            onClick={() => openWorkspace('inventory')}>Inventory</button>
+          {(Object.entries(views) as [View, string][]).map(([id, label]) => <a key={id} href={'#' + id}
+            aria-current={id === view ? 'page' : undefined}>{label}</a>)}
         </nav>}
         {session && account && <div className="user-tools">
           <span className="account-email">{session.user.email}</span>
           <button className="secondary" onClick={() => account.signOut().then(() => {
-            setInventoryUser(undefined);
+            window.history.replaceState(null, '', window.location.pathname + window.location.search);
+            setView('business');
+            setMessage('');
             setActiveScheme(undefined);
           }).catch(error => setMessage(errorMessage(error)))}>Sign out</button>
         </div>}
@@ -75,7 +90,8 @@ export function App() {
         : session ? <div>
           <p role="status">{message}</p>
           <Suspense fallback={<p role="status">Opening workspace…</p>}>
-          {showInventory ? <InventoryPanel key={session.user.id} repository={inventory} userId={session.user.id} />
+          {view === 'business' && api ? <BusinessDesk key={session.user.id} api={api} />
+            : view === 'inventory' ? <InventoryPanel key={session.user.id} repository={inventory} userId={session.user.id} />
             : <SchemeDashboard key={session.user.id} repository={schemes} membership={membership} ledger={ledger}
               userId={session.user.id} defaultDisplayName={typeof name === 'string' ? name.slice(0, 80) : ''}
               selected={activeScheme?.userId === session.user.id ? activeScheme.id : undefined}
