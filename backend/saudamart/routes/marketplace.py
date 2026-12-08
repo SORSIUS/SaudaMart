@@ -8,7 +8,9 @@ from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from fastapi.exceptions import ResponseValidationError
 from fastapi.routing import APIRoute
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+from ..pricing import DeliveredOffer, OfferTerms, quote_offer
 
 
 class MarketplaceRoute(APIRoute):
@@ -130,6 +132,40 @@ class CatalogDraft(ResourceId):
     pack_amount: str
 
 
+class BulkTerms(Input):
+    packs_per_carton: int = Field(ge=1, le=10000)
+    carton_price_minor: int = Field(ge=1, le=999999999999)
+    minimum_paid_cartons: int = Field(ge=1, le=10000)
+    buy_cartons: int = Field(ge=0, le=10000)
+    free_cartons: int = Field(ge=0, le=10000)
+
+    @model_validator(mode="after")
+    def complete_promotion(self):
+        if bool(self.buy_cartons) != bool(self.free_cartons):
+            raise ValueError("Enter both promotion quantities, or set both to zero.")
+        return self
+
+
+class SaveBulkTerms(BulkTerms):
+    expected_version: int = Field(ge=0, le=2147483647)
+
+
+class SavedBulkTerms(BulkTerms):
+    version_no: int
+
+
+class BulkEstimate(Input):
+    requested_packs: int = Field(ge=1, le=1000000000)
+    available_cartons: int = Field(ge=0, le=1000000000)
+    delivery_minor: int = Field(ge=0, le=999999999999)
+    budget_minor: int = Field(ge=0, le=999999999999)
+
+
+class EstimateResult(BaseModel):
+    order: DeliveredOffer | None
+    total_minor: int | None
+
+
 class VerificationCase(ResourceId):
     business_id: UUID
     legal_name: str
@@ -223,6 +259,38 @@ async def create_catalog_draft(business_id: UUID, location_id: UUID, body: Catal
         "create_catalog_draft", p_business=str(business_id), p_location=str(location_id),
         p_canonical_code=body.canonical_code, p_merchant_code=body.merchant_code,
     )}
+
+
+OFFER = "/businesses/{business_id}/locations/{location_id}/catalog/{listing_id}/bulk-terms"
+
+
+@router.get(OFFER, response_model=SavedBulkTerms | None)
+async def offer_terms(business_id: UUID, location_id: UUID, listing_id: UUID, session: Session):
+    return await session.call("offer_terms", p_business=str(business_id), p_location=str(location_id),
+                              p_listing=str(listing_id))
+
+
+@router.put(OFFER, response_model=SavedBulkTerms)
+async def save_offer_terms(business_id: UUID, location_id: UUID, listing_id: UUID,
+                           body: SaveBulkTerms, session: Session):
+    return await session.call(
+        "save_offer_terms", p_business=str(business_id), p_location=str(location_id), p_listing=str(listing_id),
+        **{f"p_{key}": value for key, value in body.model_dump().items()},
+    )
+
+
+@router.post(OFFER + "/estimate", response_model=EstimateResult)
+async def offer_estimate(business_id: UUID, location_id: UUID, listing_id: UUID, body: BulkEstimate, session: Session):
+    data = await offer_terms(business_id, location_id, listing_id, session)
+    if data is None:
+        raise HTTPException(409, "Save bulk terms before calculating an estimate.")
+    try:
+        saved = SavedBulkTerms.model_validate(data)
+    except ValueError as error:
+        raise HTTPException(502, "Marketplace data is temporarily unavailable.") from error
+    terms = OfferTerms(**saved.model_dump(exclude={"version_no"}))
+    order = quote_offer(terms, **body.model_dump())
+    return EstimateResult(order=order, total_minor=order.total_minor if order else None)
 
 
 @router.get("/businesses/{business_id}/team", response_model=Team)

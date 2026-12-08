@@ -20,7 +20,7 @@ export type Review = { id: string; legal_name: string; public_name: string; capa
 export class MarketplaceApi {
   constructor(private client: SupabaseClient, private userId: string) {}
 
-  async request<T>(path: string, method = 'GET', body?: Record<string, string>, signal?: AbortSignal): Promise<T> {
+  async request<T>(path: string, method = 'GET', body?: Record<string, string | number>, signal?: AbortSignal): Promise<T> {
     const { data, error } = await this.client.auth.getSession();
     if (error || data.session?.user.id !== this.userId) throw new Error('Your session has changed. Sign in again.');
     const base = (import.meta.env.VITE_MARKETPLACE_API_URL || '').replace(/\/$/, '');

@@ -16,6 +16,19 @@ def business_journey(owner, staff, staff_email):
     owner.get_by_label("Your stock code").fill("ANWAR-TEA")
     owner.get_by_role("button", name="Save catalog draft").click()
     expect(owner.get_by_text("Loose leaf tea · 100 g", exact=True)).to_be_visible()
+    owner.get_by_text("Bulk terms for ANWAR-TEA", exact=True).click()
+    for label, value in [("Packs per carton", "10"), ("Carton price (PKR)", "2600"),
+                         ("Buy cartons for promotion", "10"), ("Free cartons per promotion", "1")]:
+        owner.get_by_label(label, exact=True).fill(value)
+    owner.get_by_role("button", name="Save bulk terms").click()
+    expect(owner.get_by_text("Saved revision 1", exact=True)).to_be_visible()
+    owner.get_by_text("Estimate delivered order", exact=True).click()
+    for label, value in [("Requested packs", "100"), ("Available cartons", "11"),
+                         ("Delivery charge (PKR)", "100"), ("Budget (PKR)", "30000")]:
+        owner.get_by_label(label, exact=True).fill(value)
+    owner.get_by_role("button", name="Calculate estimate").click()
+    expect(owner.get_by_text("10 paid cartons · 1 free carton · 110 packs")).to_be_visible()
+    expect(owner.get_by_text("26,100.00 delivered", exact=False)).to_be_visible()
     owner.get_by_role("button", name="Request seller review").click()
     expect(owner.get_by_text("pending", exact=True)).to_be_visible()
     owner.get_by_text("Manage team access").click()

@@ -99,6 +99,23 @@ def test_marketplace_auth_validation_and_cors():
         assert client.get(PREFIX + "/me", headers=HEADERS).status_code == 503
 
 
+def test_bulk_estimate_uses_the_saved_offer_and_includes_delivery():
+    def supabase(request):
+        assert request.url.path.endswith("/marketplace_offer_terms")
+        return httpx.Response(200, json={"version_no": 1, "packs_per_carton": 10, "carton_price_minor": 260000,
+                                        "minimum_paid_cartons": 1, "buy_cartons": 10, "free_cartons": 1})
+
+    path = PREFIX + BUSINESS + f"/locations/{ID}/catalog/{ID}/bulk-terms/estimate"
+    with TestClient(create_app(SETTINGS, transport=httpx.MockTransport(supabase))) as client:
+        data = {"requested_packs": 100, "available_cartons": 11, "delivery_minor": 10000, "budget_minor": 3000000}
+        response = client.post(path, json=data, headers=HEADERS)
+        assert response.status_code == 200
+        assert response.json()["total_minor"] == 2610000
+        assert response.json()["order"]["packs_received"] == 110
+        response = client.post(path, json={**data, "available_cartons": 10}, headers=HEADERS)
+        assert response.json() == {"order": None, "total_minor": None}
+
+
 def test_marketplace_handles_network_failure():
     def unavailable(request):
         raise httpx.ConnectError("private network failure", request=request)

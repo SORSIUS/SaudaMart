@@ -36,8 +36,8 @@ export function LoadState({ error, retry }: { error: string; retry: () => void }
     : <p role="status">Loading…</p>;
 }
 
-export function ActionForm({ submit, label, children, secondary = false }: {
-  submit: (data: FormData) => Promise<string>; label: string; children?: ReactNode; secondary?: boolean;
+export function ActionForm({ submit, label, children, secondary = false, preserve = false }: {
+  submit: (data: FormData) => Promise<string>; label: string; children?: ReactNode; secondary?: boolean; preserve?: boolean;
 }) {
   const lock = useRef(false);
   const [busy, setBusy] = useState(false);
@@ -48,7 +48,7 @@ export function ActionForm({ submit, label, children, secondary = false }: {
     const form = event.currentTarget;
     const data = new FormData(form);
     lock.current = true; setBusy(true); setFeedback('');
-    try { const message = await submit(data); form.reset(); setFeedback(message); }
+    try { const message = await submit(data); if (!preserve) form.reset(); setFeedback(message); }
     catch (e) { setFeedback(errorMessage(e)); }
     finally { lock.current = false; setBusy(false); }
   }}>

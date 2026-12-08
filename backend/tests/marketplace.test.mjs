@@ -142,6 +142,14 @@ test('catalog drafts identify the exact product and stay within a branch and rol
   await as(db, owner);
   await call(db, 'grant_location', business, member, branch);
   await as(db, staff);
+  assert.equal(await call(db, 'offer_terms', business, branch, id), null);
+  const first = await call(db, 'save_offer_terms', business, branch, id, 0, 10, 260000, 1, 10, 1);
+  assert.equal(first.version_no, 1);
+  assert.deepEqual(await call(db, 'save_offer_terms', business, branch, id, 0, 10, 260000, 1, 10, 1), first);
+  await assert.rejects(call(db, 'save_offer_terms', business, branch, id, 0, 10, 270000, 1, 10, 1), /have changed/);
+  const second = await call(db, 'save_offer_terms', business, branch, id, 1, 10, 270000, 1, 10, 1);
+  assert.equal(second.version_no, 2);
+  await assert.rejects(call(db, 'offer_terms', business, other, id), /unavailable/);
   assert.deepEqual(await call(db, 'catalog_drafts', business, branch), [
     {id, canonical_code: 'TEA100', merchant_code: 'LOCAL', name: 'Loose leaf tea', pack_amount: '100 g'},
   ]);
