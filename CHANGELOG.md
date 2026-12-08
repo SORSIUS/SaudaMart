@@ -4,6 +4,7 @@
 
 - Redesigned web sign-in and connected the Business desk to FastAPI for business registration, team invitations, named branch grants, staff removal and trade verification.
 - Added an owner-only team directory and a reviewer flag scoped to the signed-in account. The roster never returns invitation codes.
+- Added delivered quote arithmetic for whole cartons, repeatable promotions, order minimums, stock, delivery and budgets.
 - Added browser coverage for distinct owner and employee sessions, access revocation and personal stock movements.
 
 ## 2026-12-04
