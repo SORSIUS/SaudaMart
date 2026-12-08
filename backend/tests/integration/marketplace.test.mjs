@@ -42,8 +42,9 @@ test('confirmed Supabase users use FastAPI with real tenant and branch authoriza
       body: body === undefined ? undefined : JSON.stringify(body),
       signal: AbortSignal.timeout(10_000),
     });
-    assert.equal(response.status, status, method + ' ' + path);
-    return status !== 204 && response.json();
+    const expected = Array.isArray(status) ? status : [status];
+    assert.ok(expected.includes(response.status), method + ' ' + path + ' returned ' + response.status);
+    return response.status !== 204 && response.json();
   }
 
   const key = randomUUID();
@@ -62,15 +63,39 @@ test('confirmed Supabase users use FastAPI with real tenant and branch authoriza
   await api('outsider', 'POST', '/invites/accept', { code: invite.code }, 403);
   const grant = await api('staff', 'POST', '/invites/accept', { code: invite.code });
   assert.deepEqual((await api('staff', 'GET', '/me')).businesses[0].locations, []);
+  const branchPath = path + '/locations/' + location.id;
+  const draft = await api('owner', 'POST', branchPath + '/catalog',
+    { canonical_code: 'TEA100', merchant_code: 'STOCK-SMOKE' }, 201);
+  const stock = branchPath + '/stock/' + draft.id;
+  await api('staff', 'GET', stock, undefined, 403);
+  await api('outsider', 'GET', stock, undefined, 403);
   const staffPath = path + '/members/' + grant.membership_id;
   await api('owner', 'PUT', staffPath + '/locations/' + location.id, undefined, 204);
   const staff = (await api('staff', 'GET', '/me')).businesses[0];
   assert.deepEqual(staff.roles, ['stock_clerk']);
   assert.deepEqual(staff.locations.map(l => l.id), [location.id]);
 
+  const receipt = { operation_id: randomUUID(), delta_packs: 12, reason: 'Opening count' };
+  const duplicates = await Promise.all([
+    api('staff', 'POST', stock, receipt),
+    api('staff', 'POST', stock, receipt),
+  ]);
+  assert.deepEqual(duplicates.map(result => result.available_packs), [12, 12]);
+  assert.deepEqual(duplicates.map(result => result.movements.length), [1, 1]);
+  const dispatch = () => ({ operation_id: randomUUID(), delta_packs: -8, reason: 'Dispatch' });
+  const attempts = await Promise.all([
+    api('staff', 'POST', stock, dispatch(), [200, 409]),
+    api('staff', 'POST', stock, dispatch(), [200, 409]),
+  ]);
+  assert.equal(attempts.filter(result => result.available_packs === 4).length, 1);
+  const savedStock = await api('owner', 'GET', stock);
+  assert.equal(savedStock.available_packs, 4);
+  assert.deepEqual(savedStock.movements.map(m => m.delta_packs), [-8, 12]);
+
   await api('owner', 'POST', path + '/verifications', { capability: 'sell' }, 201);
   assert.equal((await api('owner', 'GET', '/me')).businesses[0].capabilities.sell, 'pending');
   await api('staff', 'GET', '/review/verifications', undefined, 403);
   await api('owner', 'DELETE', staffPath, undefined, 204);
   assert.deepEqual((await api('staff', 'GET', '/me')).businesses, []);
+  await api('staff', 'GET', stock, undefined, 403);
 });

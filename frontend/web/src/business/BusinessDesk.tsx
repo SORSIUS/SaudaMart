@@ -2,11 +2,13 @@ import './business.css';
 import { useRef, useState } from 'react';
 import { capabilities, roleName, type Business, type Capability, type MarketplaceApi, type Profile } from './api';
 import { ActionForm, field, LoadState, useResource } from './controls';
+import { BranchStockPanel } from './BranchStockPanel';
 import { CatalogPanel } from './CatalogPanel';
 import { TeamPanel, ReviewPanel } from './TeamPanel';
 
 function BusinessRecord({ api, business, reload }: { api: MarketplaceApi; business: Business; reload: () => Promise<void> }) {
   const owner = business.roles.includes('owner');
+  const [stockOpen, setStockOpen] = useState(false);
   const [catalogOpen, setCatalogOpen] = useState(false);
   const [teamOpen, setTeamOpen] = useState(false);
   const path = '/businesses/' + business.id;
@@ -34,6 +36,10 @@ function BusinessRecord({ api, business, reload }: { api: MarketplaceApi; busine
         <summary>Manage location drafts</summary>{catalogOpen && <CatalogPanel api={api} business={business} />}
       </details>
     </section>}
+    {(owner || business.roles.includes('stock_clerk') || business.roles.includes('catalog_manager')) &&
+      <section><h3>Branch stock</h3><details onToggle={event => setStockOpen(event.currentTarget.open)}>
+        <summary>View branch inventory</summary>{stockOpen && <BranchStockPanel api={api} business={business} />}
+      </details></section>}
     {owner && <section><h3>Staff and invitations</h3><details open={teamOpen} onToggle={event => setTeamOpen(event.currentTarget.open)}>
       <summary>Manage team access</summary>{teamOpen && <TeamPanel api={api} business={business} />}
     </details></section>}

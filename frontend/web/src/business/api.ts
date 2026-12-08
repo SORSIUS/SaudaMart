@@ -17,6 +17,12 @@ export type Team = { members: { id: string; display_name: string; roles: Role[];
   invites: { id: string; email: string; role: StaffRole; expires_at: string }[] };
 export type Review = { id: string; legal_name: string; public_name: string; capability: Capability; submitted_at: string };
 
+export class MarketplaceRequestError extends Error {
+  constructor(readonly status: number, message: string) {
+    super(message);
+  }
+}
+
 export class MarketplaceApi {
   constructor(private client: SupabaseClient, private userId: string) {}
 
@@ -40,7 +46,7 @@ export class MarketplaceApi {
         409: 'These details conflict with an existing record. Refresh and check them.',
         422: 'Check the entered details and try again.', 429: 'Too many requests. Try again shortly.',
       };
-      throw new Error(errors[response.status] || 'The business service is unavailable. Try again shortly.');
+      throw new MarketplaceRequestError(response.status, errors[response.status] || 'The business service is unavailable. Try again shortly.');
     }
     if (response.status === 204) return undefined as T;
     if (!response.headers.get('content-type')?.includes('application/json')) {

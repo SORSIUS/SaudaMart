@@ -28,7 +28,12 @@ export function useResource<T>(api: MarketplaceApi, path: string) {
       window.removeEventListener('online', resume);
     };
   }, [refresh]);
-  return { value, error, refresh };
+  const replace = (update: (current: T | undefined) => T | undefined) => {
+    active.current?.abort();
+    setValue(update);
+    setError('');
+  };
+  return { value, error, refresh, replace };
 }
 
 export function LoadState({ error, retry }: { error: string; retry: () => void }) {
@@ -42,18 +47,19 @@ export function ActionForm({ submit, label, children, secondary = false, preserv
   const lock = useRef(false);
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState('');
+  const [failed, setFailed] = useState(false);
   return <form className="business-form" onSubmit={async event => {
     event.preventDefault();
     if (lock.current) return;
     const form = event.currentTarget;
     const data = new FormData(form);
-    lock.current = true; setBusy(true); setFeedback('');
+    lock.current = true; setBusy(true); setFeedback(''); setFailed(false);
     try { const message = await submit(data); if (!preserve) form.reset(); setFeedback(message); }
-    catch (e) { setFeedback(errorMessage(e)); }
+    catch (e) { setFailed(true); setFeedback(errorMessage(e)); }
     finally { lock.current = false; setBusy(false); }
   }}>
     <fieldset disabled={busy}>{children}<button className={secondary ? 'secondary' : undefined}>{busy ? 'Working…' : label}</button></fieldset>
-    <p role="status">{feedback}</p>
+    {failed ? <p role="alert">{feedback}</p> : <p role="status">{feedback}</p>}
   </form>;
 }
 export const field = (data: FormData, name: string) => String(data.get(name) ?? '').trim();

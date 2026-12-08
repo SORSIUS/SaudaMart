@@ -9,6 +9,11 @@
 - Added revisioned bulk terms, duplicate-safe saves and a delivered estimate from the saved terms in each branch catalog draft.
 - Added delivered quote arithmetic for whole cartons, repeatable promotions, order minimums, stock, delivery and budgets.
 - Added browser coverage for distinct owner and employee sessions, access revocation and personal stock movements.
+- Added searchable branch stock balances and recent movement history. Owners and assigned stock clerks can record pack-level receipts and deductions with a reason.
+- Made stock adjustments atomic and replay-safe. Concurrent deductions cannot take a balance below zero, and branch access is checked again before writing.
+- Added branch-backed bulk estimates alongside manual carton scenarios. Estimates reject stale bulk revisions and show which stock source was used.
+- Moved Supabase RPC transport out of the route module and reused its connection pool across requests while keeping authorization headers scoped to each caller.
+- Extended database, API and browser coverage for branch isolation, concurrent adjustments, retry safety, invalid inputs and stock-backed estimates.
 
 ## 2026-12-04
 
