@@ -46,6 +46,7 @@ test('promotional Pro activation, expiry, authorization, quotas, and cancellatio
   assert.equal(info.renewal, 'none');
   assert.equal(info.remaining_days, 30);
   assert.equal(Date.parse(info.ends_at) - Date.parse(info.starts_at), 30 * 86400 * 1000);
+  assert.equal(Date.parse(info.as_of), Date.parse(info.starts_at));
   assert.equal((await rpc('research_redeem', workspace, 'Suleiman')).outcome, 'already_redeemed');
   assert.equal((await rpc('research_redeem', second, 'Suleiman')).outcome, 'already_redeemed');
   assert.equal((await rpc('research_workspace', second)).plan, 'free');
