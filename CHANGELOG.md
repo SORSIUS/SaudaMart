@@ -2,6 +2,8 @@
 
 ## 2026-12-09
 
+- Added server-timed refresh for the Pro countdown and expiry in an open supplier workspace. Show scheduled cancellation in plan administration and validate subscription mutation responses at the API boundary.
+
 - Added owner redemption of the configurable `Suleiman` promotion for 30 days of workspace Pro, with server-side validation, one redemption per owner and workspace, and attempt limits.
 - Added subscription start and expiry dates, remaining days, activation source, history, and cancellation that preserves active Pro until expiry.
 - Added Pro-only cost-per-pack ranking with database-backed entitlement checks. Free quotas resume automatically after expiry without resetting usage. Supplier search uses the active plan's sheet allowance and retains excess sheets.
