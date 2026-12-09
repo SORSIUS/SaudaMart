@@ -9,3 +9,5 @@
 | Low | A valid tool call with `usage: null` failed because token accounting expected an object. | Optional usage metadata is ignored when absent or malformed. Valid integer counters are still recorded. The provider-contract regression failed on the previous adapter and passed after the fix. |
 
 Supplier relevance was checked on synthetic examples. A conservative threshold may require an exact code for a valid paraphrase. Hosted performance, SMTP delivery and device checks remain open in the [testing report](TESTING_REPORT.md).
+
+The native Supabase check reproduced the tea scenario with real embeddings and confirmed that semantic lookup omits rice. The tablet supplier smoke initially stopped because its temporary fixture lacked subscription fields. Updating the fixture restored the check on Chrome and Edge without an application change. [Release candidate CI](https://github.com/SORSIUS/SaudaMart/actions/runs/48247050773)
