@@ -25,6 +25,23 @@ def encoded(row):
     return base64.b64encode(f"{HEADER}\n{row}\n".encode()).decode()
 
 
+def test_plan_api_validates_duration_and_respects_database_permissions():
+    requests = []
+
+    def database(request):
+        requests.append(request.url.path)
+        assert json.loads(request.content) == {"p_business": BUSINESS, "p_pro_days": 30}
+        return httpx.Response(403)
+
+    settings = Settings(supabase_url="https://db.example.test", supabase_key="publishable")
+    with TestClient(create_app(settings, transport=httpx.MockTransport(database))) as client:
+        url = f"/v1/marketplace/research-admin/{BUSINESS}"
+        headers = {"Authorization": "Bearer test-caller"}
+        assert client.put(url, json={"pro_days": 366}, headers=headers).status_code == 422
+        assert client.put(url, json={"pro_days": 30}, headers=headers).status_code == 403
+    assert requests == ["/rest/v1/rpc/marketplace_research_set_plan"]
+
+
 def test_parser_normalizes_paisa_and_refuses_duplicate_codes():
     row = parse_sheet("first.csv", encoded(FIRST))[0]
     assert (row.source, row.carton_price_minor, row.product_code) == ("Row 2", 288000, "TEA100")

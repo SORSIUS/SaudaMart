@@ -9,13 +9,14 @@ from ..clients.marketplace_rpc import Session
 from ..pricing import DeliveredOffer, OfferTerms, quote_offer
 from .branch_stock import router as branch_stock_router
 from .private_route import MarketplaceRoute
-from .research import router as research_router
+from .research import admin_router, router as research_router
 
 
 router = APIRouter(prefix="/v1/marketplace", tags=["marketplace"], route_class=MarketplaceRoute)
 
 router.include_router(branch_stock_router)
 router.include_router(research_router)
+router.include_router(admin_router)
 StaffRole = Literal["purchaser", "approver", "stock_clerk", "catalog_manager", "fulfillment_clerk"]
 Capability = Literal["buy_trade", "sell"]
 
@@ -86,6 +87,7 @@ class AccountSession(BaseModel):
     display_name: str
     businesses: list[Workspace]
     can_review: bool = False
+    can_manage_plans: bool = False
 
 
 class TeamMember(ResourceId):

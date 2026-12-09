@@ -8,7 +8,7 @@ from time import monotonic
 from uuid import UUID
 
 import httpx
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, HTTPException, Query, Request
 from pydantic import BaseModel, ConfigDict, Field
 from pypdf.errors import PyPdfError
 from starlette.concurrency import run_in_threadpool
@@ -20,13 +20,29 @@ from ..research.sheets import MAX_FILE, parse_sheet
 from .private_route import MarketplaceRoute
 
 router = APIRouter(prefix="/businesses/{business_id}/research", route_class=MarketplaceRoute)
+admin_router = APIRouter(prefix="/research-admin", route_class=MarketplaceRoute)
 log = logging.getLogger(__name__)
+
+
+class PlanChange(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    pro_days: int = Field(strict=True, ge=0, le=365)
+
+
+@admin_router.get("")
+async def list_plans(session: Session, search: str = Query(default="", max_length=100)):
+    return await session.call("research_admin", p_search=search)
+
+
+@admin_router.put("/{business_id}", status_code=204)
+async def change_plan(business_id: UUID, body: PlanChange, session: Session):
+    await session.call("research_set_plan", p_business=str(business_id), p_pro_days=body.pro_days)
 
 
 class SheetUpload(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
-    name: str = Field(pattern=r"^[\w][\w .()-]{0,115}\.(csv|pdf)$", max_length=120)
+    name: str = Field(pattern=r"^[\w][\w .()-]{0,115}\.(?i:csv|pdf)$", max_length=120)
     payload: str = Field(min_length=4, max_length=((MAX_FILE + 2) // 3) * 4)
 
 

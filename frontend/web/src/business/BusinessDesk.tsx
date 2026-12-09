@@ -8,6 +8,8 @@ import { TeamPanel, ReviewPanel } from './TeamPanel';
 
 const SupplierResearchPanel = lazy(() => import('./SupplierResearchPanel').then(module => ({ default: module.SupplierResearchPanel })));
 
+const ResearchPlanAdmin = lazy(() => import('./ResearchPlanAdmin').then(module => ({ default: module.ResearchPlanAdmin })));
+
 function BusinessRecord({ api, business, reload }: { api: MarketplaceApi; business: Business; reload: () => Promise<void> }) {
   const owner = business.roles.includes('owner');
   const [researchOpen, setResearchOpen] = useState(false);
@@ -60,6 +62,7 @@ export function BusinessDesk({ api }: { api: MarketplaceApi }) {
   const [selected, select] = useState('');
   const creation = useRef<{ details: string; key: string } | null>(null);
   const [reviewOpen, setReviewOpen] = useState(false);
+  const [plansOpen, setPlansOpen] = useState(false);
   const business = profile?.businesses.find(b => b.id === selected || b.membership_id === selected) ?? profile?.businesses[0];
   return <div className="business-desk">
     <header className="desk-title"><h2>Business desk</h2><p>Branches, people and trade permissions</p></header>
@@ -86,6 +89,10 @@ export function BusinessDesk({ api }: { api: MarketplaceApi }) {
       </aside>
       <div>{business ? <BusinessRecord key={business.id} api={api} business={business} reload={refresh} />
         : <div className="register blank-register"><h3>Open your shop desk</h3><p>Register your shop as its owner, or join an existing business with the code your employer shared.</p></div>}
+        {profile.can_manage_plans && <details className="review-access" onToggle={event => setPlansOpen(event.currentTarget.open)}>
+          <summary>Research plan administration</summary>
+          {plansOpen && <Suspense fallback={<p role="status">Loading plans…</p>}><ResearchPlanAdmin api={api} /></Suspense>}
+        </details>}
         {profile.can_review && <details className="review-access" onToggle={event => setReviewOpen(event.currentTarget.open)}><summary>Assigned verification cases</summary>
           {reviewOpen && <ReviewPanel api={api} />}</details>}
       </div>

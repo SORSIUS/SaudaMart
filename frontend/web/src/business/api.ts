@@ -12,7 +12,7 @@ export type Capability = keyof typeof capabilities;
 export type Branch = { id: string; label: string; dispatch_area: string };
 export type Business = { id: string; public_name: string; membership_id: string; roles: Role[]; locations: Branch[];
   capabilities: Partial<Record<Capability, 'pending' | 'rejected' | 'approved' | 'suspended'>> };
-export type Profile = { user_id: string; display_name: string; businesses: Business[]; can_review: boolean };
+export type Profile = { user_id: string; display_name: string; businesses: Business[]; can_review: boolean; can_manage_plans: boolean };
 export type Team = { members: { id: string; display_name: string; roles: Role[]; location_ids: string[] }[];
   invites: { id: string; email: string; role: StaffRole; expires_at: string }[] };
 export type Review = { id: string; legal_name: string; public_name: string; capability: Capability; submitted_at: string };

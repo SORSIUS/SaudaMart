@@ -16,7 +16,7 @@ flowchart LR
 
 ## Run the tea scenario
 
-1. Apply numbered Supabase migrations through `20261209000100_supplier_research.sql` and ensure the `vector` extension is installed in the `extensions` schema. Use the same Supabase project in the web build and FastAPI.
+1. Apply numbered Supabase migrations through `20261209000200_research_plan_admin.sql` and ensure the `vector` extension is installed in the `extensions` schema. Use the same Supabase project in the web build and FastAPI.
 2. Install `backend/requirements.txt`. Configure `GROQ_API_KEY` and `RESEARCH_SIGNING_KEY` on the API server through your secret store. Set `GROQ_MODEL` if overriding the default `openai/gpt-oss-20b`. Generate a stable signing key with `python -c "import secrets; print(secrets.token_hex(32))"` and store it privately. Use the same key on each API replica. A key change invalidates older signed drafts. Prewarm the local BGE model with `python -c "from saudamart.research.providers import embedding_model; embedding_model()"` from `backend` when building the deployment image.
 3. In the web Business desk, create or select a business and open **Supplier research**. Import both sample CSVs from `examples/supplier-research`.
 4. Enter **Black tea 100 g**, **100 packs**, and **30000 PKR**. Leave the code blank to retrieve semantic candidates. Confirm `TEA100` and run again to compare exact offers. The winner is Example Supplier A for **Rs 25,920 delivered**, with Example Supplier B at **Rs 26,000** including its free carton.
@@ -28,7 +28,7 @@ flowchart LR
 - Uploading the same filename replaces that sheet atomically and increments its revision. Deletion removes the indexed offers. Previous drafts retain their evidence snapshot for review, and approval refuses a draft with a deleted or changed source. Raw uploads are discarded after parsing.
 - Owners import and delete documents. Owners and purchasers run research. Owners and approvers can approve drafts. All database operations recheck business membership and active account status. The tool runner allows three calls with no model-supplied tenant IDs or prices. Groq receives workflow observations without supplier names, source text, budget, or session credentials.
 - Plans default to Free with 20 research runs, 12 import attempts per month, and five active sheets. Pro allows 200 runs, 80 imports and 20 active sheets. Quotas use UTC calendar months, and reservations count attempts, including provider failures. Recent runs record tool actions, provider token counts, and duration.
-- A database operator provisions Pro by upserting `marketplace.research_subscriptions` for the target business and setting `pro_until`. Expiry returns the workspace to Free. Existing indexed sheets stay readable. Payment collection and self-service subscriptions require a billing provider and are pending.
+- A database operator grants the platform `ops` role to a named staff account after it has signed in. In the Business desk, that account can open **Research plan administration**, look up a business by name or ID, and grant time-limited Pro access or switch it back to Free. The admin response includes plan and usage totals without supplier records. Expiry returns the workspace to Free. Existing indexed sheets stay readable. Payment collection and self-service subscriptions require a billing provider and are pending.
 
 ## Checks
 
