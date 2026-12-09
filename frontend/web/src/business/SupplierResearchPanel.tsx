@@ -2,19 +2,20 @@ import { useState } from 'react';
 import { formatPKR } from '@saudamart/core/schemes/formatPKR';
 import { MarketplaceRequestError, type Business, type MarketplaceApi } from './api';
 import { ActionForm, field, LoadState, useResource } from './controls';
+import { SubscriptionPanel, type ResearchSubscription } from './ResearchSubscription';
 
 type Order = { paid_cartons: number; free_cartons: number; packs_received: number; goods_minor: number; delivery_minor: number; total_minor: number };
 type CitedOffer = { sheet_id: string; sheet: string; supplier: string; source: string; revision: number; order: Order | null };
 type Draft = {
   id: string; status: 'draft' | 'no_match' | 'approved';
   result: {
-    criteria: { query: string; product_code?: string; requested_packs: number; budget_minor: number };
+    criteria: { query: string; product_code?: string; requested_packs: number; budget_minor: number; objective?: 'lowest_total' | 'lowest_unit_cost' };
     trace: string[]; offers: CitedOffer[]; candidates: { code: string; product: string }[];
     outcome: 'prepare_draft' | 'report_no_fit' | 'request_clarification';
   };
 };
 type Workspace = {
-  configured: boolean; plan: 'free' | 'pro'; pro_until: string | null; runs_used: number; run_limit: number;
+  configured: boolean; plan: 'free' | 'pro'; subscription: ResearchSubscription; runs_used: number; run_limit: number;
   imports_used: number; import_limit: number; sheet_limit: number;
   sheets: { id: string; name: string; revision: number; offers: number }[];
   drafts: Draft[];
@@ -48,10 +49,14 @@ function Result({ draft, choose }: { draft: Draft; choose: (code: string) => voi
   const best = offers[0]?.order;
   return <>
     <p className="research-trace">{trace.map(tool => verbs[tool]).join(' · ')}</p>
-    <p>{criteria.requested_packs} packs · Budget {formatPKR(criteria.budget_minor / 100)}</p>
+    <p>{criteria.requested_packs} packs · Budget {formatPKR(criteria.budget_minor / 100)}
+      {criteria.objective === 'lowest_unit_cost' ? ' · Lowest delivered cost per pack' : ' · Lowest delivered total'}
+    </p>
     {best && <div className="research-choice">
       <strong>{offers[0].supplier} · {formatPKR(best.total_minor / 100)} delivered</strong>
-      <p>{best.paid_cartons} paid cartons, {best.free_cartons} free, {best.packs_received} packs in total.</p>
+      <p>{best.paid_cartons} paid cartons, {best.free_cartons} free, {best.packs_received} packs in total
+        {criteria.objective === 'lowest_unit_cost' && ' · ' + formatPKR(best.total_minor / best.packs_received / 100) + ' per pack'}.
+      </p>
     </div>}
     {outcome === 'report_no_fit' && <p>No retrieved offer meets the quantity, reported stock, and delivered budget.</p>}
     {outcome === 'request_clarification' && <p>{candidates.length
@@ -79,7 +84,7 @@ export function SupplierResearchPanel({ api, business }: { api: MarketplaceApi; 
   const approver = owner || business.roles.includes('approver');
   return <div className="supplier-research">
     <p>{value.plan === 'pro' ? 'Pro' : 'Free'} plan · {value.runs_used} of {value.run_limit} runs this month · {value.imports_used} of {value.import_limit} imports</p>
-    {value.pro_until && <p>Pro access until {new Date(value.pro_until).toLocaleDateString()}.</p>}
+    <SubscriptionPanel api={api} path={path} value={value.subscription} owner={owner} refresh={refresh} />
     <h4>Supplier sheets ({value.sheets.length}/{value.sheet_limit})</h4>
     {value.sheets.length ? <ul className="research-offers">{value.sheets.map(sheet => <li key={sheet.id}>
       <strong>{sheet.name}</strong> · {sheet.offers} offers · Revision {sheet.revision}
@@ -117,11 +122,16 @@ export function SupplierResearchPanel({ api, business }: { api: MarketplaceApi; 
         const draft = await api.request<Draft>(path + '/runs', 'POST', {
           query: field(data, 'query'), ...(code.trim() && { product_code: code.trim().toUpperCase() }),
           requested_packs: Number(field(data, 'quantity')), budget_minor: money(field(data, 'budget')),
+          objective: field(data, 'objective') || 'lowest_total',
         });
         setRecent(draft.id); await refresh(); return draft.status === 'draft' ? 'Draft ready for review.' : 'Research completed.';
       }}>
         <label>Product description<input name="query" minLength={2} maxLength={140} required /></label>
         <label>Exact product code<input value={code} onChange={event => setCode(event.target.value)} maxLength={40} /></label>
+        {value.plan === 'pro' && <label>Rank by<select name="objective">
+          <option value="lowest_total">Lowest delivered total</option>
+          <option value="lowest_unit_cost">Lowest delivered cost per pack</option>
+        </select></label>}
         <label>Requested packs<input name="quantity" type="number" min={1} max={1000000} required /></label>
         <label>Delivered budget (PKR)<input name="budget" inputMode="decimal" pattern="[0-9]{1,8}([.][0-9]{1,2})?" required /></label>
       </ActionForm>

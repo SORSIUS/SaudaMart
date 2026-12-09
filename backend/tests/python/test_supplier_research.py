@@ -68,7 +68,7 @@ def test_text_pdf_cites_the_page():
     assert row.carton_price_minor == 288000
 
 
-@pytest.mark.parametrize("mode", ["draft", "no_fit", "clarify"])
+@pytest.mark.parametrize("mode", ["draft", "unit_cost", "no_fit", "clarify"])
 def test_research_runs_real_tool_loop_against_provider_contract(monkeypatch, mode):
     async def vector(texts, *, query=False):
         assert texts
@@ -85,6 +85,9 @@ def test_research_runs_real_tool_loop_against_provider_contract(monkeypatch, mod
         args = json.loads(request.content)
         assert request.headers["authorization"] == "Bearer test-caller"
         assert args["p_business"] == BUSINESS
+        if call.endswith("reserve_for_goal"):
+            assert args["p_objective"] == ("lowest_unit_cost" if mode == "unit_cost" else "lowest_total")
+            return httpx.Response(200, json=RUN)
         if call.endswith("reserve"):
             return httpx.Response(200, json=RUN)
         if call.endswith("import"):
@@ -124,13 +127,16 @@ def test_research_runs_real_tool_loop_against_provider_contract(monkeypatch, mod
         criteria = {"query": "black tea", "requested_packs": 100, "budget_minor": 2_000_000 if mode == "no_fit" else 3_000_000}
         if mode != "clarify":
             criteria["product_code"] = "TEA100"
+        if mode == "unit_cost":
+            criteria["objective"] = "lowest_unit_cost"
         response = client.post(PATH + "/runs", json=criteria, headers=headers)
         assert response.status_code == 201, response.text
         result = response.json()["result"]
         assert calls == result["trace"]
-        if mode == "draft":
-            assert [offer["order"]["total_minor"] for offer in result["offers"]] == [2592000, 2600000]
-            assert result["offers"][0]["sheet"] == "A.csv"
+        if mode in {"draft", "unit_cost"}:
+            expected = [2600000, 2592000] if mode == "unit_cost" else [2592000, 2600000]
+            assert [offer["order"]["total_minor"] for offer in result["offers"]] == expected
+            assert result["offers"][0]["sheet"] == ("B.csv" if mode == "unit_cost" else "A.csv")
             assert client.put(PATH + f"/runs/{RUN}/approval", headers=headers).status_code == 204
             assert client.get(PATH, headers=headers).json()["drafts"][0]["status"] == "approved"
         else:

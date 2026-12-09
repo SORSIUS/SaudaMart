@@ -39,6 +39,29 @@ async def change_plan(business_id: UUID, body: PlanChange, session: Session):
     await session.call("research_set_plan", p_business=str(business_id), p_pro_days=body.pro_days)
 
 
+class PromoRedemption(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    code: str = Field(min_length=1, max_length=64)
+
+
+@router.post("/subscription/redeem")
+async def redeem_subscription(business_id: UUID, body: PromoRedemption, session: Session):
+    result = await session.call("research_redeem", p_business=str(business_id), p_code=body.code)
+    if result["outcome"] == "activated":
+        return result["subscription"]
+    if result["outcome"] == "rate_limited":
+        raise HTTPException(429, "Too many redemption attempts. Try again in 15 minutes.")
+    if result["outcome"] in {"already_redeemed", "already_pro"}:
+        raise HTTPException(409, "This promotion cannot be applied to the workspace.")
+    raise HTTPException(422, "The promotional code is unavailable.")
+
+
+@router.put("/subscription/cancel-renewal")
+async def cancel_subscription_renewal(business_id: UUID, session: Session):
+    return await session.call("research_cancel_renewal", p_business=str(business_id))
+
+
 class SheetUpload(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
@@ -105,7 +128,7 @@ async def compare(business_id: UUID, body: ResearchRequest, request: Request, se
     if not settings.groq_api_key or len(settings.research_signing_key) < 32:
         raise HTTPException(503, "Configure the research provider and signing key.")
     business = str(business_id)
-    run = await session.call("research_reserve", p_business=business, p_kind="run")
+    run = await session.call("research_reserve_for_goal", p_business=business, p_objective=body.objective)
     provider = GroqTools(request.app.state.research_http, settings.groq_api_key, settings.groq_model)
 
     async def search(vector, code):

@@ -71,7 +71,7 @@ test('supplier evidence, quotas and reviews remain tenant scoped', async t => {
   assert.equal((await rpc('research_workspace', business)).plan, 'pro');
   await rpc('research_reserve', business, 'run');
   await db.exec('reset role');
-  await db.query("update marketplace.research_subscriptions set pro_until=now()-interval '1 day' where business_id=$1", [business]);
+  await db.query("update marketplace.research_subscriptions set starts_at=now()-interval '31 days', pro_until=now()-interval '1 day' where business_id=$1", [business]);
   await as(owner);
   await assert.rejects(rpc('research_reserve', business, 'run'), { code: 'PT429' });
   await rpc('research_set_plan', business, 0);

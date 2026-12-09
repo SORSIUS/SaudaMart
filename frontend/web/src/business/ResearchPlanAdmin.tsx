@@ -26,7 +26,7 @@ export function ResearchPlanAdmin({ api }: { api: MarketplaceApi }) {
             await refresh(); return 'Plan updated.';
           }}>
             <label>Plan duration<select name="duration" required defaultValue="">
-              <option value="" disabled>Select plan</option><option value="0">Free immediately</option>
+              <option value="" disabled>Select plan</option><option value="0">End Pro at expiry</option>
               <option value="30">Pro for 30 days</option><option value="90">Pro for 90 days</option>
             </select></label>
           </ActionForm>

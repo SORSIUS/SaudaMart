@@ -2,6 +2,11 @@
 
 ## 2026-12-09
 
+- Added owner redemption of the configurable `Suleiman` promotion for 30 days of workspace Pro, with server-side validation, one redemption per owner and workspace, and attempt limits.
+- Added subscription start and expiry dates, remaining days, activation source, history, and cancellation that preserves active Pro until expiry.
+- Added Pro-only cost-per-pack ranking with database-backed entitlement checks. Free quotas resume automatically after expiry without resetting usage.
+- Added subscription migration, API and browser coverage for invalid, concurrent, repeated and unauthorized redemption, expiry, and cancellation.
+
 - Added a private supplier research workspace with CSV and structured text PDF indexing, local BGE embeddings, Supabase vector retrieval, and source revision tracking.
 - Added a bounded Groq agent that retrieves shop-specific evidence, checks exact product codes, compares delivered prices with the existing pricing engine, and prepares a cited draft.
 - Added human draft approval, signed draft verification, Free and time-limited Pro entitlements, monthly usage reservations, and a research activity history.

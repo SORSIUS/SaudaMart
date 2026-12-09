@@ -123,6 +123,25 @@ test('confirmed Supabase users use FastAPI with real tenant and branch authoriza
   await api('owner', 'DELETE', research + '/sheets/' + sheet, undefined, 204);
   assert.deepEqual((await api('owner', 'GET', research)).sheets, []);
 
+  const redeem = research + '/subscription/redeem';
+  await api('outsider', 'POST', redeem, { code: 'Suleiman' }, 403);
+  await api('owner', 'POST', redeem, { code: 'not-the-code' }, 422);
+  const redemption = await Promise.all([
+    api('owner', 'POST', redeem, { code: 'Suleiman' }, [200, 409]),
+    api('owner', 'POST', redeem, { code: 'suleiman' }, [200, 409]),
+  ]);
+  assert.equal(redemption.filter(value => value.source === 'promotion').length, 1);
+  assert.equal(redemption.filter(value => value.detail).length, 1);
+  workspace = await api('owner', 'GET', research);
+  assert.deepEqual([workspace.plan, workspace.runs_used, workspace.run_limit], ['pro', 1, 200]);
+  assert.equal(workspace.subscription.remaining_days, 30);
+  await api('staff', 'PUT', research + '/subscription/cancel-renewal', undefined, 403);
+  const cancelled = await api('owner', 'PUT', research + '/subscription/cancel-renewal');
+  assert.equal(cancelled.status, 'active');
+  assert.equal(cancelled.renewal, 'cancelled');
+  assert.equal(cancelled.ends_at, workspace.subscription.ends_at);
+  assert.equal((await api('owner', 'GET', research)).plan, 'pro');
+
   await api('owner', 'POST', path + '/verifications', { capability: 'sell' }, 201);
   assert.equal((await api('owner', 'GET', '/me')).businesses[0].capabilities.sell, 'pending');
   await api('staff', 'GET', '/review/verifications', undefined, 403);

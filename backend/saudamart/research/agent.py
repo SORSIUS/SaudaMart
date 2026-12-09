@@ -2,6 +2,8 @@
 
 import json
 from dataclasses import asdict
+from fractions import Fraction
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -17,6 +19,7 @@ class ResearchRequest(BaseModel):
     product_code: str | None = Field(default=None, pattern=CODE)
     requested_packs: int = Field(strict=True, ge=1, le=1000000)
     budget_minor: int = Field(strict=True, ge=1, le=9999999999)
+    objective: Literal["lowest_total", "lowest_unit_cost"] = "lowest_total"
 
 
 def _tool(name, description):
@@ -48,10 +51,15 @@ def compare_offers(rows, goal: ResearchRequest):
             "revision": row["revision"], "product_code": offer.product_code, "supplier": offer.supplier,
             "order": {**asdict(result), "total_minor": result.total_minor} if result else None,
         })
-    return sorted(results, key=lambda row: (
-        row["order"] is None, row["order"]["total_minor"] if row["order"] else 0,
-        row["supplier"].casefold(), row["sheet_id"],
-    ))
+    def rank(row):
+        order = row["order"]
+        if order is None:
+            return (True, 0, 0, row["supplier"].casefold(), row["sheet_id"])
+        total = order["total_minor"]
+        cost = Fraction(total, order["packs_received"]) if goal.objective == "lowest_unit_cost" else total
+        return (False, cost, total, row["supplier"].casefold(), row["sheet_id"])
+
+    return sorted(results, key=rank)
 
 
 async def run_agent(provider, goal: ResearchRequest, search):
