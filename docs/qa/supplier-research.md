@@ -16,7 +16,7 @@ flowchart LR
 
 ## Run the tea scenario
 
-1. Apply numbered Supabase migrations through `20261209000300_pro_subscription_lifecycle.sql` and ensure the `vector` extension is installed in the `extensions` schema. Use the same Supabase project in the web build and FastAPI.
+1. Apply numbered Supabase migrations through `20261209000400_supplier_search_relevance.sql` and ensure the `vector` extension is installed in the `extensions` schema. Use the same Supabase project in the web build and FastAPI.
 2. Install `backend/requirements.txt`. Configure `GROQ_API_KEY` and `RESEARCH_SIGNING_KEY` on the API server through your secret store. Set `GROQ_MODEL` if overriding the default `openai/gpt-oss-20b`. Generate a stable signing key with `python -c "import secrets; print(secrets.token_hex(32))"` and store it privately. Use the same key on each API replica. A key change invalidates older signed drafts. Prewarm the local BGE model with `python -c "from saudamart.research.providers import embedding_model; embedding_model()"` from `backend` when building the deployment image.
 3. In the web Business desk, create or select a business and open **Supplier research**. Import both sample CSVs from `examples/supplier-research`.
 4. Enter **Black tea 100 g**, **100 packs**, and **30000 PKR**. Leave the code blank to retrieve semantic candidates. Confirm `TEA100` and run again to compare exact offers. The winner is Example Supplier A for **Rs 25,920 delivered**, with Example Supplier B at **Rs 26,000** including its free carton.

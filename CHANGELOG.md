@@ -2,6 +2,11 @@
 
 ## 2026-12-09
 
+- Tightened supplier semantic relevance after a real BGE tea query returned unrelated rice. The new migration preserves confirmed product-code lookup and tenant and plan restrictions.
+- Bounded supplier document parsing with the existing research concurrency limit. Completed valid agent runs when model replies omit token totals or return null usage metadata.
+- Added QA checks for rejected documents, unavailable tools, provider throttling and a disposable native Supabase supplier workflow covering real embeddings, cited drafts, re-indexing, and Pro ranking after cancellation.
+- Added release testing, performance, security, and bug records with local and hosted verification tracked separately.
+
 - Added owner redemption of the configurable `Suleiman` promotion for 30 days of workspace Pro, with server-side validation, one redemption per owner and workspace, and attempt limits.
 - Added subscription start and expiry dates, remaining days, activation source, history, and cancellation that preserves active Pro until expiry.
 - Added Pro-only cost-per-pack ranking with database-backed entitlement checks. Free quotas resume automatically after expiry without resetting usage. Supplier search uses the active plan's sheet allowance and retains excess sheets.

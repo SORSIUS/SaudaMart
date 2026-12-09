@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import test from 'node:test';
+import { fileURLToPath } from 'node:url';
 import { createClient } from '@supabase/supabase-js';
 import { confirmSignup } from '../supabase/confirmSignup.mjs';
 
-test('confirmed Supabase users use FastAPI with real tenant and branch authorization', { timeout: 90_000 }, async t => {
+test('confirmed Supabase users use FastAPI with real tenant and branch authorization', { timeout: 240_000 }, async t => {
   const { SAUDAMART_SUPABASE_URL, SAUDAMART_SUPABASE_PUBLISHABLE_KEY, SAUDAMART_MAILPIT_URL,
     SAUDAMART_MARKETPLACE_API_URL } = process.env;
   assert.ok(SAUDAMART_SUPABASE_URL && SAUDAMART_SUPABASE_PUBLISHABLE_KEY && SAUDAMART_MAILPIT_URL && SAUDAMART_MARKETPLACE_API_URL,
@@ -141,6 +143,16 @@ test('confirmed Supabase users use FastAPI with real tenant and branch authoriza
   assert.equal(cancelled.renewal, 'cancelled');
   assert.equal(cancelled.ends_at, workspace.subscription.ends_at);
   assert.equal((await api('owner', 'GET', research)).plan, 'pro');
+
+  const backendDirectory = fileURLToPath(new URL('../../', import.meta.url));
+  execFileSync('python', ['tests/integration/supplier_research.py'], {
+    cwd: backendDirectory,
+    env: { ...process.env, PYTHONPATH: backendDirectory },
+    input: JSON.stringify({ supabase: supabase.origin, key: SAUDAMART_SUPABASE_PUBLISHABLE_KEY,
+      business: first.id, tokens }),
+    stdio: ['pipe', 'inherit', 'inherit'],
+    timeout: 180_000,
+  });
 
   await api('owner', 'POST', path + '/verifications', { capability: 'sell' }, 201);
   assert.equal((await api('owner', 'GET', '/me')).businesses[0].capabilities.sell, 'pending');

@@ -48,10 +48,11 @@ class GroqTools:
         response.raise_for_status()
         result = response.json()
         usage = result.get("usage", {})
-        for field, provider_name in (("input_tokens", "prompt_tokens"), ("output_tokens", "completion_tokens")):
-            tokens = usage.get(provider_name)
-            if isinstance(tokens, int) and 0 <= tokens <= 1000000:
-                self.usage[field] += tokens
+        if isinstance(usage, dict):
+            for field, provider_name in (("input_tokens", "prompt_tokens"), ("output_tokens", "completion_tokens")):
+                tokens = usage.get(provider_name)
+                if type(tokens) is int and 0 <= tokens <= 1000000:
+                    self.usage[field] += tokens
         message = result["choices"][0]["message"]
         calls = message.get("tool_calls") or []
         if len(calls) != 1:

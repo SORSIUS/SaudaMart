@@ -102,16 +102,16 @@ async def import_sheet(business_id: UUID, body: SheetUpload, request: Request, s
     business = str(business_id)
     # Verify tenant role and consume an import reservation before processing untrusted files.
     reservation = await session.call("research_reserve", p_business=business, p_kind="import")
-    try:
-        offers = await run_in_threadpool(parse_sheet, body.name, body.payload)
-    except (ValueError, csv.Error, PyPdfError, RecursionError) as error:
-        raise HTTPException(422, "Use the supplier sheet template with valid offers.") from error
-    try:
-        async with request.app.state.research_slots:
+    async with request.app.state.research_slots:
+        try:
+            offers = await run_in_threadpool(parse_sheet, body.name, body.payload)
+        except (ValueError, csv.Error, PyPdfError, RecursionError) as error:
+            raise HTTPException(422, "Use the supplier sheet template with valid offers.") from error
+        try:
             vectors = await embed([offer.embedding_text() for offer in offers])
-    except Exception as error:
-        log.warning("Supplier embedding unavailable: %s", type(error).__name__)
-        raise HTTPException(503, "Supplier indexing is temporarily unavailable.") from error
+        except Exception as error:
+            log.warning("Supplier embedding unavailable: %s", type(error).__name__)
+            raise HTTPException(503, "Supplier indexing is temporarily unavailable.") from error
     sheet = await session.call("research_import", p_business=business, p_reservation=reservation, p_name=body.name,
                                p_offers=[offer.model_dump() for offer in offers], p_embeddings=vectors)
     return {"id": sheet, "offers": len(offers)}

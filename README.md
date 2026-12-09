@@ -6,7 +6,7 @@ The [product and launch blueprint](docs/development/SaudaMart-Architecture-and-P
 
 ## Web business desk
 
-Run FastAPI on port 8100 and the Vite web app on port 5173 against the same Supabase project. Apply the numbered migrations through `20261209000300_pro_subscription_lifecycle.sql` for team, catalog, stock, and supplier research. Sign in with a confirmed account, then register a business or enter an invitation code. A staff member initially sees only branches granted by the owner. Owners and assigned catalog managers can open **Catalog drafts** for their branch and register an exact product code issued by catalog operations. Draft listings stay private. In **Branch stock**, owners and assigned stock clerks can add or deduct saleable packs. Search by product name or merchant code and open stock activity to see the last ten movements. Assigned catalog managers can see branch balances and activity.
+Run FastAPI on port 8100 and the Vite web app on port 5173 against the same Supabase project. Apply the numbered migrations through `20261209000400_supplier_search_relevance.sql` for team, catalog, stock, and supplier research. Sign in with a confirmed account, then register a business or enter an invitation code. A staff member initially sees only branches granted by the owner. Owners and assigned catalog managers can open **Catalog drafts** for their branch and register an exact product code issued by catalog operations. Draft listings stay private. In **Branch stock**, owners and assigned stock clerks can add or deduct saleable packs. Search by product name or merchant code and open stock activity to see the last ten movements. Assigned catalog managers can see branch balances and activity.
 
 In a draft, open **Bulk terms** to save carton pricing and promotions. A delivered estimate uses the branch's counted packs by default, with a manual carton count available for planning. Delivery charges and budget are entered for each estimate. Estimates do not reserve stock or place orders.
 
@@ -118,7 +118,7 @@ Use the marketplace blueprint, ERD and DFD above for the rebuild. The previous s
 
 ## Verify changes
 
-See the [marketplace test report](docs/qa/marketplace-backend-test-report.md) for test results and smoke-test instructions.
+See the [release testing report](TESTING_REPORT.md), [bugs and fixes](BUGS_AND_FIXES.md), and [marketplace test report](docs/qa/marketplace-backend-test-report.md) for results and smoke-test instructions.
 
 ```sh
 npm test
@@ -133,7 +133,7 @@ The database tests run SQL migrations against embedded PostgreSQL with a minimal
 
 ### Check real Supabase sessions
 
-With the local Supabase stack running, set `SAUDAMART_SUPABASE_URL`, `SAUDAMART_SUPABASE_PUBLISHABLE_KEY`, and `SAUDAMART_MAILPIT_URL` using `supabase status`, then run `npm run test:supabase`. The smoke test confirms signup through Mailpit and checks independent SDK sessions. Start FastAPI and use npm run test:marketplace:supabase for the full marketplace session, tenant and roles check.
+With the local Supabase stack running, set `SAUDAMART_SUPABASE_URL`, `SAUDAMART_SUPABASE_PUBLISHABLE_KEY`, and `SAUDAMART_MAILPIT_URL` using `supabase status`, then run `npm run test:supabase`. The smoke test confirms signup through Mailpit and checks independent SDK sessions. For the marketplace and supplier workflow, seed the disposable catalog as shown in [Checks](.github/workflows/check.yml), activate a Python environment with `backend/requirements.txt` installed, start FastAPI on the loopback interface, and set `SAUDAMART_MARKETPLACE_API_URL` to that local address. Run `npm run test:marketplace:supabase` from the repository root. The supplier check uses native pgvector and the real BGE model, which may download on first run. It supplies deterministic Groq transport responses and uses disposable data.
 
 ## Source layout and maintenance
 
