@@ -33,12 +33,13 @@ class RequestSecurityMiddleware:
             await self.app(scope, receive, secure_send)
             return
 
+        limit = 768 * 1024 if scope["method"] == "POST" and path.endswith("/research/sheets") else MAX_MARKETPLACE_BODY
         length = Headers(scope=scope).get("content-length")
         if length is not None:
             if not length.isascii() or not length.isdecimal() or len(length) > 20:
                 await JSONResponse({"detail": "Invalid request size."}, status_code=400)(scope, receive, secure_send)
                 return
-            if int(length) > MAX_MARKETPLACE_BODY:
+            if int(length) > limit:
                 await self.reject(scope, receive, secure_send)
                 return
 
@@ -48,7 +49,7 @@ class RequestSecurityMiddleware:
             if message["type"] == "http.disconnect":
                 return
             chunk = message.get("body", b"")
-            if len(body) + len(chunk) > MAX_MARKETPLACE_BODY:
+            if len(body) + len(chunk) > limit:
                 await self.reject(scope, receive, secure_send)
                 return
             body.extend(chunk)

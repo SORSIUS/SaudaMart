@@ -1,13 +1,16 @@
 import './business.css';
-import { useRef, useState } from 'react';
+import { lazy, Suspense, useRef, useState } from 'react';
 import { capabilities, roleName, type Business, type Capability, type MarketplaceApi, type Profile } from './api';
 import { ActionForm, field, LoadState, useResource } from './controls';
 import { BranchStockPanel } from './BranchStockPanel';
 import { CatalogPanel } from './CatalogPanel';
 import { TeamPanel, ReviewPanel } from './TeamPanel';
 
+const SupplierResearchPanel = lazy(() => import('./SupplierResearchPanel').then(module => ({ default: module.SupplierResearchPanel })));
+
 function BusinessRecord({ api, business, reload }: { api: MarketplaceApi; business: Business; reload: () => Promise<void> }) {
   const owner = business.roles.includes('owner');
+  const [researchOpen, setResearchOpen] = useState(false);
   const [stockOpen, setStockOpen] = useState(false);
   const [catalogOpen, setCatalogOpen] = useState(false);
   const [teamOpen, setTeamOpen] = useState(false);
@@ -40,6 +43,12 @@ function BusinessRecord({ api, business, reload }: { api: MarketplaceApi; busine
       <section><h3>Branch stock</h3><details onToggle={event => setStockOpen(event.currentTarget.open)}>
         <summary>View branch inventory</summary>{stockOpen && <BranchStockPanel api={api} business={business} />}
       </details></section>}
+    {(owner || business.roles.includes('purchaser') || business.roles.includes('approver')) &&
+      <section><h3>Supplier research</h3>
+        <details onToggle={event => setResearchOpen(event.currentTarget.open)}><summary>Open supplier research</summary>
+          {researchOpen && <Suspense fallback={<p role="status">Loading supplier research…</p>}><SupplierResearchPanel api={api} business={business} /></Suspense>}
+        </details>
+      </section>}
     {owner && <section><h3>Staff and invitations</h3><details open={teamOpen} onToggle={event => setTeamOpen(event.currentTarget.open)}>
       <summary>Manage team access</summary>{teamOpen && <TeamPanel api={api} business={business} />}
     </details></section>}

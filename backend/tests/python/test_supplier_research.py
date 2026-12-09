@@ -1,0 +1,124 @@
+import base64
+import io
+import json
+from uuid import uuid4
+
+import httpx
+import pytest
+from fastapi.testclient import TestClient
+from pypdf import PdfWriter
+from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
+
+from saudamart.Settings import Settings
+from saudamart.create_app import create_app
+from saudamart.research.sheets import COLUMNS, parse_sheet
+
+BUSINESS = str(uuid4())
+RUN = str(uuid4())
+PATH = f"/v1/marketplace/businesses/{BUSINESS}/research"
+HEADER = ",".join(COLUMNS)
+FIRST = "TEA100,Black tea 100 g,Supplier A,12,2880,1,0,0,20,0"
+SECOND = "TEA100,Black tea 100 g,Supplier B,10,2600,1,10,1,20,0"
+
+
+def encoded(row):
+    return base64.b64encode(f"{HEADER}\n{row}\n".encode()).decode()
+
+
+def test_parser_normalizes_paisa_and_refuses_duplicate_codes():
+    row = parse_sheet("first.csv", encoded(FIRST))[0]
+    assert (row.source, row.carton_price_minor, row.product_code) == ("Row 2", 288000, "TEA100")
+    with pytest.raises(ValueError, match="one row"):
+        parse_sheet("first.csv", encoded(FIRST + "\n" + SECOND))
+
+
+def test_text_pdf_cites_the_page():
+    writer = PdfWriter()
+    page = writer.add_blank_page(width=1800, height=300)
+    font = DictionaryObject({NameObject("/Type"): NameObject("/Font"),
+                             NameObject("/Subtype"): NameObject("/Type1"),
+                             NameObject("/BaseFont"): NameObject("/Helvetica")})
+    page[NameObject("/Resources")] = DictionaryObject({
+        NameObject("/Font"): DictionaryObject({NameObject("/F1"): font}),
+    })
+    content = DecodedStreamObject()
+    content.set_data(("BT /F1 12 Tf 30 220 Td (OFFER|" + FIRST.replace(",", "|") + ") Tj ET").encode())
+    page[NameObject("/Contents")] = writer._add_object(content)
+    output = io.BytesIO()
+    writer.write(output)
+    row = parse_sheet("supplier.pdf", base64.b64encode(output.getvalue()).decode())[0]
+    assert row.source == "Page 1"
+    assert row.carton_price_minor == 288000
+
+
+@pytest.mark.parametrize("mode", ["draft", "no_fit", "clarify"])
+def test_research_runs_real_tool_loop_against_provider_contract(monkeypatch, mode):
+    async def vector(texts, *, query=False):
+        assert texts
+        return ["[1,0]"] * len(texts)
+
+    monkeypatch.setattr("saudamart.routes.research.embed", vector)
+    monkeypatch.setattr("saudamart.research.agent.embed", vector)
+    sheets = []
+    runs = []
+    calls = []
+
+    def database(request):
+        call = request.url.path.rsplit("/", 1)[-1]
+        args = json.loads(request.content)
+        assert request.headers["authorization"] == "Bearer test-caller"
+        assert args["p_business"] == BUSINESS
+        if call.endswith("reserve"):
+            return httpx.Response(200, json=RUN)
+        if call.endswith("import"):
+            for item in args["p_offers"]:
+                sheets.append(dict(item, sheet=args["p_name"], sheet_id=str(uuid4()), revision=1))
+            return httpx.Response(200, json=sheets[-1]["sheet_id"])
+        if call.endswith("find"):
+            assert args["p_run"] == RUN
+            return httpx.Response(200, json=sheets)
+        if call.endswith("finish"):
+            runs.append({"id": args["p_run"], "status": args["p_status"], "result": args["p_result"]})
+            return httpx.Response(204)
+        if call.endswith("workspace"):
+            return httpx.Response(200, json={"drafts": runs})
+        if call.endswith("approve"):
+            runs[0]["status"] = "approved"
+            return httpx.Response(204)
+        raise AssertionError(call)
+
+    def groq(request):
+        payload = json.loads(request.content)
+        assert "Supplier A" not in request.content.decode()
+        assert "TEA100" not in request.content.decode()
+        name = payload["tools"][0]["function"]["name"]
+        calls.append(name)
+        return httpx.Response(200, json={"choices": [{"message": {"tool_calls": [
+            {"id": str(len(calls)), "type": "function", "function": {"name": name, "arguments": "{}"}}
+        ]}}]})
+
+    settings = Settings(supabase_url="https://db.example.test", supabase_key="publishable",
+                        groq_api_key="local-test", research_signing_key="test-only" * 4)
+    app = create_app(settings, transport=httpx.MockTransport(database), research_transport=httpx.MockTransport(groq))
+    headers = {"Authorization": "Bearer test-caller"}
+    with TestClient(app) as client:
+        for name, row in [("A.csv", FIRST), ("B.csv", SECOND)]:
+            assert client.post(PATH + "/sheets", json={"name": name, "payload": encoded(row)}, headers=headers).status_code == 201
+        criteria = {"query": "black tea", "requested_packs": 100, "budget_minor": 2_000_000 if mode == "no_fit" else 3_000_000}
+        if mode != "clarify":
+            criteria["product_code"] = "TEA100"
+        response = client.post(PATH + "/runs", json=criteria, headers=headers)
+        assert response.status_code == 201, response.text
+        result = response.json()["result"]
+        assert calls == result["trace"]
+        if mode == "draft":
+            assert [offer["order"]["total_minor"] for offer in result["offers"]] == [2592000, 2600000]
+            assert result["offers"][0]["sheet"] == "A.csv"
+            assert client.put(PATH + f"/runs/{RUN}/approval", headers=headers).status_code == 204
+            assert client.get(PATH, headers=headers).json()["drafts"][0]["status"] == "approved"
+        else:
+            assert not any(offer["order"] for offer in result["offers"])
+            if mode == "clarify":
+                assert result["candidates"] == [{"code": "TEA100", "product": "Black tea 100 g"}]
+        runs[0]["result"]["data"]["outcome"] = "tampered"
+        assert client.get(PATH, headers=headers).json()["drafts"] == []

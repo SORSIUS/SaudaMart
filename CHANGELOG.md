@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-09
+
+- Added a private supplier research workspace with CSV and structured text PDF indexing, local BGE embeddings, Supabase vector retrieval, and source revision tracking.
+- Added a bounded Groq agent that retrieves shop-specific evidence, checks exact product codes, compares delivered prices with the existing pricing engine, and prepares a cited draft.
+- Added human draft approval, signed draft verification, Free and time-limited Pro entitlements, monthly usage reservations, and a research activity history.
+- Added import templates, database and agent regressions, and setup instructions for provider secrets and migrations.
+
 ## 2026-12-08
 
 ### Security

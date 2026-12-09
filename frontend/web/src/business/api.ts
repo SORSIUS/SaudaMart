@@ -44,7 +44,7 @@ export class MarketplaceApi {
       const errors: Record<number, string> = {
         401: 'Your session expired. Sign in again.', 403: 'Your account does not have access to this action.',
         409: 'These details conflict with an existing record. Refresh and check them.',
-        422: 'Check the entered details and try again.', 429: 'Too many requests. Try again shortly.',
+        422: 'Check the entered details and try again.', 429: 'The service is busy or the workspace has reached its monthly allowance.',
       };
       throw new MarketplaceRequestError(response.status, errors[response.status] || 'The business service is unavailable. Try again shortly.');
     }

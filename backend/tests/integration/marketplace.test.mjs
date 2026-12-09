@@ -92,6 +92,37 @@ test('confirmed Supabase users use FastAPI with real tenant and branch authoriza
   assert.equal(savedStock.available_packs, 4);
   assert.deepEqual(savedStock.movements.map(m => m.delta_packs), [-8, 12]);
 
+  const research = path + '/research';
+  let workspace = await api('owner', 'GET', research);
+  assert.equal(workspace.plan, 'free');
+  assert.deepEqual(workspace.sheets, []);
+  await api('outsider', 'GET', research, undefined, 403);
+  async function ownerRpc(command, fields) {
+    const response = await fetch(new URL('/rest/v1/rpc/marketplace_research_' + command, supabase), {
+      method: 'POST',
+      headers: { apikey: SAUDAMART_SUPABASE_PUBLISHABLE_KEY, Authorization: 'Bearer ' + tokens.owner,
+        'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_business: first.id, ...fields }),
+    });
+    assert.ok(response.ok, command + ' RPC returned ' + response.status);
+    return response.status === 204 ? null : response.json();
+  }
+  const dense = JSON.stringify(Array.from({length:384}, (_, i) => Math.round(100000 * Math.sin(i + 1))));
+  const different = JSON.stringify(Array.from({length:384}, (_, i) => Math.round(100000 * Math.cos(i + 1))));
+  const reservation = await ownerRpc('reserve', { p_kind: 'import' });
+  const sheet = await ownerRpc('import', { p_reservation: reservation, p_name: 'Native vector smoke.csv',
+    p_offers: [{product_code:'TEA100',product:'Black tea'},{product_code:'RICE1',product:'Rice'}],
+    p_embeddings: [dense, different] });
+  const run = await ownerRpc('reserve', { p_kind: 'run' });
+  const found = await ownerRpc('find', { p_run: run, p_vector: dense, p_code: null });
+  assert.deepEqual(found.map(row => row.product_code), ['TEA100']);
+  assert.equal(found[0].sheet_id, sheet);
+  workspace = await api('owner', 'GET', research);
+  assert.equal(workspace.sheets[0].offers, 2);
+  assert.equal(workspace.runs_used, 1);
+  await api('owner', 'DELETE', research + '/sheets/' + sheet, undefined, 204);
+  assert.deepEqual((await api('owner', 'GET', research)).sheets, []);
+
   await api('owner', 'POST', path + '/verifications', { capability: 'sell' }, 201);
   assert.equal((await api('owner', 'GET', '/me')).businesses[0].capabilities.sell, 'pending');
   await api('staff', 'GET', '/review/verifications', undefined, 403);

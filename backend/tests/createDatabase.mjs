@@ -1,8 +1,9 @@
 import { PGlite } from '@electric-sql/pglite';
+import { vector } from '@electric-sql/pglite/vector';
 import { readdir, readFile } from 'node:fs/promises';
 
 export async function createDatabase() {
-  const database = new PGlite();
+  const database = new PGlite({ extensions: { vector } });
   await database.exec(`
     create role anon;
     create role authenticated;

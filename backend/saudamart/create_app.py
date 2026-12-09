@@ -1,3 +1,4 @@
+import asyncio
 from contextlib import asynccontextmanager
 
 import httpx
@@ -16,11 +17,17 @@ from .Settings import Settings
 def create_app(
     settings: Settings | None = None,
     transport: httpx.AsyncBaseTransport | None = None,
+    research_transport: httpx.AsyncBaseTransport | None = None,
 ) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI):
-        async with httpx.AsyncClient(timeout=15, transport=transport) as http:
+        async with (
+            httpx.AsyncClient(timeout=15, transport=transport) as http,
+            httpx.AsyncClient(timeout=14, transport=research_transport) as research_http,
+        ):
             app.state.marketplace_http = http
+            app.state.research_http = research_http
+            app.state.research_slots = asyncio.Semaphore(2)
             yield
 
     app = FastAPI(title="SaudaMart", lifespan=lifespan)

@@ -6,3 +6,7 @@ uvicorn==0.55.0
 
 # Signature verification for the optional Supabase Auth email hook.
 standardwebhooks==1.1.0
+
+# Supplier document parsing and local semantic embeddings.
+pypdf==6.14.2
+fastembed==0.9.1

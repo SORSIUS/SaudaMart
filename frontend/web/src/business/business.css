@@ -37,6 +37,11 @@
 .stock-movements { list-style: none; padding: 0; }
 .stock-movements time { color: var(--muted); font-size: .875rem; }
 .business-form [role=alert] { color: var(--rust); }
+.supplier-research h4 { margin-top: 1.25rem; }
+.research-offers { list-style: none; padding: 0; }
+.research-offers li { border-bottom: 1px solid var(--line); padding: .65rem 0; overflow-wrap: anywhere; }
+.research-offers p, .research-trace { color: var(--muted); }
+.research-choice { border-left: 3px solid var(--accent); background: var(--tint); padding: .65rem 1rem; }
 .review-access { margin-top: 1.2rem; }
 @media(max-width: 700px) {
   .desk-layout { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; margin-top: 1rem; }

@@ -14,6 +14,10 @@ Vite proxies `/v1/marketplace` to FastAPI locally. In production, route that pat
 
 For a production web build, set the Supabase and marketplace API origins before building so the content security policy can authorize those connections. Use a Supabase publishable key or a legacy anon key in either client. See the [security review](docs/qa/security-audit.md) for hosted HTTPS, Auth rate limits and migration checks.
 
+## Supplier research
+
+Owners can import business-private CSV price sheets or structured text PDFs. Purchasers can retrieve exact or semantic product evidence, compare delivered costs, and produce a cited draft for an owner or approver to review. Supabase pgvector and a local BGE model handle retrieval. A bounded Groq tool loop uses the existing Python pricing rules. See the [supplier research setup, source templates, and plan limits](docs/qa/supplier-research.md).
+
 ## Marketplace backend
 
 From the repository root, start a disposable local Supabase stack. The migration command also applies pending migrations to a running local stack.

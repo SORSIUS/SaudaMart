@@ -1,0 +1,2 @@
+product_code,product,supplier,packs_per_carton,carton_price_pkr,minimum_paid_cartons,buy_cartons,free_cartons,available_cartons,delivery_pkr
+TEA100,Black tea 100 g,Example Supplier B,10,2600,1,10,1,20,0
