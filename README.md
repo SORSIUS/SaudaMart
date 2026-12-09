@@ -118,7 +118,7 @@ Use the marketplace blueprint, ERD and DFD above for the rebuild. The previous s
 
 ## Verify changes
 
-See the [marketplace test report](docs/qa/marketplace-backend-test-report.md) for test results and smoke-test instructions.
+See the [release testing report](TESTING_REPORT.md), [bugs and fixes](BUGS_AND_FIXES.md), and [marketplace test report](docs/qa/marketplace-backend-test-report.md) for results and smoke-test instructions.
 
 ```sh
 npm test
@@ -133,7 +133,7 @@ The database tests run SQL migrations against embedded PostgreSQL with a minimal
 
 ### Check real Supabase sessions
 
-With the local Supabase stack running, set `SAUDAMART_SUPABASE_URL`, `SAUDAMART_SUPABASE_PUBLISHABLE_KEY`, and `SAUDAMART_MAILPIT_URL` using `supabase status`, then run `npm run test:supabase`. The smoke test confirms signup through Mailpit and checks independent SDK sessions. Start FastAPI and use npm run test:marketplace:supabase for the full marketplace session, tenant and roles check.
+With the local Supabase stack running, set `SAUDAMART_SUPABASE_URL`, `SAUDAMART_SUPABASE_PUBLISHABLE_KEY`, and `SAUDAMART_MAILPIT_URL` using `supabase status`, then run `npm run test:supabase`. The smoke test confirms signup through Mailpit and checks independent SDK sessions. For the marketplace and supplier workflow, seed the disposable catalog as shown in [Checks](.github/workflows/check.yml), activate a Python environment with `backend/requirements.txt` installed, start FastAPI on the loopback interface, and set `SAUDAMART_MARKETPLACE_API_URL` to that local address. Run `npm run test:marketplace:supabase` from the repository root. The supplier check uses native pgvector and the real BGE model, which may download on first run. It supplies deterministic Groq transport responses and uses disposable data.
 
 ## Source layout and maintenance
 

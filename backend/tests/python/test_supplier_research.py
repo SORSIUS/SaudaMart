@@ -1,3 +1,4 @@
+import asyncio
 import base64
 import io
 import json
@@ -11,7 +12,7 @@ from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
 
 from saudamart.Settings import Settings
 from saudamart.create_app import create_app
-from saudamart.research.sheets import COLUMNS, parse_sheet
+from saudamart.research.sheets import COLUMNS, MAX_FILE, parse_sheet
 
 BUSINESS = str(uuid4())
 RUN = str(uuid4())
@@ -68,7 +69,7 @@ def test_text_pdf_cites_the_page():
     assert row.carton_price_minor == 288000
 
 
-@pytest.mark.parametrize("mode", ["draft", "unit_cost", "no_fit", "clarify"])
+@pytest.mark.parametrize("mode", ["draft", "unit_cost", "no_fit", "clarify", "unexpected_tool", "busy"])
 def test_research_runs_real_tool_loop_against_provider_contract(monkeypatch, mode):
     async def vector(texts, *, query=False):
         assert texts
@@ -113,9 +114,13 @@ def test_research_runs_real_tool_loop_against_provider_contract(monkeypatch, mod
         assert "TEA100" not in request.content.decode()
         name = payload["tools"][0]["function"]["name"]
         calls.append(name)
+        if mode == "busy":
+            return httpx.Response(429, json={"internal": "provider details"})
+        if mode == "unexpected_tool":
+            name = "prepare_draft"
         return httpx.Response(200, json={"choices": [{"message": {"tool_calls": [
             {"id": str(len(calls)), "type": "function", "function": {"name": name, "arguments": "{}"}}
-        ]}}]})
+        ]}}], "usage": None if mode == "draft" else {}})
 
     settings = Settings(supabase_url="https://db.example.test", supabase_key="publishable",
                         groq_api_key="local-test", research_signing_key="test-only" * 4)
@@ -130,6 +135,12 @@ def test_research_runs_real_tool_loop_against_provider_contract(monkeypatch, mod
         if mode == "unit_cost":
             criteria["objective"] = "lowest_unit_cost"
         response = client.post(PATH + "/runs", json=criteria, headers=headers)
+        if mode in {"busy", "unexpected_tool"}:
+            assert response.status_code == (429 if mode == "busy" else 502)
+            assert "provider details" not in response.text
+            assert calls == ["retrieve_offers"]
+            assert runs == [{"id": RUN, "status": "failed", "result": None}]
+            return
         assert response.status_code == 201, response.text
         result = response.json()["result"]
         assert calls == result["trace"]
@@ -145,3 +156,51 @@ def test_research_runs_real_tool_loop_against_provider_contract(monkeypatch, mod
                 assert result["candidates"] == [{"code": "TEA100", "product": "Black tea 100 g"}]
         runs[0]["result"]["data"]["outcome"] = "tampered"
         assert client.get(PATH, headers=headers).json()["drafts"] == []
+
+
+@pytest.mark.parametrize("name,content,reserved", [
+    ("empty.csv", (HEADER + "\n").encode(), True),
+    ("corrupt.pdf", b"%PDF-1.7\n", True),
+    ("unsupported.txt", b"ordinary text", False),
+    ("oversized.csv", b"a" * (MAX_FILE + 1), True),
+])
+def test_sheet_rejections_never_embed_or_write(monkeypatch, name, content, reserved):
+    commands = []
+
+    def database(request):
+        commands.append(request.url.path.rsplit("/", 1)[-1])
+        assert commands[-1] == "marketplace_research_reserve"
+        return httpx.Response(200, json=RUN)
+
+    async def embed(_texts):
+        pytest.fail("Invalid documents must not be embedded.")
+
+    monkeypatch.setattr("saudamart.routes.research.embed", embed)
+    settings = Settings(supabase_url="https://db.example.test", supabase_key="publishable")
+    with TestClient(create_app(settings, transport=httpx.MockTransport(database))) as client:
+        response = client.post(PATH + "/sheets", headers={"Authorization": "Bearer test-caller"},
+                               json={"name": name, "payload": base64.b64encode(content).decode()})
+    assert response.status_code == 422
+    assert commands == (["marketplace_research_reserve"] if reserved else [])
+
+
+def test_sheet_parsing_shares_the_research_concurrency_limit(monkeypatch):
+    settings = Settings(supabase_url="https://db.example.test", supabase_key="publishable")
+    app = create_app(settings, transport=httpx.MockTransport(lambda _: httpx.Response(200, json=RUN)))
+
+    def parse(name, payload):
+        assert app.state.research_slots.locked(), "Parsing must hold a research semaphore slot."
+        return parse_sheet(name, payload)
+
+    async def embed(texts):
+        assert app.state.research_slots.locked()
+        return ["[1,0]"] * len(texts)
+
+    monkeypatch.setattr("saudamart.routes.research.parse_sheet", parse)
+    monkeypatch.setattr("saudamart.routes.research.embed", embed)
+    with TestClient(app) as client:
+        app.state.research_slots = asyncio.Semaphore(1)
+        response = client.post(PATH + "/sheets", headers={"Authorization": "Bearer test-caller"},
+                               json={"name": "offers.csv", "payload": encoded(FIRST)})
+        assert response.status_code == 201
+        assert not app.state.research_slots.locked()

@@ -27,11 +27,14 @@ test('supplier evidence, quotas and reviews remain tenant scoped', async t => {
   const tea = {product_code: 'TEA100', product: 'Black tea'};
   const rice = {product_code: 'RICE1', product: 'Rice'};
   const reserved = await rpc('research_reserve', business, 'import');
-  const id = await rpc('research_import', business, reserved, 'supply.csv', JSON.stringify([rice, tea]), [vector(1), vector(0)]);
+  // This unrelated product has 0.60 cosine similarity to the tea query.
+  const looseMatch = JSON.stringify([3, 4, ...Array(382).fill(0)]);
+  const id = await rpc('research_import', business, reserved, 'supply.csv', JSON.stringify([rice, tea]), [looseMatch, vector(0)]);
   await assert.rejects(rpc('research_import', business, reserved, 'other.csv', JSON.stringify([tea]), [vector(0)]), { code: 'PT409' });
   const run = await rpc('research_reserve', business, 'run');
   const matches = await rpc('research_find', business, run, vector(0), null);
   assert.deepEqual(matches.map(row => row.product_code), ['TEA100']);
+  assert.equal((await rpc('research_find', business, run, vector(0), 'RICE1'))[0].sheet_id, id);
   assert.equal((await rpc('research_find', business, run, vector(1), 'TEA100'))[0].sheet_id, id);
   await as(outsider);
   await assert.rejects(rpc('research_workspace', business), { code: '42501' });
