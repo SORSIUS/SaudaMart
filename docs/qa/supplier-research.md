@@ -30,6 +30,21 @@ flowchart LR
 - Plans default to Free with 20 research runs, 12 import attempts per month, and five active sheets. Pro allows 200 runs, 80 imports and 20 active sheets. Quotas use UTC calendar months, and reservations count attempts, including provider failures. Recent runs record tool actions, provider token counts, and duration.
 - A database operator grants the platform `ops` role to a named staff account after it has signed in. In the Business desk, that account can open **Research plan administration**, look up a business by name or ID, and grant time-limited Pro access or switch it back to Free. The admin response includes plan and usage totals without supplier records. Expiry returns the workspace to Free. Existing indexed sheets stay readable. Payment collection and self-service subscriptions require a billing provider and are pending.
 
+## Hosted setup
+
+Run Supabase CLI from the repository root. Review the migration preview before applying it to the intended project.
+
+```sh
+supabase login
+supabase link --project-ref YOUR_PROJECT_REF
+supabase db push --dry-run
+supabase db push
+```
+
+On the backend host, install `backend/requirements.txt`, set the working directory to `backend`, and launch `python -m uvicorn saudamart.main:app --host 0.0.0.0 --port PORT` with the port assigned by the host. Provide `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `WEB_ORIGINS`, `GROQ_API_KEY`, and `RESEARCH_SIGNING_KEY` through its environment. Use the exact HTTPS web origin in `WEB_ORIGINS`.
+
+On the web host, build the monorepo with `npm ci` and `npm run build`, then publish `frontend/web/dist`. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` to the same project and `VITE_MARKETPLACE_API_URL` to the HTTPS FastAPI origin, or proxy marketplace routes on the same origin. Configure the web URL in Supabase Auth so confirmation emails return to the deployed app. Run the tea scenario with a test workspace before sharing the link.
+
 ## Checks
 
 Run `npm test`, `npm run test:db`, `npm run typecheck`, and `npm run build`. Run `python -m pytest -q tests/python` from `backend` in the project environment. CI runs the usual Supabase and Chromium checks, including dense-vector retrieval against disposable Supabase. Run the tea scenario after applying migrations to any hosted environment and before publishing a live link.
