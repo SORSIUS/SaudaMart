@@ -4,7 +4,7 @@
 
 - Added owner redemption of the configurable `Suleiman` promotion for 30 days of workspace Pro, with server-side validation, one redemption per owner and workspace, and attempt limits.
 - Added subscription start and expiry dates, remaining days, activation source, history, and cancellation that preserves active Pro until expiry.
-- Added Pro-only cost-per-pack ranking with database-backed entitlement checks. Free quotas resume automatically after expiry without resetting usage.
+- Added Pro-only cost-per-pack ranking with database-backed entitlement checks. Free quotas resume automatically after expiry without resetting usage. Supplier search uses the active plan's sheet allowance and retains excess sheets.
 - Added subscription migration, API and browser coverage for invalid, concurrent, repeated and unauthorized redemption, expiry, and cancellation.
 
 - Added a private supplier research workspace with CSV and structured text PDF indexing, local BGE embeddings, Supabase vector retrieval, and source revision tracking.

@@ -51,6 +51,17 @@ test('promotional Pro activation, expiry, authorization, quotas, and cancellatio
   assert.equal((await rpc('research_workspace', second)).plan, 'free');
   const pro = await rpc('research_workspace', workspace);
   assert.deepEqual([pro.run_limit, pro.import_limit, pro.sheet_limit, pro.runs_used], [200, 80, 20, 1]);
+  const embedding = JSON.stringify(Array.from({ length: 384 }, (_, index) => index === 0 ? 1 : 0));
+  await db.exec('reset role');
+  await db.query(`
+    with sheets as (
+      insert into marketplace.supplier_sheets (business_id, name, indexed_at)
+      select $1, 'Supplier ' || series || '.csv', now() + make_interval(secs => series)
+      from generate_series(1, 6) series returning id
+    )
+    insert into marketplace.supplier_offers (sheet_id, product_code, facts, embedding)
+    select id, 'TEA100', '{"product_code":"TEA100","product":"Black tea"}', $2::extensions.vector(384) from sheets
+  `, [workspace, embedding]);
   await as(purchaser);
   await rpc('research_reserve_for_goal', workspace, 'lowest_unit_cost');
 
@@ -61,7 +72,10 @@ test('promotional Pro activation, expiry, authorization, quotas, and cancellatio
   assert.equal(cancelled.ends_at, info.ends_at);
   assert.equal(cancelled.history.length, 2);
   assert.equal((await rpc('research_cancel_renewal', workspace)).history.length, 2);
-  await rpc('research_reserve_for_goal', workspace, 'lowest_unit_cost');
+  const run = await rpc('research_reserve_for_goal', workspace, 'lowest_unit_cost');
+  const search = () => rpc('research_find', workspace, run,
+    embedding, 'TEA100');
+  assert.equal((await search()).length, 6);
 
   await db.exec('reset role');
   await db.query("update marketplace.research_subscriptions set starts_at = now()-interval '31 days', pro_until = now()-interval '1 day' where business_id=$1", [workspace]);
@@ -69,9 +83,16 @@ test('promotional Pro activation, expiry, authorization, quotas, and cancellatio
   const expired = await rpc('research_workspace', workspace);
   assert.deepEqual([expired.plan, expired.subscription.status, expired.subscription.remaining_days, expired.runs_used],
     ['free','expired',0,3]);
+  assert.equal(expired.sheets.length, 6);
+  assert.deepEqual(expired.sheets.filter(sheet => !sheet.searchable).map(sheet => sheet.name), ['Supplier 1.csv']);
+  assert.equal((await search()).length, 5);
   await assert.rejects(rpc('research_reserve_for_goal', workspace, 'lowest_unit_cost'), { code: 'PT403' });
   await rpc('research_reserve_for_goal', workspace, 'lowest_total');
   assert.equal((await rpc('research_redeem', workspace, 'Suleiman')).outcome, 'already_redeemed');
+  await db.exec('reset role');
+  await db.query('update marketplace.research_usage set runs = 25 where business_id=$1', [workspace]);
+  await as(owner);
+  await assert.rejects(rpc('research_reserve_for_goal', workspace, 'lowest_total'), { code: 'PT429' });
 
   await as(otherOwner);
   const other = await rpc('create_business', randomUUID(), 'Other Legal', 'Other Shop');

@@ -72,15 +72,30 @@ returns jsonb language sql stable security definer set search_path = '' as $$
   ) from (select 1) current_plan left join marketplace.research_subscriptions s on s.business_id = p_business
 $$;
 
+create function marketplace.research_active_sheets(p_business uuid)
+returns table (id uuid) language sql stable security definer set search_path = '' as $$
+  select sheet.id from marketplace.supplier_sheets sheet where sheet.business_id = p_business
+  order by sheet.indexed_at desc, sheet.id desc
+  limit (marketplace.research_plan(p_business)->>'sheet_limit')::integer
+$$;
+
 -- Keep the established workspace response and its authorization checks intact.
 alter function public.marketplace_research_workspace(uuid) set schema marketplace;
 revoke all on function marketplace.marketplace_research_workspace(uuid) from public, anon, authenticated;
 
 create function public.marketplace_research_workspace(p_business uuid)
 returns jsonb language plpgsql stable security definer set search_path = '' as $$
-declare workspace jsonb := marketplace.marketplace_research_workspace(p_business);
+declare
+  workspace jsonb := marketplace.marketplace_research_workspace(p_business);
+  searchable_ids uuid[];
+  sheets jsonb;
 begin
-  return workspace || jsonb_build_object('subscription', marketplace.research_subscription_snapshot(p_business));
+  select array_agg(id) into searchable_ids from marketplace.research_active_sheets(p_business);
+  select coalesce(jsonb_agg(item || jsonb_build_object('searchable',
+    coalesce((item->>'id')::uuid = any(searchable_ids), false)) order by position), '[]'::jsonb)
+  into sheets from jsonb_array_elements(workspace->'sheets') with ordinality as entries(item, position);
+  return workspace || jsonb_build_object('subscription', marketplace.research_subscription_snapshot(p_business),
+    'sheets', sheets);
 end;
 $$;
 
@@ -208,7 +223,29 @@ begin
 end;
 $$;
 
-revoke all on function marketplace.research_subscription_snapshot(uuid), marketplace.cancel_research_renewal(uuid),
+create or replace function public.marketplace_research_find(p_business uuid, p_run uuid, p_vector text, p_code text default null)
+returns jsonb language plpgsql stable security definer set search_path = '' as $$
+declare
+  actor_id uuid := marketplace.require_research(p_business, array['owner','purchaser']::marketplace.staff_role[]);
+  query_vector extensions.vector(384) := p_vector::extensions.vector(384);
+begin
+  if not exists (select 1 from marketplace.research_runs where id = p_run and business_id = p_business
+    and actor = actor_id and status = 'running' and created_at > now() - interval '10 minutes') then
+    raise exception 'Research run is unavailable' using errcode = '42501';
+  end if;
+  return coalesce((select jsonb_agg(result order by distance, sheet_id, code) from (
+    select o.facts || jsonb_build_object('sheet',s.name,'sheet_id',s.id,'revision',s.revision) as result,
+      o.embedding operator(extensions.<=>) query_vector as distance, s.id as sheet_id, o.product_code as code
+    from marketplace.research_active_sheets(p_business) active
+    join marketplace.supplier_sheets s on s.id = active.id
+    join marketplace.supplier_offers o on o.sheet_id = s.id
+    where p_code is null or o.product_code = p_code
+    order by distance, s.id, o.product_code limit case when p_code is null then 6 else 20 end
+  ) results where p_code is not null or distance <= 0.45), '[]'::jsonb);
+end;
+$$;
+
+revoke all on function marketplace.research_active_sheets(uuid), marketplace.research_subscription_snapshot(uuid), marketplace.cancel_research_renewal(uuid),
   public.marketplace_research_workspace(uuid), public.marketplace_research_redeem(uuid,text),
   public.marketplace_research_cancel_renewal(uuid), public.marketplace_research_reserve_for_goal(uuid,text)
   from public, anon, authenticated;

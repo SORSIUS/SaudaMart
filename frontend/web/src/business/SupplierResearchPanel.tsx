@@ -17,7 +17,7 @@ type Draft = {
 type Workspace = {
   configured: boolean; plan: 'free' | 'pro'; subscription: ResearchSubscription; runs_used: number; run_limit: number;
   imports_used: number; import_limit: number; sheet_limit: number;
-  sheets: { id: string; name: string; revision: number; offers: number }[];
+  sheets: { id: string; name: string; revision: number; offers: number; searchable: boolean }[];
   drafts: Draft[];
 };
 
@@ -87,7 +87,8 @@ export function SupplierResearchPanel({ api, business }: { api: MarketplaceApi; 
     <SubscriptionPanel api={api} path={path} value={value.subscription} owner={owner} refresh={refresh} />
     <h4>Supplier sheets ({value.sheets.length}/{value.sheet_limit})</h4>
     {value.sheets.length ? <ul className="research-offers">{value.sheets.map(sheet => <li key={sheet.id}>
-      <strong>{sheet.name}</strong> · {sheet.offers} offers · Revision {sheet.revision}
+      <strong>{sheet.name}</strong> · {sheet.offers} {sheet.offers === 1 ? 'offer' : 'offers'} · Revision {sheet.revision}
+      {!sheet.searchable && <p>Stored. Excluded from search by the current plan limit.</p>}
       {owner && (remove === sheet.id ? <div className="button-row">
         <ActionForm secondary label="Confirm removal" submit={async () => {
           await api.request(path + '/sheets/' + sheet.id, 'DELETE');
