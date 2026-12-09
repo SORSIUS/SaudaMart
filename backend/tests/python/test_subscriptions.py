@@ -11,12 +11,16 @@ from saudamart.create_app import create_app
 BUSINESS = str(uuid4())
 PATH = f"/v1/marketplace/businesses/{BUSINESS}/research"
 HEADERS = {"Authorization": "Bearer workspace-owner"}
-SUBSCRIPTION = {"status": "active", "source": "promotion", "remaining_days": 30, "renewal": "none"}
+SUBSCRIPTION = {
+    "status": "active", "source": "promotion", "remaining_days": 30, "renewal": "none",
+    "starts_at": "2026-12-09T00:00:00Z", "as_of": "2026-12-09T00:00:00Z",
+    "ends_at": "2027-01-08T00:00:00Z", "history": [],
+}
 
 
 @pytest.mark.parametrize(("outcome", "status"), [
     ("activated", 200), ("invalid", 422), ("already_redeemed", 409),
-    ("already_pro", 409), ("rate_limited", 429),
+    ("already_pro", 409), ("rate_limited", 429), ("unrecognized", 502),
 ])
 def test_promotion_outcomes(outcome, status):
     def rpc(request):
@@ -31,6 +35,17 @@ def test_promotion_outcomes(outcome, status):
         assert result.status_code == status
         if status == 200:
             assert result.json() == SUBSCRIPTION
+
+
+def test_promotion_rejects_incomplete_subscription_response():
+    def rpc(_request):
+        return httpx.Response(200, json={"outcome": "activated", "subscription": {"status": "active"}})
+
+    settings = Settings(supabase_url="http://localhost:54321", supabase_key="test-public")
+    with TestClient(create_app(settings, transport=httpx.MockTransport(rpc))) as client:
+        result = client.post(PATH + "/subscription/redeem", json={"code": "Suleiman"}, headers=HEADERS)
+    assert result.status_code == 502
+    assert result.json() == {"detail": "Marketplace data is temporarily unavailable."}
 
 
 def test_cancel_and_pro_gate_use_authenticated_rpcs():

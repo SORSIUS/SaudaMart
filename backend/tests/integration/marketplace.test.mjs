@@ -135,11 +135,12 @@ test('confirmed Supabase users use FastAPI with real tenant and branch authoriza
   workspace = await api('owner', 'GET', research);
   assert.deepEqual([workspace.plan, workspace.runs_used, workspace.run_limit], ['pro', 1, 200]);
   assert.equal(workspace.subscription.remaining_days, 30);
+  assert.ok(Number.isFinite(Date.parse(workspace.subscription.as_of)));
   await api('staff', 'PUT', research + '/subscription/cancel-renewal', undefined, 403);
   const cancelled = await api('owner', 'PUT', research + '/subscription/cancel-renewal');
   assert.equal(cancelled.status, 'active');
   assert.equal(cancelled.renewal, 'cancelled');
-  assert.equal(cancelled.ends_at, workspace.subscription.ends_at);
+  assert.equal(Date.parse(cancelled.ends_at), Date.parse(workspace.subscription.ends_at));
   assert.equal((await api('owner', 'GET', research)).plan, 'pro');
 
   await api('owner', 'POST', path + '/verifications', { capability: 'sell' }, 201);

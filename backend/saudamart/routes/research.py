@@ -5,11 +5,12 @@ import hmac
 import json
 import logging
 from time import monotonic
+from typing import Literal
 from uuid import UUID
 
 import httpx
 from fastapi import APIRouter, HTTPException, Query, Request
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 from pypdf.errors import PyPdfError
 from starlette.concurrency import run_in_threadpool
 
@@ -45,19 +46,45 @@ class PromoRedemption(BaseModel):
     code: str = Field(min_length=1, max_length=64)
 
 
-@router.post("/subscription/redeem")
+SubscriptionSource = Literal["operator", "promotion"]
+
+
+class SubscriptionEvent(BaseModel):
+    id: int
+    kind: Literal["existing_grant", "activated", "extended", "cancellation_requested"]
+    source: SubscriptionSource
+    recorded_at: AwareDatetime
+    starts_at: AwareDatetime | None
+    ends_at: AwareDatetime
+
+
+class SubscriptionSnapshot(BaseModel):
+    status: Literal["active", "expired", "free"]
+    source: SubscriptionSource | None
+    starts_at: AwareDatetime | None
+    ends_at: AwareDatetime | None
+    as_of: AwareDatetime
+    remaining_days: int = Field(ge=0)
+    renewal: Literal["none", "cancelled"]
+    history: list[SubscriptionEvent]
+
+
+@router.post("/subscription/redeem", response_model=SubscriptionSnapshot)
 async def redeem_subscription(business_id: UUID, body: PromoRedemption, session: Session):
     result = await session.call("research_redeem", p_business=str(business_id), p_code=body.code)
-    if result["outcome"] == "activated":
-        return result["subscription"]
-    if result["outcome"] == "rate_limited":
+    outcome = result.get("outcome") if isinstance(result, dict) else None
+    if outcome == "activated":
+        return result.get("subscription")
+    if outcome == "rate_limited":
         raise HTTPException(429, "Too many redemption attempts. Try again in 15 minutes.")
-    if result["outcome"] in {"already_redeemed", "already_pro"}:
+    if outcome in ("already_redeemed", "already_pro"):
         raise HTTPException(409, "This promotion cannot be applied to the workspace.")
-    raise HTTPException(422, "The promotional code is unavailable.")
+    if outcome == "invalid":
+        raise HTTPException(422, "The promotional code is unavailable.")
+    raise HTTPException(502, "Subscription data is temporarily unavailable.")
 
 
-@router.put("/subscription/cancel-renewal")
+@router.put("/subscription/cancel-renewal", response_model=SubscriptionSnapshot)
 async def cancel_subscription_renewal(business_id: UUID, session: Session):
     return await session.call("research_cancel_renewal", p_business=str(business_id))
 
