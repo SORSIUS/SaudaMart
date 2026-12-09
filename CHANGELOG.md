@@ -2,6 +2,12 @@
 
 ## 2026-12-09
 
+- Added a release compliance matrix and direct two-account checks for profiles, stock, RAG evidence, citations and concurrent sheet quota enforcement.
+- Serialized supplier sheet mutations with workspace approvals and plan changes. Return a scoped 404 for an unavailable sheet ID. Added browser coverage for account switching after sign-out.
+- Reverified Windows setup with Python 3.12 and disposable Supabase, including live Groq and production container checks. Updated the browser test to select the stock movement control by its accessible role.
+- Added 13 guides covering Windows setup, application startup, manual testing, AWS/Vercel/Netlify/OCI hosting, Docker, Android and iOS releases, production security, CI/CD and troubleshooting.
+- Updated the README with a full-stack quick start, documentation links and the native app scope. Container, deployment workflow and EAS configuration examples are documented as optional additions.
+
 - Added server-timed refresh for the Pro countdown and expiry in an open supplier workspace. Show scheduled cancellation in plan administration and validate subscription mutation responses at the API boundary.
 - Tightened supplier semantic relevance after a real BGE tea query returned unrelated rice. The new migration preserves confirmed product-code lookup and tenant and plan restrictions.
 - Bounded supplier document parsing with the existing research concurrency limit. Completed valid agent runs when model replies omit token totals or return null usage metadata.

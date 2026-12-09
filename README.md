@@ -72,7 +72,6 @@ flowchart LR
     Mobile["Expo mobile client"] --> Supabase
     Supabase --> Postgres["PostgreSQL with RLS"]
     Web --> API["Marketplace FastAPI"]
-    Mobile --> API
     API -->|"Caller session"| Supabase
     Supabase -.->|"Signed Send Email Hook"| Mailer["FastAPI SMTP sender"]
     Mailer -.-> SMTP["SMTP provider"]
@@ -82,28 +81,44 @@ See the [foundation architecture and ERD PDF](docs/architecture/SaudaMart-Founda
 
 For the marketplace rebuild, review the [ERD reference](docs/architecture/SaudaMart-ERD.pdf), [wired ERD](docs/architecture/SaudaMart-Wired-ERD.pdf), and [DFD and RDBMS diagrams](docs/architecture/SaudaMart-DFD-and-RDBMS.pdf). Edit the [wired ERD source](docs/architecture/SaudaMart-Wired-ERD.drawio) and [DFD and RDBMS source](docs/architecture/SaudaMart-DFD-and-RDBMS.drawio) in Draw.io.
 
-## Run locally
+## Quick start on Windows
 
-Use Node.js 24, Python 3.12, Docker and the [Supabase CLI](https://supabase.com/docs/guides/local-development/cli/getting-started).
+1. Install **Git, Node.js 24, Python 3.12 and Docker Desktop**. Clone SaudaMart and switch to the release branch containing the supplier and Pro migrations. Run commands from the repository root unless specified.
 
-```sh
-npm ci
-supabase start
-supabase status
-```
+   ```powershell
+   git clone https://github.com/SORSIUS/SaudaMart.git
+   Set-Location SaudaMart
+   git switch feature/pro-subscriptions
+   npm.cmd ci
+   py -3.12 -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install -r backend/requirements-dev.txt
+   npx.cmd --yes supabase@2.122.1 start
+   npx.cmd --yes supabase@2.122.1 status
+   ```
 
-Copy `frontend/web/.env.example` and `frontend/mobile/.env.example` to `.env` in their respective folders. Set each app's Supabase URL and publishable key using the local CLI output. Both apps must point to the same project. On a physical phone, replace localhost with the development computer's LAN address and use the same reachable network. Android Emulator usually reaches its host through `10.0.2.2`.
+   Use the actual release branch once merged. The CLI starts Auth, PostgreSQL, pgvector and Mailpit and prints the local endpoints. Keep the status output private.
 
-```sh
-npm run dev -w @saudamart/web
-npm run start -w @saudamart/mobile
-```
+2. Copy the web and backend `.env.example` files to `.env` in their respective directories. Use the Supabase Project API URL and publishable or anon key in both. Set `GROQ_API_KEY` and a private `RESEARCH_SIGNING_KEY` in the backend for supplier research. Follow [local setup](docs/LOCAL_SETUP.md) for exact settings and key generation.
+3. In separate terminals, start FastAPI from `backend` on port 8100 after loading its environment and run `npm.cmd run dev -w @saudamart/web -- --strictPort` from the repository root. Use the [startup commands](docs/RUNNING_THE_PROJECT.md#1-start-services-in-order-windows-powershell). Open `http://localhost:5173` and confirm registration in Mailpit. The API's health check and Swagger run at `http://127.0.0.1:8100/health` and `http://127.0.0.1:8100/docs`.
+4. Optional mobile preview. Configure `frontend/mobile/.env` and run `npm.cmd run start -w @saudamart/mobile` from the root. The existing Expo app covers accounts, schemes, ledger and personal inventory. Use the web app for Business desk, supplier research and Pro.
 
-To preview the React Native ledger while the services are unavailable, start Expo with the mobile Supabase values unset. The development app shows sample dues, round progress, and a paid-round filter. The preview is read-only and uses local sample data. Production builds require configuration to show a ledger.
+## Setup, release and operations guides
 
-Open **Inventory** after signing in to manage your own stock. Add a product with a unit, opening stock, low-stock threshold, PKR unit price, and optional product code. Use **Adjust stock** to record quantities in or out and **Edit product** to update the price, code, or product details. Inventory is private to each account and uses the numbered Supabase migrations.
-
-Verify development emails in the Mailpit inbox listed by `supabase status`. The local [Reset Password template](supabase/templates/recovery.html) sends the code both apps accept. For hosted account emails through FastAPI, follow the setup below.
+| Task | Guide |
+| --- | --- |
+| Install tools, configure services and migrate SQL | [Local setup](docs/LOCAL_SETUP.md) |
+| Start, stop, build and check the app | [Running the project](docs/RUNNING_THE_PROJECT.md) |
+| Test accounts, marketplace, supplier research and Pro | [Manual testing guide](docs/MANUAL_TESTING_GUIDE.md) |
+| Deploy to AWS | [AWS deployment](docs/AWS_DEPLOYMENT.md) |
+| Host the frontend on Vercel | [Vercel deployment](docs/VERCEL_DEPLOYMENT.md) |
+| Host the frontend on Netlify | [Netlify deployment](docs/NETLIFY_DEPLOYMENT.md) |
+| Deploy on OCI and compare hosting platforms | [Oracle Cloud deployment](docs/ORACLE_DEPLOYMENT.md) |
+| Containerize and build | [Docker guide](docs/DOCKER_GUIDE.md) |
+| Build, sign and test Android | [Android build guide](docs/ANDROID_BUILD_GUIDE.md) |
+| Build, sign and test iOS | [iOS build guide](docs/IOS_BUILD_GUIDE.md) |
+| Configure production Auth, secrets, backups and monitoring | [Production security](docs/PRODUCTION_SECURITY.md) |
+| Automate checks, deployment and rollback | [CI/CD guide](docs/CICD_GUIDE.md) |
+| Diagnose common failures | [Troubleshooting](docs/TROUBLESHOOTING.md) |
 
 ### Send signup and recovery emails in production
 
@@ -115,6 +130,10 @@ Verify development emails in the Mailpit inbox listed by `supabase status`. The 
 ## Project guide
 
 Use the marketplace blueprint, ERD and DFD above for the rebuild. The previous savings-project guides and test reports describe the historical foundation build through [commit d07f75c](https://github.com/SORSIUS/SaudaMart/tree/d07f75c4e15b64d86b3d3447812c69f5384afcd8).
+
+## Pre-deployment status
+
+Local core verification passed for the supplier workflow, tenant isolation and promotional Pro. Hosted acceptance, database-side draft provenance, Android store signing and iOS device verification remain release gates. See the [requirements and isolation audit](docs/qa/pre-deployment-audit.md).
 
 ## Verify changes
 
@@ -150,4 +169,4 @@ With the local Supabase stack running, set `SAUDAMART_SUPABASE_URL`, `SAUDAMART_
 
 Keep frontend features in their own folders. Put each reusable function, hook, component and service class in a dedicated file. Keep class methods with the class that owns them. Add database changes in a new dated migration. Validate each feature locally and commit it with its tests before starting another.
 
-For hosted Supabase, link the intended project and apply migrations with `supabase db push`. Use the same hosted project configuration for the web build, mobile build and FastAPI service.
+See [production migrations](docs/PRODUCTION_SECURITY.md#1-set-up-persistent-services-and-environments) for the hosted Supabase release sequence. Use the same hosted project configuration for the web build, mobile build and FastAPI service.

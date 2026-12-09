@@ -40,6 +40,8 @@ class MarketplaceSession:
         if response.is_success:
             return data
         code = data.get("code") if isinstance(data, dict) else None
+        if response.status_code == 404 and code == "PT404":
+            raise HTTPException(404, "The requested resource is unavailable.")
         if code == "22023":
             raise HTTPException(422, "Marketplace input is invalid.")
         if code == "PGRST202":

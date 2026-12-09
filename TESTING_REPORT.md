@@ -37,3 +37,33 @@
 ## Deployment gates
 
 The verified candidate is ready for staging. Production sign-off requires applying the migration, checking HTTPS/CORS, verifying hosted signup and recovery delivery, and running a synthetic procurement request through the deployed web app with live Groq. Mobile release sign-off also needs physical devices and dependency remediation. The application currently prepares approved procurement drafts and provides promotional access. Payment transactions, checkout and OCR are outside the implemented scope.
+
+## Windows installation and verification follow-up
+
+9 December 2026. Installed Python 3.12.16 and the pinned dependencies in the project virtual environment after preserving the old environment. Installed Docker Desktop per user, Supabase CLI 2.122.1, Android SDK 36 and Eclipse Temurin JDK 17. Used an isolated Supabase stack with fresh migrations and disposable test accounts. The live Groq request used sample supplier sheets.
+
+| Check | Result |
+| --- | --- |
+| FastAPI regression and HTTP smoke | 70 tests passed. Uvicorn served health, OpenAPI and Swagger and accepted the configured browser CORS preflight. |
+| Native Supabase and Chromium | Auth session, marketplace tenant and branch permissions, Pro, native pgvector retrieval and Chromium smoke passed. The Windows retry kept API connections alive during the synchronous BGE subprocess. The browser test now selects Movement by its accessible combobox role. |
+| Live model and persistence | FastAPI indexed the two sample CSVs with BGE and pgvector. Groq orchestrated the cited comparison. Sample totals were Rs 25,920 and Rs 26,000. Human approval persisted in the local workspace. |
+| Deployment build rehearsal | Built both documented Docker images from a clean source snapshot. The API returned healthy JSON and Nginx returned HTTP 200 for the web build. Validated the pinned Supabase flags and parsed the Bash snippets. |
+| Android emulator smoke | Booted an API 36 virtual device on Windows WHPX. Verified SaudaMart sign-in and private inventory navigation through Expo Go for SDK 55 against disposable Supabase. An isolated ADB server and a fresh boot recovered the first emulator transport stall. |
+| Android native packages | A clean short-path checkout built a test-signed APK and AAB targeting Android API 36. APK verification passed with apksigner. Jarsigner verified the AAB and reported a self-signed certificate and streaming manifest warnings. The standalone APK install check was interrupted by a recurring ADB timeout. Production signing and Play Console validation require release credentials. |
+
+## Final pre-deployment audit
+
+| Status | Check | Result |
+| --- | --- | --- |
+| PASSED | Reused baseline evidence | Reused eight shared unit tests, TypeScript checking, both Expo JS exports, local Docker image checks, live Groq approval flow, Android artifacts and Expo Go sign-in. Client dependency inputs were unchanged. |
+| FAILED | Initial two-account run | A foreign sheet ID under the caller's workspace returned 204 while leaving the sheet intact. |
+| FIXED AND VERIFIED | Sheet authorization and transaction boundaries | The database now reports a scoped 404. PostgreSQL serializes same-workspace sheet mutations. Two simultaneous imports into one remaining slot produced one success and one conflict. |
+| FAILED | First migration draft under PGlite | Replacing the import body in place triggered a WebAssembly runtime error during the stale-approval test. The baseline passed. |
+| FIXED AND VERIFIED | Final migration and regressions | Kept the existing import in a private function and added an authorized locking wrapper. Eight embedded database tests and 70 Python tests passed. A fresh native Supabase stack applied every migration. |
+| PASSED | Two independent users | Separate Auth display names and inventory, concurrent ingestion with the same filename, exact and semantic queries for foreign evidence, distinct draft identifiers, citations and no-store responses. After one owner deleted their sheet, the other had five owned 384-dimensional offers. Operator inspection showed zero orphan offers and no authenticated access to the internal import function. |
+| PASSED | Native RAG and SaaS | Auth, marketplace/RAG and browser were rerun after the changes to the shared authorization and test paths. The native fixture recorded a 1.65 s first import and 0.06 s warm semantic run, and the marketplace integration completed in 8.15 s. These are local fixture observations. |
+| PASSED | Dependency scan completed | npm reported 3 high and 16 moderate entries, with zero critical. The existing Expo/CLI dependency chain is still open. |
+| BLOCKED | Hosted, iOS and device sign-off | No authorized staging deployment, production Android signing credentials, physical devices or macOS/Xcode builder were available. Standalone APK install remained unverified after ADB stopped responding. |
+| NOT TESTED | Operational limits | Sustained load and memory, large vector corpus, hosted throttling, callback and email delivery, and a backup restore. Conversation history and persistent agent memory are absent. |
+
+See the [requirements matrix and isolation design](docs/qa/pre-deployment-audit.md) for go/no-go criteria. The previous test-signed Android artifacts remain in the sibling `tmp/saudamart-verification/artifacts` directory. The backend migration does not change the native app.

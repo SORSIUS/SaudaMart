@@ -12,7 +12,7 @@ Reviewed December 8, 2026. The review covered web and mobile authentication, mar
 | Medium | Default validation responses returned submitted values, and cache headers covered only some private responses. | Validation returns a generic message. Private API responses carry no-store, no-referrer, frame denial and MIME-sniffing protection. |
 | Defense in depth | The built web page lacked a resource policy. | Production HTML limits scripts and styles to its origin, blocks object embedding, and permits API connections only to its own origin and configured service origins. The app still uses its standard Supabase browser session. |
 
-The API accepts bearer credentials and forwards them to the configured Supabase project. PostgreSQL remains the authorization boundary for tenant and branch access. The signed account email hook verifies signatures before delivery, has timestamp coverage, and uses SMTP with certificate verification. Current application routes have no customer file-upload or private download feature.
+The API accepts bearer credentials and forwards them to the configured Supabase project. PostgreSQL remains the authorization boundary for tenant and branch access. The signed account email hook verifies signatures before delivery, has timestamp coverage, and uses SMTP with certificate verification. Supplier research now accepts bounded CSV and structured text PDF inputs for owners. Raw bytes are discarded after parsing. See the [current release audit](pre-deployment-audit.md) for research controls and gates.
 
 ## Dependencies and history
 

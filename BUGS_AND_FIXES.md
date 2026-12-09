@@ -1,5 +1,14 @@
 # SaudaMart bugs and fixes
 
+## Pre-deployment follow-up
+
+| Severity | Finding and root cause | Fix and verification |
+| --- | --- | --- |
+| Medium | Deleting an unavailable sheet ID using a valid workspace returned success despite matching no row. | The SQL operation now reports a scoped 404. Both directions in the independent-account test reject the request and retain the other tenant’s evidence. |
+| Medium | Concurrent imports could check sheet capacity before either write committed. Source changes also did not share the approval lock. | Serialize import and delete writes on the workspace row. The regression launches two concurrent imports into one remaining slot and checks one success, one conflict, and five sheets. |
+| Low | The browser stock test used an exact label selector that included nested option text in the local Playwright version. | Use the accessible combobox role and name. The complete Chromium flow passed. |
+| High, open | The authenticated research write RPCs do not independently verify server provenance. The FastAPI path verifies draft signatures. | Keep trusted downstream use gated pending server-only write authorization or database-side verification. |
+
 ## Release verification, 9 December 2026
 
 | Severity | Finding and root cause | Fix and verification |

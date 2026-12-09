@@ -88,7 +88,7 @@ def business_journey(owner, staff, staff_email):
     expect(staff.get_by_text("Market Road", exact=True)).to_be_visible()
     staff.get_by_text("View branch inventory", exact=True).click()
     staff.get_by_text("ANWAR-TEA stock activity", exact=True).click()
-    staff.get_by_label("Movement", exact=True).select_option("out")
+    staff.get_by_role("combobox", name="Movement", exact=True).select_option("out")
     staff.get_by_label("Quantity in packs").fill("116")
     staff.get_by_label("Reason", exact=True).fill("Damaged packs")
     staff.get_by_role("button", name="Record stock movement").click()

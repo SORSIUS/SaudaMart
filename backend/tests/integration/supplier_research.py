@@ -3,6 +3,7 @@
 import base64
 import json
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from time import perf_counter
 from urllib.parse import urlparse
 
@@ -34,15 +35,16 @@ def run(config):
     app = create_app(settings, research_transport=httpx.MockTransport(model))
     path = f"/v1/marketplace/businesses/{config['business']}/research"
     with TestClient(app) as client:
-        def request(method, suffix, *, data=None, status=200, role="owner"):
+        def request(method, suffix, *, data=None, status=200, role="owner", workspace=path):
             headers = {"Authorization": "Bearer " + config["tokens"][role]}
-            response = client.request(method, path + suffix, json=data, headers=headers)
+            response = client.request(method, workspace + suffix, json=data, headers=headers)
             assert response.status_code == status, f"{method} {suffix} returned {response.status_code}, expected {status}"
+            assert response.headers["cache-control"] == "no-store"
             return response.json() if response.content else None
 
-        def upload(name, row):
+        def upload(name, row, **scope):
             payload = base64.b64encode((",".join(COLUMNS) + "\n" + row + "\n").encode()).decode()
-            return request("POST", "/sheets", data={"name": name, "payload": payload}, status=201)["id"]
+            return request("POST", "/sheets", data={"name": name, "payload": payload}, status=201, **scope)["id"]
 
         started = perf_counter()
         upload("BGE rice.csv", "RICE1,Basmati rice 5 kg,Mill R,6,5000,1,0,0,20,0")
@@ -89,6 +91,58 @@ def run(config):
         assert workspace["runs_used"] == 5
         assert workspace["plan"] == "pro" and workspace["subscription"]["renewal"] == "cancelled"
         print(f"Native supplier workflow passed. First import {first_import:.2f}s, warm semantic run {semantic_time:.2f}s.")
+
+        other = f"/v1/marketplace/businesses/{config['other_business']}/research"
+        scopes = [{"workspace": path, "role": "owner"}, {"workspace": other, "role": "outsider"}]
+        markers = ["USER_A_PRIVATE_DOCUMENT_8472", "USER_B_PRIVATE_DOCUMENT_9361"]
+        codes = ["PRIVATEA8472", "PRIVATEB9361"]
+        filename = "independent-evidence.csv"
+        rows = [f"{code},{marker},{marker},12,2000,1,0,0,20,0" for code, marker in zip(codes, markers)]
+        goal = {"requested_packs": 12, "budget_minor": 300_000}
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            sheets = list(pool.map(lambda i: upload(filename, rows[i], **scopes[i]), range(2)))
+            drafts = list(pool.map(lambda i: request("POST", "/runs", data={
+                **goal, "query": markers[i], "product_code": codes[i],
+            }, status=201, **scopes[i]), range(2)))
+        assert sheets[0] != sheets[1]
+
+        for i, scope in enumerate(scopes):
+            j = 1 - i
+            foreign = {"workspace": scopes[j]["workspace"], "role": scope["role"]}
+            visible = request("GET", "", **scope)
+            assert markers[j] not in json.dumps(visible)
+            assert sheets[j] not in json.dumps(visible)
+            assert drafts[j]["id"] not in json.dumps(visible)
+            offer, = drafts[i]["result"]["offers"]
+            assert (offer["supplier"], offer["sheet_id"], offer["source"]) == (markers[i], sheets[i], "Row 2")
+            assert request("GET", "", status=403, **foreign)
+            request("DELETE", f"/sheets/{sheets[j]}", status=403, **foreign)
+            request("DELETE", f"/sheets/{sheets[j]}", status=404, **scope)
+            request("PUT", f"/runs/{drafts[j]['id']}/approval", status=409, **scope)
+            no_match = request("POST", "/runs", data={
+                **goal, "query": markers[j], "product_code": codes[j],
+            }, status=201, **scope)["result"]
+            assert no_match["offers"] == [] and no_match["candidates"] == []
+            semantic = request("POST", "/runs", data={**goal, "query": markers[j]}, status=201, **scope)["result"]
+            assert markers[j] not in json.dumps(semantic["candidates"])
+            assert codes[j] not in [candidate["code"] for candidate in semantic["candidates"]]
+
+        assert upload(filename, rows[0], **scopes[0]) == sheets[0]
+        request("DELETE", f"/sheets/{sheets[0]}", status=204, **scopes[0])
+        second_sheet, = request("GET", "", **scopes[1])["sheets"]
+        assert (second_sheet["id"], second_sheet["revision"]) == (sheets[1], 1)
+        for n in range(3):
+            upload(f"quota-{n}.csv", rows[1], **scopes[1])
+
+        def try_last_slot(n):
+            payload = base64.b64encode((",".join(COLUMNS) + "\n" + rows[1]).encode()).decode()
+            return client.post(other + "/sheets", json={"name": f"last-slot-{n}.csv", "payload": payload},
+                               headers={"Authorization": "Bearer " + config["tokens"]["outsider"]}).status_code
+
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            assert sorted(pool.map(try_last_slot, range(2))) == [201, 409]
+        assert len(request("GET", "", **scopes[1])["sheets"]) == 5
+        print("Independent tenant profiles and inventory passed. Concurrent private sheets, drafts and citations stayed isolated.")
 
 
 if __name__ == "__main__":

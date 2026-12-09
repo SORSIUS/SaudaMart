@@ -20,6 +20,7 @@ test('confirmed Supabase users use FastAPI with real tenant and branch authoriza
 
   const tokens = {};
   const emails = {};
+  const users = {};
   for (const role of ['owner', 'staff', 'outsider']) {
     const client = createClient(supabase.origin, SAUDAMART_SUPABASE_PUBLISHABLE_KEY, {
       auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
@@ -35,6 +36,7 @@ test('confirmed Supabase users use FastAPI with real tenant and branch authoriza
     assert.ifError(signedIn.error);
     tokens[role] = signedIn.data.session.access_token;
     emails[role] = email;
+    users[role] = client;
   }
 
   async function api(actor, method, path, body, status = 200) {
@@ -145,12 +147,37 @@ test('confirmed Supabase users use FastAPI with real tenant and branch authoriza
   assert.equal(Date.parse(cancelled.ends_at), Date.parse(workspace.subscription.ends_at));
   assert.equal((await api('owner', 'GET', research)).plan, 'pro');
 
+  const independent = await api('outsider', 'POST', '/businesses', {
+    creation_key: randomUUID(), legal_name: 'Independent smoke shop', public_name: 'Independent',
+  }, 201);
+  const profiles = await Promise.all(['owner', 'outsider'].map(actor => api(actor, 'GET', '/me')));
+  assert.deepEqual(profiles.map(profile => profile.businesses.map(business => business.id)), [[first.id], [independent.id]]);
+  assert.notEqual(profiles[0].user_id, profiles[1].user_id);
+  assert.deepEqual(profiles.map(profile => profile.display_name), ['owner', 'outsider']);
+  const { error: updateError } = await users.owner.auth.updateUser({ data: { display_name: 'Private owner profile' } });
+  assert.ifError(updateError);
+  const identities = await Promise.all(['owner', 'outsider'].map(actor => users[actor].auth.getUser()));
+  identities.forEach(identity => assert.ifError(identity.error));
+  assert.deepEqual(identities.map(identity => identity.data.user.user_metadata.display_name), ['Private owner profile', 'outsider']);
+  const inventory = await Promise.all(['owner', 'outsider'].map(async actor => {
+    const { data, error } = await users[actor].from('stock_items').insert({
+      name: 'Private inventory ' + actor, code: randomUUID(), unit: 'pack', unit_price: 12, quantity: 1, low_stock: 0,
+    }).select('id').single();
+    assert.ifError(error);
+    return data.id;
+  }));
+  for (const [index, actor] of ['owner', 'outsider'].entries()) {
+    const { data, error } = await users[actor].from('stock_items').select('id').in('id', inventory);
+    assert.ifError(error);
+    assert.deepEqual(data, [{ id: inventory[index] }]);
+  }
+
   const backendDirectory = fileURLToPath(new URL('../../', import.meta.url));
   execFileSync('python', ['tests/integration/supplier_research.py'], {
     cwd: backendDirectory,
     env: { ...process.env, PYTHONPATH: backendDirectory },
     input: JSON.stringify({ supabase: supabase.origin, key: SAUDAMART_SUPABASE_PUBLISHABLE_KEY,
-      business: first.id, tokens }),
+      business: first.id, other_business: independent.id, tokens }),
     stdio: ['pipe', 'inherit', 'inherit'],
     timeout: 180_000,
   });
